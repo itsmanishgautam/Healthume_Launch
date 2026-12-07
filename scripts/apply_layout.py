@@ -194,6 +194,26 @@ def add_gtm(s):
     return s
 
 
+# Favicons (site root): same mark as the header logo
+ICONS_HEAD = """    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#2445c8">
+"""
+
+
+def add_icons(s):
+    if 'href="/site.webmanifest"' in s:
+        return s
+    s = re.sub(r'[ \t]*<link rel="(?:shortcut )?icon"[^>]*>\n?', '', s)
+    m = re.search(r'<!-- End Google Tag Manager -->[ \t]*\n', s) or re.search(r'<meta charset[^>]*>[ \t]*\n', s)
+    if m:
+        s = s[:m.end()] + ICONS_HEAD + s[m.end():]
+    return s
+
+
 report = []
 for f in sorted(ROOT.rglob('*.html')):
     rel = f.relative_to(ROOT)
@@ -203,6 +223,7 @@ for f in sorted(ROOT.rglob('*.html')):
     notes = []
 
     s = add_gtm(s)
+    s = add_icons(s)
 
     # Header
     if H_RE.search(s):
