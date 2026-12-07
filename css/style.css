@@ -1,4 +1,4 @@
-﻿/* =====================================================================
+/* =====================================================================
    HEALTHUME - Design System v5.0 ("Publisher")
    Clean editorial health-publisher look: white header with topic strip,
    bold readable headlines, card-based article grids, calm trustworthy
@@ -6,7 +6,6 @@
    All class names from v4 are kept so every existing page keeps working.
    ===================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap');
 
 :root {
   /* Brand */
@@ -15,7 +14,7 @@
   --primary-dd: #13256e;
   --primary-l: #eef1fd;
   --primary-b: #c9d2f6;
-  --accent: #0b8a78;
+  --accent: #08705f;
   --accent-l: #e7f6f3;
   --warm: #f2a93b;
   --warm-l: #fff6e6;
@@ -1188,3 +1187,6 @@ footer .text-white { color: rgba(255, 255, 255, .85) !important; }
 .hub-tools .card { border: 1px solid var(--border); }
 .rss-cta { display: inline-flex; align-items: center; gap: .5rem; }
 .content-body a.related-card, .content-body a.related-card:hover { text-decoration: none; color: var(--text); }
+.pagination .page-item.disabled .page-link { color: #5d6275; }
+.btn-warning { color: #15172a; }
+.site-footer .footer-newsletter a.btn-warning, .site-footer .footer-newsletter a.btn-warning:hover { color: #15172a; }

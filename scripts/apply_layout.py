@@ -215,6 +215,23 @@ def add_icons(s):
     return s
 
 
+FONTS_URL = 'https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap'
+FONTS_HEAD = ('    <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+              '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+              f'    <link rel="stylesheet" href="{FONTS_URL}">\n')
+
+
+def add_fonts(s):
+    """Load the site fonts from <head> (faster than an @import inside style.css)."""
+    if FONTS_URL in s:
+        return s
+    s = re.sub(r'[ \t]*<link[^>]+fonts\.googleapis\.com/css2[^>]*>[ \t]*\n?', '', s)
+    m = re.search(r'[ \t]*<link[^>]+(?:bootstrap(?:\.min)?\.css|css/style\.css)[^>]*>', s)
+    if m:
+        s = s[:m.start()] + FONTS_HEAD + s[m.start():]
+    return s
+
+
 report = []
 for f in sorted(ROOT.rglob('*.html')):
     rel = f.relative_to(ROOT)
@@ -227,6 +244,7 @@ for f in sorted(ROOT.rglob('*.html')):
 
     s = add_gtm(s)
     s = add_icons(s)
+    s = add_fonts(s)
 
     # Header
     if H_RE.search(s):

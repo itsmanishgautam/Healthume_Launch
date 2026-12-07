@@ -32,9 +32,9 @@
   - Automatic reading progress bar (`#reading-progress`) attached to `.content-body` / `.article-card`.
   - Floating back-to-top button (`#back-to-top`).
   - IntersectionObserver scroll reveal (`.reveal` & `.visible`).
-  - Session-persisted health alert banner dismissal (`#health-alert` via `sessionStorage`).
   - Active navigation state detection based on URL filename.
-  - Mock newsletter subscribe interaction (`mockNewsletterSubscribe()`).
+  - (Removed Dec 2026) The fake newsletter form and the health alert banner are gone. Do not add
+    email signup forms unless they are connected to a real email service.
 
 ---
 
@@ -235,6 +235,13 @@ Keep the optional health alert bar directly after the header:
 ---
 
 ## 5. Workflow A: Adding a New Blog Article
+
+> **Updated December 2026: do not hand-write article HTML any more.** Every article is generated
+> from a JSON spec in `_content/articles/<slug>.json` by `scripts/publish_post.py`, which also rebuilds
+> the listings, home page, Weight & Metabolic Health hub, search index, RSS feed and sitemap. Write a
+> spec (format in the script's docstring) and run `python3 scripts/publish_post.py spec.json`. To
+> rewrite an existing article at the same URL, use `--update`. Full steps, quality rules and the
+> self-review checklist are in `DAILY_POST_RUNBOOK.md`. The manual steps below are kept for reference only.
 
 Follow these exact steps when adding a new article:
 

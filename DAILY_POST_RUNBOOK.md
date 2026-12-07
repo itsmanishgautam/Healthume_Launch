@@ -58,13 +58,45 @@ python3 scripts/publish_post.py /tmp/spec.json --check   # fix any error it repo
 python3 scripts/publish_post.py /tmp/spec.json
 ```
 
-The script creates the article page, the image (SVG + JPG), registers the post on the blog index
-pages, the category pages, the home page "Latest in wellness" grid and `js/search-db.js`, updates
-pagination, `sitemap.xml` and `robots.txt`, and runs `scripts/apply_layout.py` (which also adds the Google Tag Manager tag GTM-WT3MZS9Q to every page and then runs `scripts/seo.py`, which writes titles, meta descriptions, www canonicals, Open Graph/Twitter tags, JSON-LD schema, lazy images and the sitemap for every page). The site's canonical host is `https://www.healthume.com/`; never hard-code the bare domain.
+The script validates the spec (it refuses hype wording such as "miracle cure" or "detox your body",
+emoji, fewer than 3 sources, or fewer than 2 authoritative sources such as CDC, NIH/PubMed, MedlinePlus,
+WHO, NHS, Mayo Clinic, Cleveland Clinic, FDA, professional bodies or major journals). It then saves the spec
+to `_content/articles/<slug>.json` (the source of truth for every article), writes the article page and
+image (SVG + JPG), and rebuilds everything that lists articles from the specs: blog index and category
+pages (10 per page), the home page "Latest in wellness" grid and curated titles, the Weight & Metabolic
+Health hub (`weight-loss/index.html`, for specs with `"hub": "weight"`), `js/search-db.js`, `feed.xml`
+(RSS) and `sitemap.xml`. Finally it runs `scripts/apply_layout.py`, which applies the shared header and
+footer, Google Tag Manager, favicons and fonts, runs `scripts/affiliate.py` (Amazon tag, rel="sponsored",
+shop disclosures) and then `scripts/seo.py` (titles, meta descriptions, www canonicals, Open Graph/Twitter
+tags, JSON-LD schema, lazy images and the sitemap). The site's canonical host is
+`https://www.healthume.com/`; never hard-code the bare domain.
+
+If the topic fits weight, appetite, metabolism, blood pressure, heart health or sleep apnea, add
+`"hub": "weight"` to the spec so it appears in the hub. That is Healthume's focus niche: prefer topics
+that deepen it.
+
+Other publisher commands (from the repo root):
+- `python3 scripts/publish_post.py spec.json --update` rewrites an existing article at the same URL,
+  keeps its original publish date and shows "Updated <today>". Use it to refresh old articles.
+- `python3 scripts/publish_post.py --rebuild` re-renders every article and listing from the specs
+  (use after changing the article template).
+- Never delete an article or change its URL.
+
+## 4b. Self-review before publishing (nobody else reviews daily posts)
+Read the finished article once as a careful editor and confirm every point:
+- Every number, study and guideline in the text appears in one of the listed sources.
+- No dosing advice, no diagnosis, no promise of a cure, no "this treats X" claim for a supplement,
+  food or herb. Association is not described as causation.
+- The "when to see a doctor" section names the red-flag symptoms that need urgent care.
+- Medicines are described as their approved uses; off-label use is labeled as such.
+- Nothing sounds like a person, doctor or reviewer wrote it who did not. The byline stays
+  "Healthume Editorial Team". Never invent people, credentials, quotes, reviews or statistics.
+- If any point fails, fix the spec and run `--check` again. If you cannot fix it, skip the day.
 
 ## 5. Verify
 - `git status` shows only the expected files.
 - Open the new HTML and check: one `<h1>`, sources listed, health note present, no broken markup.
+- `_content/articles/<slug>.json` exists and `feed.xml` lists the new article first.
 - Optional: render with headless Chrome to a screenshot and look at it.
 
 ## 6. Commit and push to main
