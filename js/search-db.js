@@ -269,6 +269,86 @@ const searchDatabase = {
       "price": "Check In Buy Link",
       "buy_link": "https://healthume.com/shop/skincare-routine-essentials.html",
       "category_name": "Personal Care"
+    },
+    {
+      "name": "Resistance Bands Set",
+      "slug": "resistance-bands-set",
+      "image": "product_images/resistance-bands-set.svg",
+      "description_preview": "A resistance bands set lets you build strength, improve flexibility, and train your whole body at home with light, portable gear. Here is what to look for and how to use it safely.",
+      "description": "<h2>Resistance Bands Set</h2><p>A resistance bands set lets you build strength, improve flexibility, and train your whole body at home with light, portable gear. Here is what to look for and how to use it safely.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=resistance+bands+set+with+handles",
+      "category_name": "Fitness Equipment"
+    },
+    {
+      "name": "Health Tracking Device",
+      "slug": "product-health-tracking-device",
+      "image": "blog_images/healthcare_trend_modern.jpg",
+      "description_preview": "A health tracking device such as a fitness tracker or smartwatch can help you follow steps, heart rate, sleep and activity trends. Here is how to choose one.",
+      "description": "<h2>Health Tracking Device</h2><p>A health tracking device such as a fitness tracker or smartwatch can help you follow steps, heart rate, sleep and activity trends. Here is how to choose one.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=fitness+tracker+heart+rate+sleep",
+      "category_name": "Health Monitoring Devices"
+    },
+    {
+      "name": "Daily Wellness Vitamins",
+      "slug": "product-daily-wellness-vitamins",
+      "image": "blog_images/vitamins-and-minerals.svg",
+      "description_preview": "A daily multivitamin can help fill small gaps in your diet. Learn what to look for, how to take one, and when to talk to your doctor first.",
+      "description": "<h2>Daily Wellness Vitamins</h2><p>A daily multivitamin can help fill small gaps in your diet. Learn what to look for, how to take one, and when to talk to your doctor first.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=daily+multivitamin+third+party+tested",
+      "category_name": "Supplements"
+    },
+    {
+      "name": "Complete Mineral Support",
+      "slug": "product-complete-mineral-support",
+      "image": "blog_images/vitamins-and-minerals.svg",
+      "description_preview": "Mineral supplements such as magnesium, calcium and zinc can complement your diet. Here is what to look for and how to use them safely.",
+      "description": "<h2>Complete Mineral Support</h2><p>Mineral supplements such as magnesium, calcium and zinc can complement your diet. Here is what to look for and how to use them safely.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=magnesium+zinc+calcium+mineral+supplement+third+party+tested",
+      "category_name": "Supplements"
+    },
+    {
+      "name": "Organic Wellness Supplements",
+      "slug": "product-organic-wellness-supplements",
+      "image": "blog_images/probiotics_medicine_pills.jpg",
+      "description_preview": "Organic wellness supplements are made from certified organic ingredients. Learn what \"organic\" means on a label and how to choose a quality product.",
+      "description": "<h2>Organic Wellness Supplements</h2><p>Organic wellness supplements are made from certified organic ingredients. Learn what \"organic\" means on a label and how to choose a quality product.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=USDA+organic+whole+food+supplement",
+      "category_name": "Natural & Organic Products"
+    },
+    {
+      "name": "Natural Personal Care Set",
+      "slug": "product-natural-personal-care-set",
+      "image": "blog_images/herbs-removebg-preview-min.png",
+      "description_preview": "A natural personal care set bundles body wash, lotion and other everyday essentials made with plant-based ingredients. Here is how to choose a gentle one.",
+      "description": "<h2>Natural Personal Care Set</h2><p>A natural personal care set bundles body wash, lotion and other everyday essentials made with plant-based ingredients. Here is how to choose a gentle one.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=natural+personal+care+gift+set+fragrance+free",
+      "category_name": "Natural & Organic Products"
+    },
+    {
+      "name": "Daily Skin Care Essentials",
+      "slug": "product-daily-skin-care-essentials",
+      "image": "blog_images/5skincareskintypes.jpg",
+      "description_preview": "The daily skin care essentials are a gentle cleanser, a moisturizer and a broad-spectrum sunscreen. Learn how to choose each for your skin type.",
+      "description": "<h2>Daily Skin Care Essentials</h2><p>The daily skin care essentials are a gentle cleanser, a moisturizer and a broad-spectrum sunscreen. Learn how to choose each for your skin type.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=gentle+cleanser+moisturizer+sunscreen+SPF+30+set",
+      "category_name": "Personal Care"
+    },
+    {
+      "name": "Beauty Wellness Support",
+      "slug": "product-beauty-wellness-support",
+      "image": "blog_images/omega3_medicine_pills.jpg",
+      "description_preview": "Beauty wellness supplements such as collagen, biotin and omega-3 are popular for hair, skin and nails. Here is what the evidence says and how to choose carefully.",
+      "description": "<h2>Beauty Wellness Support</h2><p>Beauty wellness supplements such as collagen, biotin and omega-3 are popular for hair, skin and nails. Here is what the evidence says and how to choose carefully.</p>",
+      "price": "Check In Buy Link",
+      "buy_link": "https://www.amazon.com/s?k=hair+skin+nails+supplement+third+party+tested",
+      "category_name": "Personal Care"
     }
   ]
 };
