@@ -976,6 +976,21 @@ nav[aria-label="breadcrumb"] { font-size: .85rem; }
 .input-group > .btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; }
 .input-group > .btn:hover { transform: none; }
 
+/* Product page lead images (e.g. shop/skincare-routine-essentials.html):
+   keep square or small source images from stretching to full column height */
+.sidebar-card .card-body > img.img-fluid {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: var(--surface-2);
+  padding: 1rem;
+  border-radius: var(--r-lg) !important;
+}
+@media (max-width: 767px) {
+  .sidebar-card .card-body > img.img-fluid { max-height: 220px; }
+}
+
 /* Messy legacy category headers (<h1><h2>..</h2></h1>) */
 h1 > h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 900; letter-spacing: -.03em; }
 
