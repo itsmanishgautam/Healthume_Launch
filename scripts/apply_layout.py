@@ -221,6 +221,8 @@ for f in sorted(ROOT.rglob('*.html')):
     rel = f.relative_to(ROOT)
     p = '../' * (len(rel.parts) - 1)
     s = f.read_text(encoding='utf-8')
+    if rel.parts[0].startswith(('_', '.')) or 'name="healthume:redirect"' in s:
+        continue  # spec store and redirect stubs
     orig = s
     notes = []
 

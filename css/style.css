@@ -1143,3 +1143,48 @@ footer .text-white { color: rgba(255, 255, 255, .85) !important; }
   .hero-panel { border-radius: var(--r-xl); }
   .trending-item img { width: 100%; height: 160px; }
 }
+
+/* =====================================================================
+   v5.1 additions: article trust elements, TOC, FAQ, related cards, hubs
+   ===================================================================== */
+.article-byline { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin: 1rem 0 .25rem; font-size: .95rem; }
+.article-byline a { font-weight: 600; }
+.byline-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-l); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.evidence-badge { margin-left: auto; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border-radius: 999px; background: var(--accent-l); color: #075e52 !important; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.evidence-badge:hover { text-decoration: underline; }
+.hub-banner { display: flex; gap: .85rem; align-items: flex-start; background: var(--warm-l); border-left: 4px solid var(--warm); border-radius: 0 var(--r-md, 12px) var(--r-md, 12px) 0; padding: 1rem 1.25rem; font-size: .95rem; }
+.hub-banner > i { color: #a76200; margin-top: .2rem; }
+.article-toc { background: var(--surface-2); border-radius: var(--r-md, 12px); padding: 1rem 1.25rem; }
+.article-toc summary { font-weight: 700; cursor: pointer; }
+.article-toc ol { margin: .75rem 0 0; padding-left: 1.25rem; columns: 2; column-gap: 2rem; }
+.article-toc li { break-inside: avoid; margin-bottom: .3rem; font-size: .95rem; }
+@media (max-width: 767px) { .article-toc ol { columns: 1; } .evidence-badge { margin-left: 0; } }
+.content-body h2[id], .content-body h3[id] { scroll-margin-top: 110px; }
+.content-body figure { margin: 1.5rem 0; }
+.content-body figure img { border: 1px solid var(--border); }
+.content-body figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+.content-body .table { font-size: .95rem; }
+.content-body .table th { background: var(--surface-2); }
+.faq-item { border: 1px solid var(--border); border-radius: var(--r-sm, 8px); padding: .85rem 1.1rem; margin-bottom: .6rem; background: #fff; }
+.faq-item summary { font-weight: 600; cursor: pointer; }
+.faq-item[open] summary { margin-bottom: .5rem; }
+.faq-item p { margin-bottom: 0; }
+.related-reading { margin: 2.5rem 0; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.related-card { display: block; text-decoration: none; color: var(--text); border: 1px solid var(--border); border-radius: var(--r-md, 12px); overflow: hidden; background: #fff; transition: box-shadow .2s; }
+.related-card:hover { box-shadow: var(--sh-sm); }
+.related-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.related-card .story-cat { margin: .65rem .9rem 0; display: inline-block; }
+.related-title { display: block; padding: .25rem .9rem .9rem; font-weight: 700; line-height: 1.3; }
+.related-card:hover .related-title { color: var(--primary); }
+.source-list li { margin-bottom: .35rem; word-break: break-word; }
+.editorial-note { margin-top: 2rem; padding: 1.1rem 1.25rem; border-radius: var(--r-md, 12px); background: var(--surface-2); font-size: .88rem; color: var(--text-b); }
+.editorial-note p { margin-bottom: .6rem; }
+.card-meta { margin-top: .5rem; }
+.card-title a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.affiliate-disclosure { background: var(--surface-2); border-left: 4px solid var(--primary); padding: .75rem 1rem; border-radius: 0 8px 8px 0; font-size: .9rem; }
+.hub-hero { background: linear-gradient(135deg, var(--primary-l), #fff); border-radius: var(--r-lg, 16px); padding: 2rem; }
+.hub-section { margin-top: 2.5rem; }
+.hub-tools .card { border: 1px solid var(--border); }
+.rss-cta { display: inline-flex; align-items: center; gap: .5rem; }
+.content-body a.related-card, .content-body a.related-card:hover { text-decoration: none; color: var(--text); }

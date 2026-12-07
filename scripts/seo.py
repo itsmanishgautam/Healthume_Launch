@@ -221,10 +221,10 @@ def crumbs(rel, kind, s, title):
 
 def process(f):
     rel = f.relative_to(ROOT).as_posix()
-    if rel.startswith(('scripts/', '.')):
+    if rel.startswith(('scripts/', '.', '_')):
         return None
     s = f.read_text(encoding='utf-8')
-    if '</head>' not in s:  # e.g. a Search Console verification file
+    if '</head>' not in s or 'name="healthume:redirect"' in s:  # verification files, redirect stubs
         return None
     orig = s
     kind = kind_of(rel)
@@ -259,6 +259,9 @@ def process(f):
     img = page_image(s, rel)
     img_alt = h1_of(s) or title
     date = parse_date(orig)
+    mm = re.search(r'article:modified_time" content="(\d{4}-\d{2}-\d{2})', orig) \
+        or re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', orig)
+    modified = mm.group(1) if mm else date
     og_type = 'article' if kind in ('article', 'guide') else 'website'
     robots = 'noindex,follow' if kind == 'utility' else 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
     tags = [f'<meta name="description" content="{esc(desc)}">',
@@ -275,7 +278,7 @@ def process(f):
              f'<meta property="og:image:alt" content="{esc(img_alt)}">']
     if og_type == 'article' and date:
         tags += [f'<meta property="article:published_time" content="{date}">',
-                 f'<meta property="article:modified_time" content="{date}">']
+                 f'<meta property="article:modified_time" content="{modified}">']
     tags += ['<meta name="twitter:card" content="summary_large_image">',
              f'<meta name="twitter:title" content="{esc(title)}">',
              f'<meta name="twitter:description" content="{esc(desc)}">',
@@ -332,7 +335,8 @@ def process(f):
                "publisher": {"@id": BASE + '#organization'},
                "mainEntityOfPage": {"@id": url + '#webpage'}, "isPartOf": {"@id": BASE + '#website'}}
         if date:
-            art["datePublished"] = art["dateModified"] = date
+            art["datePublished"] = date
+            art["dateModified"] = modified
         c = category_of(s)
         if c in CATS:
             art["articleSection"] = CATS[c]
@@ -378,7 +382,7 @@ def update_sitemap():
     urls = []
     for p in sorted(ROOT.rglob('*.html')):
         rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith(('.', 'scripts/')) or rel in NOINDEX:
+        if rel.startswith(('.', '_', 'scripts/')) or rel in NOINDEX:
             continue
         s = p.read_text(encoding='utf-8')
         if '</head>' not in s or 'noindex' in s.split('</head>')[0]:

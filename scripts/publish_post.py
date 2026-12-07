@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Publish one new Healthume blog article from a JSON spec.
+"""Publish and maintain Healthume blog articles from JSON specs.
+
+Every article is generated from a spec stored in _content/articles/<slug>.json (Jekyll does not
+serve folders that start with "_"). The HTML pages, listing pages, home "Latest" grid, search
+index, RSS feed and sitemap are all rebuilt from those specs, so they never drift apart.
 
 Usage (from the site root):
-    python3 scripts/publish_post.py --list            # existing titles/slugs (for duplicate checks)
-    python3 scripts/publish_post.py spec.json         # build + register the article
-    python3 scripts/publish_post.py spec.json --check # validate only, write nothing
+    python3 scripts/publish_post.py --list                    # existing titles/slugs (duplicate checks)
+    python3 scripts/publish_post.py spec.json --check         # validate only, write nothing
+    python3 scripts/publish_post.py spec.json                 # publish a NEW article (dated today)
+    python3 scripts/publish_post.py spec.json --update        # rewrite an existing article; keeps its
+                                                              #   publish date and sets "Updated" to today
+    python3 scripts/publish_post.py --retire OLD --to NEW     # replace an article with a redirect to NEW
+    python3 scripts/publish_post.py --rebuild                 # re-render every article + listings from specs
+Add --date YYYY-MM-DD to any publish/update to override "today".
 
 The spec is a JSON object:
 {
-  "title": "Article title (50-65 chars ideal)",
+  "title": "Article title (40-65 chars ideal)",
   "slug": "lowercase-hyphen-slug",
   "category": "Mental Health | Nutrition & Diet | Physical Health | Skin & Beauty",
   "topic_label": "Short topic tag shown on cards, e.g. Sleep",
@@ -18,23 +27,20 @@ The spec is a JSON object:
   "teaser": "1-2 sentence card teaser",
   "icon": "font awesome icon name without fa-, e.g. leaf",
   "image_alt": "Descriptive alt text for the featured image",
-  "svg": "<svg ...>original illustration, viewBox 0 0 1200 675</svg>",
+  "svg": "<svg ...>original illustration, viewBox 0 0 1200 675</svg>",   (optional with --update)
   "summary": "Quick summary paragraph (plain text)",
   "body_html": "<p>...</p><h2>...</h2>... (only p, h2, h3, ul, ol, li, strong, em, a, table, blockquote)",
   "takeaways": ["...", "..."],
   "faq": [{"q": "...", "a": "..."}],
   "sources": [{"title": "...", "url": "https://..."}],
-  "related": ["existing-article-slug", "..."]
+  "related": ["existing-article-slug", "..."],
+  "hub": "weight"            (optional: shows the hub banner; see HUBS)
 }
-
-It writes blog/<slug>.html and media/blog_images/<slug>.svg (+ .jpg when ImageMagick
-is available), registers the article in blog/index*.html, the category pages,
-the home page "Latest in wellness" grid, js/search-db.js, sitemap.xml and robots.txt,
-then runs scripts/apply_layout.py so the shared header/footer are applied.
 """
 import datetime as dt
 import html
 import json
+import math
 import pathlib
 import re
 import shutil
@@ -44,9 +50,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOG = ROOT / 'blog'
 IMG = ROOT / 'media' / 'blog_images'
+SPECS = ROOT / '_content' / 'articles'
+RETIRED = ROOT / '_content' / 'retired.json'
 BASE = 'https://www.healthume.com/'
 PER_PAGE = 10
 HOME_LATEST = 8
+REDIRECT_MARK = '<meta name="healthume:redirect"'
 
 CATEGORIES = {
     'Mental Health': 'category-mental-health',
@@ -54,8 +63,27 @@ CATEGORIES = {
     'Physical Health': 'category-physical-health',
     'Skin & Beauty': 'category-skin-beauty',
 }
+CAT_ICONS = {'Mental Health': 'brain', 'Nutrition & Diet': 'apple-alt', 'Physical Health': 'running',
+             'Skin & Beauty': 'spa'}
+HUBS = {
+    'weight': ('Weight & Metabolic Health hub', '../weight-loss/index.html',
+               'Evidence-based guides on weight, calories, appetite, blood pressure and heart health, plus free calculators.'),
+}
 ALLOWED_TAGS = {'p', 'h2', 'h3', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'table', 'thead', 'tbody',
-                'tr', 'th', 'td', 'blockquote', 'br', 'div', 'span', 'caption'}
+                'tr', 'th', 'td', 'blockquote', 'br', 'div', 'span', 'caption', 'figure', 'figcaption', 'img'}
+# Domains we count as authoritative for health claims (at least 2 sources must come from here).
+AUTHORITATIVE = ('cdc.gov', 'nih.gov', 'medlineplus.gov', 'who.int', 'nhs.uk', 'mayoclinic.org',
+                 'clevelandclinic.org', 'fda.gov', 'heart.org', 'aad.org', 'aao.org', 'diabetes.org',
+                 'eatright.org', 'health.harvard.edu', 'hsph.harvard.edu', 'nice.org.uk', 'cochrane.org',
+                 'cochranelibrary.com', 'acog.org', 'aap.org', 'healthychildren.org', 'hopkinsmedicine.org',
+                 'nami.org', 'samhsa.gov', 'sleepfoundation.org', 'aasm.org', 'arthritis.org',
+                 'crohnscolitisfoundation.org', 'hhs.gov', 'usda.gov', 'myplate.gov', 'dietaryguidelines.gov',
+                 'efsa.europa.eu', 'nature.com', 'thelancet.com', 'bmj.com', 'jamanetwork.com', 'nejm.org',
+                 'acc.org', 'nationalacademies.org', 'odphp.health.gov', 'health.gov', 'aafp.org',
+                 'kidshealth.org', 'nimh.nih.gov', 'bhf.org.uk', 'hepatitis.va.gov', 'aasld.org',
+                 'rheumatology.org', 'versusarthritis.org', 'eyes.org', 'nei.nih.gov', 'gastro.org')
+BANNED_CLAIMS = re.compile(r'\b(miracle (?:cure|pill|food)|(?:proven|guaranteed) cure|detox(?:ify|ifies)? (?:your|the) body|'
+                           r'guaranteed (?:weight|results)|melts? (?:belly )?fat|doctors hate)\b', re.I)
 
 esc = lambda s: html.escape(s, quote=True)
 
@@ -64,43 +92,99 @@ def die(msg):
     sys.exit('ERROR: ' + msg)
 
 
-def load_db():
-    s = (ROOT / 'js' / 'search-db.js').read_text(encoding='utf-8')
-    return s, json.loads(s[s.index('{'):s.rindex('}') + 1])
-
-
-def existing_articles():
-    """slug -> title for every article page in blog/."""
-    out = {}
-    for f in sorted(BLOG.glob('*.html')):
-        if f.stem.startswith(('index', 'category-')):
-            continue
-        m = re.search(r'<h1[^>]*>(.*?)</h1>', f.read_text(encoding='utf-8'), re.S)
-        t = re.sub(r'<[^>]+>', '', m.group(1)).strip() if m else f.stem
-        out[f.stem] = html.unescape(re.sub(r'\s+', ' ', t))
-    return out
+def today_central():
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=-6))).date()
 
 
 def words(s):
     return len(re.sub(r'<[^>]+>', ' ', s).split())
 
 
-def validate(spec):
+def pretty(d):
+    d = dt.date.fromisoformat(d) if isinstance(d, str) else d
+    return d.strftime('%B %-d, %Y')
+
+
+# ---------- spec store ----------
+
+def load_specs():
+    out = {}
+    for f in sorted(SPECS.glob('*.json')):
+        sp = json.loads(f.read_text(encoding='utf-8'))
+        out[sp['slug']] = sp
+    return out
+
+
+def save_spec(sp):
+    SPECS.mkdir(parents=True, exist_ok=True)
+    keep = {k: v for k, v in sp.items() if k != 'svg'}
+    (SPECS / f"{sp['slug']}.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
+def retired():
+    return json.loads(RETIRED.read_text(encoding='utf-8')) if RETIRED.exists() else {}
+
+
+def existing_articles():
+    """slug -> title for every live article page in blog/."""
+    out = {}
+    for f in sorted(BLOG.glob('*.html')):
+        if f.stem.startswith(('index', 'category-')):
+            continue
+        s = f.read_text(encoding='utf-8')
+        if REDIRECT_MARK in s:
+            continue
+        m = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+        t = re.sub(r'<[^>]+>', '', m.group(1)).strip() if m else f.stem
+        out[f.stem] = html.unescape(re.sub(r'\s+', ' ', t))
+    return out
+
+
+def legacy_published(slug):
+    """Publish date of an article page that predates the spec store."""
+    f = BLOG / f'{slug}.html'
+    if not f.exists():
+        return None
+    s = f.read_text(encoding='utf-8')
+    m = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', s) or \
+        re.search(r'article:published_time" content="(\d{4}-\d{2}-\d{2})', s)
+    if m:
+        return m.group(1)
+    m = re.search(r'Published on\s+([A-Z][a-z]+\.? \d{1,2}, \d{4})', s)
+    if m:
+        for fmt in ('%B %d, %Y', '%b. %d, %Y', '%b %d, %Y'):
+            try:
+                return dt.datetime.strptime(m.group(1), fmt).date().isoformat()
+            except ValueError:
+                pass
+    return None
+
+
+# ---------- validation ----------
+
+def validate(spec, update=False):
     req = ['title', 'slug', 'category', 'topic_label', 'description', 'keywords', 'dek', 'teaser',
-           'icon', 'image_alt', 'svg', 'summary', 'body_html', 'takeaways', 'faq', 'sources']
+           'icon', 'image_alt', 'summary', 'body_html', 'takeaways', 'faq', 'sources']
+    if not update:
+        req.append('svg')
     for k in req:
         if not spec.get(k):
             die(f'missing field: {k}')
-    if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', spec['slug']) or len(spec['slug']) > 70:
+    legacy_slug = update and (BLOG / f"{spec['slug']}.html").exists()
+    if not legacy_slug and (not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', spec['slug']) or len(spec['slug']) > 70):
         die('slug must be lowercase-hyphenated, at most 70 chars')
     if spec['category'] not in CATEGORIES:
         die('category must be one of: ' + ', '.join(CATEGORIES))
     arts = existing_articles()
-    if spec['slug'] in arts or (BLOG / f"{spec['slug']}.html").exists():
-        die('slug already exists')
-    norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower())
-    if norm(spec['title']) in {norm(t) for t in arts.values()}:
-        die('an article with this title already exists')
+    exists = spec['slug'] in arts or (BLOG / f"{spec['slug']}.html").exists()
+    if update and not exists and spec['slug'] not in load_specs():
+        die('--update: no existing article with this slug')
+    if not update:
+        if exists:
+            die('slug already exists (use --update to rewrite an existing article)')
+        norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower())
+        if norm(spec['title']) in {norm(t) for t in arts.values()}:
+            die('an article with this title already exists')
     if not 30 <= len(spec['title']) <= 70:
         die(f"title length {len(spec['title'])} (want 30-70)")
     if not 110 <= len(spec['description']) <= 165:
@@ -112,28 +196,50 @@ def validate(spec):
         die('body_html has disallowed tags: ' + ', '.join(sorted(bad)))
     if re.search(r'\son\w+\s*=|javascript:|<h1', body, re.I):
         die('body_html must not contain h1, event handlers or javascript: links')
+    for src in re.findall(r'<img[^>]*src="([^"]*)"', body):
+        if not src.startswith('../media/'):
+            die('body images must be local files under ../media/')
     if body.count('<h2') < 4:
         die('body_html needs at least 4 <h2> sections')
     n = words(body)
-    if n < 900:
+    total = n + words(' '.join([spec['summary']] + spec['takeaways'] + [f['q'] + ' ' + f['a'] for f in spec['faq']]))
+    if not update and n < 900:
         die(f'body_html has {n} words (want at least 900)')
+    if update and (n < 600 or total < 900):
+        die(f'rewrite too thin: body {n} words (want 600+), article total {total} (want 900+)')
+    full = ' '.join([spec['title'], spec['description'], spec['dek'], spec['summary'], body] +
+                    spec['takeaways'] + [f['q'] + ' ' + f['a'] for f in spec['faq']])
+    m = BANNED_CLAIMS.search(full)
+    if m:
+        die(f'remove hype/unsafe claim wording: "{m.group(0)}"')
+    if re.search(r'[\U0001F300-\U0001FAFF☀-➿]', full):
+        die('remove emoji from the article text')
     if len(spec['sources']) < 3:
         die('cite at least 3 sources')
     for s in spec['sources']:
         if not s.get('url', '').startswith('https://') or not s.get('title'):
             die('every source needs a title and an https url')
+    auth = [s for s in spec['sources'] if re.sub(r'^https://([^/]+).*', r'\1', s['url']).lower().endswith(AUTHORITATIVE)]
+    if len(auth) < 2:
+        die('at least 2 sources must be authoritative (CDC, NIH/PubMed, MedlinePlus, WHO, NHS, Mayo Clinic, '
+            'Cleveland Clinic, FDA, professional bodies or major journals)')
     if len(spec['faq']) < 3:
         die('include at least 3 FAQ entries')
     if len(spec['takeaways']) < 3:
         die('include at least 3 key takeaways')
     for r in spec.get('related', []):
-        if r not in arts:
+        if r not in arts and r != spec['slug']:
             die(f'related slug not found: {r}')
-    svg = spec['svg'].strip()
-    if not svg.startswith('<svg') or re.search(r'<script|\son\w+\s*=|href\s*=\s*["\']https?:|<image', svg, re.I):
-        die('svg must be a self-contained <svg> with no scripts, event handlers, external refs or <image>')
+    if spec.get('hub') and spec['hub'] not in HUBS:
+        die('hub must be one of: ' + ', '.join(HUBS))
+    if spec.get('svg'):
+        svg = spec['svg'].strip()
+        if not svg.startswith('<svg') or re.search(r'<script|\son\w+\s*=|href\s*=\s*["\']https?:|<image', svg, re.I):
+            die('svg must be a self-contained <svg> with no scripts, event handlers, external refs or <image>')
     return arts, n
 
+
+# ---------- images ----------
 
 def write_image(spec):
     IMG.mkdir(parents=True, exist_ok=True)
@@ -167,28 +273,62 @@ def write_image(spec):
     return svg_path.name
 
 
-def article_html(spec, img, arts, n_words, today):
+def legacy_image(slug):
+    f = BLOG / f'{slug}.html'
+    if f.exists():
+        s = f.read_text(encoding='utf-8')
+        a = s.find('/shared header')
+        m = re.search(r'<img[^>]+src="\.\./media/blog_images/([^"]+)"', s[a:])
+        if m:
+            return m.group(1)
+    return None
+
+
+# ---------- article page ----------
+
+def slugify(t):
+    return re.sub(r'[^a-z0-9]+', '-', html.unescape(re.sub(r'<[^>]+>', '', t)).lower()).strip('-')[:60]
+
+
+def add_heading_ids(body):
+    toc, seen = [], set()
+
+    def rep(m):
+        attrs, inner = m.group(1), m.group(2)
+        if 'id=' in attrs:
+            hid = re.search(r'id="([^"]+)"', attrs).group(1)
+        else:
+            hid = slugify(inner) or 'section'
+            while hid in seen:
+                hid += '-2'
+            attrs = f' id="{hid}"' + attrs
+        seen.add(hid)
+        toc.append((hid, re.sub(r'<[^>]+>', '', inner).strip()))
+        return f'<h2{attrs}>{inner}</h2>'
+    body = re.sub(r'<h2([^>]*)>(.*?)</h2>', rep, body, flags=re.S)
+    return body, toc
+
+
+def article_html(spec, specs):
     slug, title, cat = spec['slug'], spec['title'], spec['category']
     url = f'{BASE}blog/{slug}.html'
+    img = spec['image']
     img_url = f'{BASE}media/blog_images/{img}'
     cat_file = CATEGORIES[cat] + '.html'
+    n_words = words(spec['body_html'])
     read_min = max(3, round(n_words / 220))
-    pretty = today.strftime('%B %-d, %Y')
-    iso = today.isoformat()
+    pub, upd = spec['published'], spec.get('updated') or spec['published']
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": title,
-         "description": spec['description'], "image": [img_url], "datePublished": iso, "dateModified": iso,
+         "description": spec['description'], "image": [img_url], "datePublished": pub, "dateModified": upd,
          "articleSection": cat, "keywords": spec['keywords'], "wordCount": n_words, "inLanguage": "en",
-         "author": {"@type": "Organization", "name": "Healthume Editorial Team", "url": BASE},
-         "publisher": {"@type": "Organization", "name": "Healthume",
+         "author": {"@type": "Organization", "name": "Healthume Editorial Team",
+                    "url": f"{BASE}about.html#editorial-team"},
+         "publisher": {"@id": f"{BASE}#organization", "@type": "Organization", "name": "Healthume",
                        "logo": {"@type": "ImageObject", "url": f"{BASE}media/logo.png"}},
          "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+         "isAccessibleForFree": True,
          "citation": [s['url'] for s in spec['sources']]},
-        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
-            {"@type": "ListItem", "position": 2, "name": "Articles", "item": f"{BASE}blog/index.html"},
-            {"@type": "ListItem", "position": 3, "name": cat, "item": f"{BASE}blog/{cat_file}"},
-            {"@type": "ListItem", "position": 4, "name": title, "item": url}]},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f['q'], "acceptedAnswer": {"@type": "Answer", "text": f['a']}}
             for f in spec['faq']]},
@@ -197,21 +337,41 @@ def article_html(spec, img, arts, n_words, today):
         '    <script type="application/ld+json">\n    ' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '\n    </script>'
         for x in ld)
     t_full = f'{title} | Healthume'
+    body, toc = add_heading_ids(spec['body_html'].strip())
+    toc_html = '\n'.join(f'                            <li><a href="#{h}">{esc(t)}</a></li>' for h, t in toc)
     takeaways = '\n'.join(f'                            <li>{esc(t)}</li>' for t in spec['takeaways'])
     faq = '\n'.join(
-        f'                    <h3>{esc(f["q"])}</h3>\n                    <p>{esc(f["a"])}</p>' for f in spec['faq'])
+        f'                    <details class="faq-item">\n                        <summary>{esc(f["q"])}</summary>\n'
+        f'                        <p>{esc(f["a"])}</p>\n                    </details>' for f in spec['faq'])
     sources = '\n'.join(
         f'                        <li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["title"])}</a></li>'
         for s in spec['sources'])
-    related = list(dict.fromkeys(spec.get('related', [])))[:4]
-    rel_html = '\n'.join(f'                        <li><a href="{r}.html">{esc(arts[r])}</a></li>' for r in related)
-    rel_block = f'''                    <h2>Related reading on Healthume</h2>
-                    <ul>
-{rel_html}
-                        <li><a href="{cat_file}">More {esc(cat)} articles</a></li>
-                    </ul>
+    related = [r for r in dict.fromkeys(spec.get('related', [])) if r in specs and r != slug][:3]
+    rel_cards = '\n'.join(
+        f'''                        <a class="related-card" href="{r}.html">
+                            <img src="../media/blog_images/{specs[r]['image']}" alt="" loading="lazy" decoding="async" width="1200" height="675">
+                            <span class="story-cat">{esc(specs[r]['topic_label'])}</span>
+                            <span class="related-title">{esc(specs[r]['title'])}</span>
+                        </a>''' for r in related)
+    rel_block = f'''                    <section class="related-reading" aria-labelledby="related-heading">
+                        <h2 id="related-heading">Related reading on Healthume</h2>
+                        <div class="related-grid">
+{rel_cards}
+                        </div>
+                        <p class="mt-3 mb-0"><a href="{cat_file}">More {esc(cat)} articles &rarr;</a></p>
+                    </section>
 ''' if related else ''
-    body = '\n'.join('                    ' + ln for ln in spec['body_html'].strip().splitlines())
+    hub = HUBS.get(spec.get('hub', ''))
+    hub_html = f'''                <aside class="hub-banner mb-4" aria-label="Part of a guide">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    <div><strong>Part of our <a href="{hub[1]}">{esc(hub[0])}</a>.</strong> {esc(hub[2])}</div>
+                </aside>
+''' if hub else ''
+    upd_html = (f' · Updated <time datetime="{upd}">{pretty(upd)}</time>' if upd != pub else '')
+    meta = {k: spec[k] for k in ('slug', 'title', 'category', 'topic_label', 'teaser', 'image', 'image_alt',
+                                 'published', 'icon')}
+    meta['updated'] = upd
+    body = '\n'.join('                    ' + ln for ln in body.splitlines())
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,27 +382,16 @@ def article_html(spec, img, arts, n_words, today):
     <meta name="description" content="{esc(spec['description'])}">
     <meta name="keywords" content="{esc(spec['keywords'])}">
     <meta name="author" content="Healthume Editorial Team">
-    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-    <link rel="canonical" href="{url}">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Healthume">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="{esc(t_full)}">
-    <meta property="og:description" content="{esc(spec['description'])}">
-    <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{img_url}">
-    <meta property="og:image:alt" content="{esc(spec['image_alt'])}">
-    <meta property="article:published_time" content="{iso}">
-    <meta property="article:modified_time" content="{iso}">
+    <meta property="article:published_time" content="{pub}">
+    <meta property="article:modified_time" content="{upd}">
     <meta property="article:section" content="{esc(cat)}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{esc(t_full)}">
-    <meta name="twitter:description" content="{esc(spec['description'])}">
-    <meta name="twitter:image" content="{img_url}">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="alternate" type="application/rss+xml" title="Healthume articles" href="{BASE}feed.xml">
 {ld_html}
+    <script type="application/json" id="healthume-article-meta">{json.dumps(meta, ensure_ascii=False).replace('</', '<\\/')}</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3582391366443366" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -261,55 +410,106 @@ def article_html(spec, img, arts, n_words, today):
             </nav>
             <article class="article-card p-4 p-lg-5">
                 <header class="mb-4">
-                    <span class="hero-kicker"><i class="fas fa-{esc(spec['icon'])}"></i> {esc(cat)}</span>
+                    <span class="hero-kicker"><i class="fas fa-{esc(spec['icon'])}" aria-hidden="true"></i> {esc(cat)}</span>
                     <h1 class="hero-title mt-3">{esc(title)}</h1>
                     <p class="hero-text">{esc(spec['dek'])}</p>
-                    <p class="small text-muted">By Healthume Editorial Team · <time datetime="{iso}">{pretty}</time> · {read_min} min read</p>
-                    <img src="../media/blog_images/{img}" class="img-fluid rounded-4 w-100" width="1200" height="675" alt="{esc(spec['image_alt'])}" fetchpriority="high">
+                    <div class="article-byline">
+                        <span class="byline-avatar" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
+                        <div>
+                            <div>By <a href="../about.html#editorial-team">Healthume Editorial Team</a></div>
+                            <div class="small text-muted">Published <time datetime="{pub}">{pretty(pub)}</time>{upd_html} · {read_min} min read</div>
+                        </div>
+                        <a class="evidence-badge" href="#sources"><i class="fas fa-check-circle" aria-hidden="true"></i> {len(spec['sources'])} sources cited</a>
+                    </div>
+                    <img src="../media/blog_images/{img}" class="img-fluid rounded-4 w-100 mt-3" width="1200" height="675" alt="{esc(spec['image_alt'])}" fetchpriority="high">
                 </header>
-                <div class="tl-dr-box mb-4">
+{hub_html}                <div class="tl-dr-box mb-4">
                     <strong>Quick summary</strong>
                     <p class="mb-0">{esc(spec['summary'])}</p>
                 </div>
+                <nav class="article-toc mb-4" aria-label="In this article">
+                    <details open>
+                        <summary>In this article</summary>
+                        <ol>
+{toc_html}
+                        </ol>
+                    </details>
+                </nav>
                 <div class="content-body">
 {body}
                     <div class="card sidebar-card p-4 my-4">
-                        <h2 class="h5">Key takeaways</h2>
+                        <h2 class="h5" id="key-takeaways">Key takeaways</h2>
                         <ul class="mb-0">
 {takeaways}
                         </ul>
                     </div>
-                    <h2>Frequently asked questions</h2>
+                    <h2 id="faq">Frequently asked questions</h2>
 {faq}
-{rel_block}                    <h2>Sources</h2>
-                    <ul>
+{rel_block}                    <h2 id="sources">Sources</h2>
+                    <ol class="source-list">
 {sources}
-                    </ul>
-                    <p class="small text-muted"><strong>Health note:</strong> This article is for general education and does not diagnose, treat, or replace advice from a qualified healthcare professional. Individual needs vary; talk with your doctor or pharmacist before changing medicines, supplements, diet, or exercise, and seek urgent care for severe or sudden symptoms.</p>
-                    <p class="small text-muted"><strong>How we wrote this:</strong> Healthume researched this topic using the sources listed above and drafted the article with AI assistance. It is written in our own words and reflects information available on {pretty}.</p>
+                    </ol>
+                    <div class="editorial-note">
+                        <p><strong>Health note:</strong> This article is for general education and does not diagnose, treat, or replace advice from a qualified healthcare professional. Individual needs vary; talk with your doctor or pharmacist before changing medicines, supplements, diet, or exercise, and seek urgent care for severe or sudden symptoms.</p>
+                        <p><strong>How we wrote this:</strong> The Healthume Editorial Team researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="../about.html#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
+                        <p class="mb-0"><strong>Spot an error?</strong> Email <a href="mailto:support@healthume.com?subject=Correction%3A%20{slug}">support@healthume.com</a> and we will review it. See our <a href="../about.html#corrections">corrections policy</a>.</p>
+                    </div>
                 </div>
             </article>
         </div>
     </main>
     <!-- ===== Healthume shared footer ===== -->
     <!-- ===== /shared footer ===== -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="../js/main.js" defer></script>
 </body>
 </html>
 '''
 
 
-# ---------- listing pages (index + category chains with overflow pagination) ----------
+def redirect_html(old, target, title):
+    url = f'{BASE}blog/{target}.html'
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {REDIRECT_MARK} content="{target}">
+    <meta name="robots" content="noindex,follow">
+    <title>Moved: {esc(title)}</title>
+    <link rel="canonical" href="{url}">
+    <meta http-equiv="refresh" content="0; url={target}.html">
+    <script>location.replace('{target}.html' + location.hash);</script>
+</head>
+<body>
+    <p>This article has been replaced by <a href="{target}.html">{esc(title)}</a>.</p>
+</body>
+</html>
+'''
+
+
+# ---------- listing pages ----------
+
+def card_html(sp, prefix, badge=None):
+    cat_file = CATEGORIES[sp['category']] + '.html'
+    b = f'\n                            <span class="featured-badge">{badge}</span>' if badge else ''
+    return f'''<div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="{prefix}media/blog_images/{sp['image']}" class="card-img-top" alt="{esc(sp['image_alt'])}" loading="lazy" decoding="async" width="1200" height="675">
+                        <div class="card-body">{b}
+                            <h2 class="card-title"><a href="{sp['slug']}.html" class="stretched-link text-reset text-decoration-none">{esc(sp['title'])}</a></h2>
+                            <p class="card-text">{esc(sp['teaser'])}</p>
+                            <p class="card-meta small text-muted mb-0">{esc(sp['category'])} · {'Updated' if sp.get('updated', sp['published']) != sp['published'] else 'Published'} <time datetime="{sp.get('updated') or sp['published']}">{pretty(sp.get('updated') or sp['published'])}</time></p>
+                        </div>
+                    </div>
+                </div>'''
+
 
 def grid_bounds(s, fname):
     """Return (start, end) of the inner content of the first article grid."""
-    if fname == 'index.html':
-        a = s.index('<!-- Article Grid -->')
-        m = re.compile(r'<div class="row g-4">').search(s, a)
-    else:
-        main = s.find('</h1>')
-        m = re.compile(r'<div class="row">').search(s, main if main != -1 else 0)
+    a = s.find('<!-- Article Grid -->')
+    if a == -1:
+        die(f'"<!-- Article Grid -->" marker not found in {fname}')
+    m = re.compile(r'<div class="row g-4">').search(s, a)
     if not m:
         die(f'grid not found in {fname}')
     i = m.end()
@@ -319,37 +519,6 @@ def grid_bounds(s, fname):
         if depth == 0:
             return i, i + t.start()
     die(f'unbalanced grid in {fname}')
-
-
-def split_cards(inner):
-    cards, depth, start = [], 0, None
-    for t in re.finditer(r'<div\b|</div>', inner):
-        if t.group(0) == '<div':
-            if depth == 0:
-                start = t.start()
-            depth += 1
-        else:
-            depth -= 1
-            if depth == 0:
-                cards.append(inner[start:t.end()])
-    return cards
-
-
-def card_html(spec, img, cat_file, prefix):
-    return f'''<div class="col-md-6 col-lg-4">
-                    <div class="card h-100">
-                        <img src="{prefix}media/blog_images/{img}" class="card-img-top" alt="{esc(spec['image_alt'])}" loading="lazy" width="1200" height="675">
-                        <div class="card-body">
-                            <span class="featured-badge">New</span>
-                            <h2 class="card-title">{esc(spec['title'])}</h2>
-                            <p class="card-text">{esc(spec['teaser'])}</p>
-                            <div class="mt-auto d-flex gap-2 flex-wrap">
-                                <a href="{spec['slug']}.html" class="btn btn-primary btn-sm">Read More</a>
-                                <a href="{cat_file}" class="btn btn-secondary btn-sm">{esc(spec['category'])}</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>'''
 
 
 def chain_files(stem):
@@ -367,72 +536,117 @@ def pagination(stem, n, cur):
     li.append(f'<li class="page-item"><a class="page-link" href="{name(cur - 1)}">Previous</a></li>' if cur > 1
               else '<li class="page-item disabled"><span class="page-link">Previous</span></li>')
     for k in range(1, n + 1):
-        li.append(f'<li class="page-item active"><span class="page-link">{k}</span></li>' if k == cur
+        li.append(f'<li class="page-item active" aria-current="page"><span class="page-link">{k}</span></li>' if k == cur
                   else f'<li class="page-item"><a class="page-link" href="{name(k)}">{k}</a></li>')
     li.append(f'<li class="page-item"><a class="page-link" href="{name(cur + 1)}">Next</a></li>' if cur < n
               else '<li class="page-item disabled"><span class="page-link">Next</span></li>')
     return '<nav aria-label="Page navigation" class="mt-5"><ul class="pagination justify-content-center">' + ''.join(li) + '</ul></nav>'
 
 
-NAV_RE = re.compile(r'<nav aria-label="(?:Article pages|Page navigation)"[^>]*>\s*<ul class="pagination.*?</nav>', re.S)
+NAV_RE = re.compile(r'[ \t]*<nav aria-label="(?:Article pages|Page navigation)"[^>]*>\s*<ul class="pagination.*?</nav>\n?', re.S)
 
 
-def find_nav(s):
-    for m in NAV_RE.finditer(s):
-        if '?page=' not in m.group(0):
-            return m
-    return None
+def listing_redirect(stem, target_name):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {REDIRECT_MARK} content="{target_name}">
+    <meta name="robots" content="noindex,follow">
+    <title>Healthume articles</title>
+    <link rel="canonical" href="{BASE}blog/{target_name}">
+    <meta http-equiv="refresh" content="0; url={target_name}">
+</head>
+<body><p><a href="{target_name}">Browse Healthume articles</a></p></body>
+</html>
+'''
 
 
-def insert_into_chain(stem, new_card):
-    files = chain_files(stem)
-    carry = new_card
-    created = False
-    k = 0
-    while carry is not None:
-        if k == len(files):  # need a new page: clone the last page with an empty grid
-            src = files[-1].read_text(encoding='utf-8')
-            a, b = grid_bounds(src, files[-1].name)
-            newf = BLOG / f'{stem}-page-{k + 1}.html'
-            s = src[:a] + '\n' + src[b:]
-            s = s.replace(files[-1].name, newf.name) if files[-1].name != f'{stem}.html' else \
-                re.sub(rf'(canonical" href="[^"]*?){stem}\.html', rf'\g<1>{newf.name}', s)
-            s = re.sub(r'<title>(.*?)( - Page \d+)?</title>', rf'<title>\1 - Page {k + 1}</title>', s, count=1)
-            newf.write_text(s, encoding='utf-8')
-            files.append(newf)
-            created = True
-        f = files[k]
-        s = f.read_text(encoding='utf-8')
-        a, b = grid_bounds(s, f.name)
-        cards = [carry] + split_cards(s[a:b])
-        carry = cards.pop() if len(cards) > PER_PAGE else None
-        indent = '\n                '
-        s = s[:a] + indent + (indent + indent).join(c.strip() for c in cards) + '\n\n            ' + s[b:]
+CAT_INTRO = {
+    'index': ('newspaper', 'All Articles', 'Health &amp; Wellness Articles',
+              'Source-backed guides on nutrition, weight, heart health, sleep, mental health and skincare, written for real life and updated as the evidence changes.'),
+    'category-mental-health': ('brain', 'Mental Health', 'Mental Health Articles',
+              'Practical, evidence-based guides on stress, mindfulness, mood, family wellbeing and where to find support.'),
+    'category-nutrition-diet': ('apple-alt', 'Nutrition &amp; Diet', 'Nutrition &amp; Diet Articles',
+              'What to eat, how much and why: calories, hunger, gut health, superfoods, hydration and supplements, explained with sources.'),
+    'category-physical-health': ('running', 'Physical Health', 'Physical Health Articles',
+              'Weight, heart health, blood pressure, sleep, fitness and common conditions, explained clearly with links to the research.'),
+    'category-skin-beauty': ('spa', 'Skin &amp; Beauty', 'Skin &amp; Beauty Articles',
+              'Dermatology-informed skincare: building a routine, choosing actives and protecting your skin.'),
+}
+HERO_RE = re.compile(r'<!-- Page header -->.*?<!-- Article Grid -->', re.S)
+ALERT_RE = re.compile(r'[ \t]*<!-- Alert -->\s*<div id="health-alert".*?</div>\n?', re.S)
+
+
+def listing_hero(stem, k):
+    icon, kicker, h1, text = CAT_INTRO[stem]
+    btns = ''.join(
+        f'\n                            <a href="{f}.html" class="btn btn-sm {"btn-primary" if f == stem else "btn-outline-primary"}"'
+        f'{" aria-current=\"page\"" if f == stem else ""}>{lbl}</a>'
+        for f, lbl in [('index', 'All'), ('category-mental-health', 'Mental Health'), ('category-nutrition-diet', 'Nutrition'),
+                       ('category-physical-health', 'Physical'), ('category-skin-beauty', 'Skin &amp; Beauty')])
+    page = f' <span class="text-muted fs-5">(page {k})</span>' if k > 1 else ''
+    return f'''<!-- Page header -->
+            <div class="hero-panel mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <span class="hero-kicker"><i class="fas fa-{icon}" aria-hidden="true"></i> {kicker}</span>
+                        <h1 class="hero-title">{h1}{page}</h1>
+                        <p class="hero-text">{text}</p>
+                        <p class="small mb-0"><a href="../weight-loss/index.html"><i class="fas fa-layer-group" aria-hidden="true"></i> Explore our Weight &amp; Metabolic Health hub</a></p>
+                    </div>
+                    <div class="col-lg-4">
+                        <form action="../search.html" method="GET" role="search">
+                            <label class="visually-hidden" for="articles-search">Search articles</label>
+                            <div class="input-group">
+                                <input id="articles-search" type="search" name="q" class="form-control" placeholder="Search articles...">
+                                <button class="btn btn-primary" type="submit" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
+                            </div>
+                        </form>
+                        <div class="d-flex flex-wrap gap-2 mt-3" aria-label="Filter by category">{btns}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Grid -->'''
+
+
+def rebuild_chain(stem, items):
+    master = (BLOG / 'index.html').read_text(encoding='utf-8')
+    master = ALERT_RE.sub('', master)
+    pages = max(1, math.ceil(len(items) / PER_PAGE))
+    for k in range(1, pages + 1):
+        f = BLOG / (f'{stem}.html' if k == 1 else f'{stem}-page-{k}.html')
+        s = HERO_RE.sub(lambda _m: listing_hero(stem, k), master, count=1)
+        s = NAV_RE.sub('', s)
+        a, b = grid_bounds(s, 'index.html')
+        chunk = items[(k - 1) * PER_PAGE:k * PER_PAGE]
+        ind = '\n                '
+        cards = ind.join(card_html(sp, '../', 'New' if (stem == 'index' and k == 1 and i == 0) else None)
+                         for i, sp in enumerate(chunk))
+        s = s[:a] + ind + cards + '\n            ' + s[b:]
+        if pages > 1:
+            a, b = grid_bounds(s, 'index.html')
+            s = s[:b] + '</div>\n            ' + pagination(stem, pages, k) + s[b + len('</div>'):]
         f.write_text(s, encoding='utf-8')
+    k = pages + 1
+    while (BLOG / f'{stem}-page-{k}.html').exists():
+        (BLOG / f'{stem}-page-{k}.html').write_text(listing_redirect(stem, f'{stem}.html'), encoding='utf-8')
         k += 1
-    if created or len(files) > 1:
-        n = len(files)
-        for i, f in enumerate(files, 1):
-            s = f.read_text(encoding='utf-8')
-            nav = pagination(stem, n, i)
-            m = find_nav(s)
-            if m:
-                s = s[:m.start()] + nav + s[m.end():]
-            else:
-                a, b = grid_bounds(s, f.name)
-                s = s[:b] + '</div>\n            ' + nav + s[b + len('</div>'):]
-            f.write_text(s, encoding='utf-8')
 
 
 def fix_listing_meta(stem):
     """Give every page of a listing chain a unique title, a description and a self canonical."""
     names = {v: k for k, v in CATEGORIES.items()}
-    label = 'All Articles' if stem == 'index' else f'{names[stem]} Articles'
-    desc = ('Browse health and wellness articles on Healthume: nutrition, mental health, physical health, skincare and more.'
-            if stem == 'index' else
-            f'Browse {names.get(stem, "")} articles on Healthume: practical, evidence-informed health and wellness guides.')
+    label = 'All Health Articles' if stem == 'index' else f'{names[stem]} Articles'
+    desc = ('Browse source-backed health and wellness articles on Healthume: nutrition, weight, heart health, sleep, '
+            'mental health and skincare.' if stem == 'index' else
+            f'Browse {names.get(stem, "")} articles on Healthume: practical, source-backed health and wellness guides.')
     for k, f in enumerate(chain_files(stem), 1):
         s = f.read_text(encoding='utf-8')
+        if REDIRECT_MARK in s:
+            continue
         title = label + (f' - Page {k}' if k > 1 else '') + ' | Healthume'
         url = f'{BASE}blog/{f.name}'
         s = re.sub(r'<title>.*?</title>', lambda _m: f'<title>{esc(title)}</title>', s, count=1, flags=re.S)
@@ -448,7 +662,21 @@ def fix_listing_meta(stem):
         f.write_text(s, encoding='utf-8')
 
 
-def update_home(spec, img):
+def split_cards(inner):
+    cards, depth, start = [], 0, None
+    for t in re.finditer(r'<div\b|</div>', inner):
+        if t.group(0) == '<div':
+            if depth == 0:
+                start = t.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                cards.append(inner[start:t.end()])
+    return cards
+
+
+def update_home(items):
     f = ROOT / 'index.html'
     s = f.read_text(encoding='utf-8')
     a = s.find('<h2>Latest in wellness</h2>')
@@ -463,93 +691,167 @@ def update_home(spec, img):
         if depth == 0:
             end = i + t.start()
             break
-    cards = split_cards(s[i:end])
-    new = f'''<div class="col-sm-6 col-lg-3">
-                        <a href="blog/{spec['slug']}.html" class="story-card">
-                            <div class="story-media"><img src="media/blog_images/{img}" alt="{esc(spec['image_alt'])}" loading="lazy" width="1200" height="675"></div>
-                            <span class="story-cat">{esc(spec['topic_label'])}</span>
-                            <h3 class="story-title">{esc(spec['title'])}</h3>
-                            <p class="story-dek">{esc(spec['teaser'])}</p>
+    cards = [f'''<div class="col-sm-6 col-lg-3">
+                        <a href="blog/{sp['slug']}.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/{sp['image']}" alt="{esc(sp['image_alt'])}" loading="lazy" decoding="async" width="1200" height="675"></div>
+                            <span class="story-cat">{esc(sp['topic_label'])}</span>
+                            <h3 class="story-title">{esc(sp['title'])}</h3>
+                            <p class="story-dek">{esc(sp['teaser'])}</p>
                         </a>
-                    </div>'''
-    cards = ([new] + cards)[:HOME_LATEST]
+                    </div>''' for sp in items[:HOME_LATEST]]
     ind = '\n                    '
-    s = s[:i] + ind + ind.join(c.strip() for c in cards) + '\n                ' + s[end:]
+    s = s[:i] + ind + ind.join(cards) + '\n                ' + s[end:]
     f.write_text(s, encoding='utf-8')
 
 
-def update_search_db(spec, img, n_words):
-    s, _ = load_db()
-    preview = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', spec['body_html'])).strip()[:200] + '...'
-    entry = {
-        "title": spec['title'], "slug": spec['slug'], "image": f"blog_images/{img}",
-        "category_name": spec['category'], "content_preview": preview,
-        "content": '<div class="container">' + spec['body_html'].strip() + '</div>',
-    }
-    block = json.dumps(entry, ensure_ascii=False, indent=2)
-    block = '\n'.join('    ' + ln for ln in block.splitlines())
-    s2, k = re.subn(r'"posts"\s*:\s*\[', lambda _m: '"posts": [\n' + block + ',', s, count=1)
-    if k != 1:
-        die('could not find posts array in js/search-db.js')
-    json.loads(s2[s2.index('{'):s2.rindex('}') + 1])  # still valid
-    (ROOT / 'js' / 'search-db.js').write_text(s2, encoding='utf-8')
+def update_search_db(items):
+    p = ROOT / 'js' / 'search-db.js'
+    s = p.read_text(encoding='utf-8')
+    db = json.loads(s[s.index('{'):s.rindex('}') + 1])
+    db['posts'] = [{
+        "title": sp['title'], "slug": sp['slug'], "image": f"blog_images/{sp['image']}",
+        "category_name": sp['category'], "content_preview": sp['teaser'],
+        "content": re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', sp['summary'] + ' ' + sp['body_html'])).strip(),
+    } for sp in items]
+    p.write_text('const searchDatabase = ' + json.dumps(db, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
 
 
-def update_sitemap(new_url, today):
+def update_feed(items):
+    now = dt.datetime.now(dt.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
+    rows = []
+    for sp in items[:30]:
+        d = dt.datetime.combine(dt.date.fromisoformat(sp['published']), dt.time(12), dt.timezone.utc)
+        u = f"{BASE}blog/{sp['slug']}.html"
+        rows.append(f'''  <item>
+    <title>{esc(sp['title'])}</title>
+    <link>{u}</link>
+    <guid isPermaLink="true">{u}</guid>
+    <pubDate>{d.strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate>
+    <category>{esc(sp['category'])}</category>
+    <description>{esc(sp['description'])}</description>
+  </item>''')
+    (ROOT / 'feed.xml').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Healthume</title>
+  <link>{BASE}</link>
+  <atom:link href="{BASE}feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Source-backed health and wellness articles from Healthume.</description>
+  <language>en</language>
+  <lastBuildDate>{now}</lastBuildDate>
+{chr(10).join(rows)}
+</channel>
+</rss>
+''', encoding='utf-8')
+
+
+def update_sitemap(specs):
+    """Write lastmod for articles from their spec dates; scripts/seo.py keeps these and adds the rest."""
     f = ROOT / 'sitemap.xml'
     known = {}
     if f.exists():
         for loc, lm in re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>', f.read_text(encoding='utf-8')):
-            known[loc] = lm
+            known[re.sub(r'https?://(?:www\.)?healthume\.com/', BASE, loc)] = lm
+    for sp in specs.values():
+        known[f"{BASE}blog/{sp['slug']}.html"] = sp.get('updated') or sp['published']
     urls = []
     for p in sorted(ROOT.rglob('*.html')):
         rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith(('.', 'scripts/')) or rel in ('404.html', 'search.html'):
+        if rel.startswith(('.', '_', 'scripts/')) or rel in ('404.html', 'search.html'):
             continue
-        if 'noindex' in p.read_text(encoding='utf-8')[:3000]:
+        head = p.read_text(encoding='utf-8').split('</head>')[0]
+        if 'noindex' in head:
             continue
         loc = BASE if rel == 'index.html' else BASE + rel
-        urls.append((loc, known.get(loc, today.isoformat())))
-    urls = [(u, today.isoformat() if u in new_url else lm) for u, lm in urls]
+        urls.append((loc, known.get(loc, today_central().isoformat())))
     body = '\n'.join(f'  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{lm}</lastmod>\n  </url>' for u, lm in urls)
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                  + body + '\n</urlset>\n', encoding='utf-8')
-    r = ROOT / 'robots.txt'
-    if not r.exists():
-        r.write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
+
+
+def rebuild(render_articles=False):
+    specs = load_specs()
+    for sp in specs.values():
+        if render_articles:
+            (BLOG / f"{sp['slug']}.html").write_text(article_html(sp, specs), encoding='utf-8')
+    live = existing_articles()
+    missing = sorted(set(live) - set(specs))
+    if missing:
+        print('note: articles without a spec are left out of listings:', ', '.join(missing))
+    items = sorted(specs.values(), key=lambda sp: (sp['published'], sp['title']), reverse=True)
+    rebuild_chain('index', items)
+    fix_listing_meta('index')
+    for cat, stem in CATEGORIES.items():
+        rebuild_chain(stem, [sp for sp in items if sp['category'] == cat])
+        fix_listing_meta(stem)
+    update_home(items)
+    update_search_db(items)
+    update_feed(items)
+    update_sitemap(specs)
+    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'apply_layout.py'), str(ROOT)], check=True,
+                   capture_output=True)
+    return specs
 
 
 def main():
     args = sys.argv[1:]
     if args[:1] == ['--list']:
-        arts = existing_articles()
-        for slug, t in arts.items():
+        for slug, t in existing_articles().items():
             print(f'{slug}\t{t}')
+        return
+    if args[:1] == ['--rebuild']:
+        specs = rebuild(render_articles=True)
+        print(f'Rebuilt {len(specs)} articles, listings, home, search, feed and sitemap')
+        return
+    if args[:1] == ['--retire']:
+        if len(args) != 4 or args[2] != '--to':
+            die('usage: --retire OLD_SLUG --to NEW_SLUG')
+        old, new = args[1], args[3]
+        specs = load_specs()
+        if new not in specs:
+            die(f'target {new} has no spec')
+        (BLOG / f'{old}.html').write_text(redirect_html(old, new, specs[new]['title']), encoding='utf-8')
+        (SPECS / f'{old}.json').unlink(missing_ok=True)
+        r = retired()
+        r[old] = new
+        RETIRED.write_text(json.dumps(r, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+        for sp in specs.values():
+            if old in sp.get('related', []):
+                sp['related'] = [new if x == old else x for x in sp['related']]
+                save_spec(sp)
+        rebuild(render_articles=True)
+        print(f'Retired blog/{old}.html -> {new}.html')
         return
     if not args:
         die(__doc__)
     spec = json.loads(pathlib.Path(args[0]).read_text(encoding='utf-8'))
-    arts, n_words = validate(spec)
+    update = '--update' in args
+    arts, n_words = validate(spec, update)
     if '--check' in args:
         print(f'OK: {n_words} words, {len(spec["sources"])} sources')
         return
-    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6))).date()  # site runs on US Central time
-    if len(args) > 2 and args[1] == '--date':
-        today = dt.date.fromisoformat(args[2])
-    img = write_image(spec)
-    (BLOG / f"{spec['slug']}.html").write_text(article_html(spec, img, arts, n_words, today), encoding='utf-8')
-    cat_stem = CATEGORIES[spec['category']]
-    insert_into_chain('index', card_html(spec, img, f'{cat_stem}.html', '../'))
-    insert_into_chain(cat_stem, card_html(spec, img, f'{cat_stem}.html', '../'))
-    fix_listing_meta('index')
-    fix_listing_meta(cat_stem)
-    update_home(spec, img)
-    update_search_db(spec, img, n_words)
-    changed = {f"{BASE}blog/{spec['slug']}.html", BASE, f'{BASE}blog/index.html', f'{BASE}blog/{cat_stem}.html'}
-    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'apply_layout.py'), str(ROOT)], check=True,
-                   capture_output=True)
-    update_sitemap(changed, today)
-    print(f"Published blog/{spec['slug']}.html ({n_words} words, image {img})")
+    today = today_central()
+    if '--date' in args:
+        today = dt.date.fromisoformat(args[args.index('--date') + 1])
+    specs = load_specs()
+    old = specs.get(spec['slug'], {})
+    if update:
+        spec['published'] = old.get('published') or legacy_published(spec['slug']) or today.isoformat()
+        spec['updated'] = today.isoformat()
+        spec['image'] = write_image(spec) if spec.get('svg') else (old.get('image') or legacy_image(spec['slug']))
+        if not spec['image']:
+            die('no existing image found; include an svg')
+    else:
+        spec['published'] = spec['updated'] = today.isoformat()
+        spec['image'] = write_image(spec)
+    save_spec(spec)
+    specs = load_specs()
+    (BLOG / f"{spec['slug']}.html").write_text(article_html(specs[spec['slug']], specs), encoding='utf-8')
+    if '--no-rebuild' in args:  # batch mode: run --rebuild once at the end
+        print(f"Saved spec for {spec['slug']}")
+        return
+    rebuild()
+    print(f"{'Updated' if update else 'Published'} blog/{spec['slug']}.html ({n_words} words, image {spec['image']})")
 
 
 if __name__ == '__main__':
