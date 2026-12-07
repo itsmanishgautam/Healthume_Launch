@@ -704,6 +704,16 @@ def update_home(items):
     f.write_text(s, encoding='utf-8')
 
 
+def sync_titles(specs):
+    """Keep hand-curated links on the home page in step with article titles."""
+    f = ROOT / 'index.html'
+    s = f.read_text(encoding='utf-8')
+    for slug, sp in specs.items():
+        pat = re.compile(r'(<a href="blog/' + re.escape(slug) + r'\.html"[^>]*>(?:(?!</a>).)*?<h[1-3] class="story-title">)(.*?)(</h[1-3]>)', re.S)
+        s = pat.sub(lambda m: m.group(1) + esc(sp['title']) + m.group(3), s)
+    f.write_text(s, encoding='utf-8')
+
+
 def update_search_db(items):
     p = ROOT / 'js' / 'search-db.js'
     s = p.read_text(encoding='utf-8')
@@ -769,6 +779,130 @@ def update_sitemap(specs):
                  + body + '\n</urlset>\n', encoding='utf-8')
 
 
+# ---------- topic hub ----------
+
+HUB_PLAN = [
+    ('Understand how weight works', 'Start with the basics of energy balance and why the body resists weight loss.',
+     ['the-science-of-weight-gain-and-loss', 'calorie-the-proven-and-ultimate-weight-loss-factor']),
+    ('Build habits that last', 'Practical, research-backed changes to what, when and how you eat and move.',
+     ['25-effective-ways-to-lose-weight', 'how-to-manage-calorie-intake-and-hunger', 'intermittent-fasting-a-beginners-guide-to-a-health',
+      'ultimate-fruits-for-weight-loss-top-10-fat-burnin', 'how-to-lose-belly-fat-a-complete-guide']),
+    ('Protect your heart and metabolism', 'Excess weight raises blood pressure, strains the heart and disturbs sleep. Know the risks and the numbers.',
+     ['how-to-maintain-healthy-blood-pressure', 'healthy-heart-happy-life-simple-tips-that-save-liv',
+      'understanding-congestive-heart-failure-causes-symp', 'sleep-apnea-the-silent-nighttime-threat', 'case-study-sleep-apnea']),
+    ('When lifestyle is not enough', 'Medical treatment for obesity is effective and nothing to be ashamed of.',
+     ['ozempic-for-weight-loss']),
+]
+
+
+def build_hub(specs):
+    d = ROOT / 'weight-loss'
+    d.mkdir(exist_ok=True)
+    hub = [sp for sp in specs.values() if sp.get('hub') == 'weight']
+    planned = {x for _, _, xs in HUB_PLAN for x in xs}
+    extra = sorted([sp['slug'] for sp in hub if sp['slug'] not in planned],
+                   key=lambda x: specs[x]['published'], reverse=True)
+    plan = HUB_PLAN + ([('Latest in weight and metabolic health', 'New guides added to this hub.', extra)] if extra else [])
+
+    def card(sp):
+        return f'''<div class="col-md-6 col-lg-4">
+                        <a class="related-card h-100" href="../blog/{sp['slug']}.html">
+                            <img src="../media/blog_images/{sp['image']}" alt="" loading="lazy" decoding="async" width="1200" height="675">
+                            <span class="story-cat">{esc(sp['topic_label'])}</span>
+                            <span class="related-title">{esc(sp['title'])}</span>
+                            <span class="d-block px-3 pb-3 small text-muted">{esc(sp['teaser'])}</span>
+                        </a>
+                    </div>'''
+    sections = []
+    for i, (h, intro, slugs) in enumerate(plan, 1):
+        cards = '\n                    '.join(card(specs[x]) for x in slugs if x in specs)
+        if not cards:
+            continue
+        sections.append(f'''            <section class="hub-section" aria-labelledby="step-{i}">
+                <h2 id="step-{i}"><span class="text-primary">{i}.</span> {esc(h)}</h2>
+                <p class="text-muted">{esc(intro)}</p>
+                <div class="row g-3">
+                    {cards}
+                </div>
+            </section>''')
+    n = len(hub)
+    newest = max((sp.get('updated') or sp['published']) for sp in hub) if hub else today_central().isoformat()
+    html_out = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-3582391366443366">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight &amp; Metabolic Health: Evidence-Based Guide | Healthume</title>
+    <meta name="description" content="Healthume's evidence-based hub for weight loss and metabolic health: how weight works, habits that last, blood pressure, heart and sleep, GLP-1 medicines and free calculators.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3582391366443366" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- ===== Healthume shared header ===== -->
+    <!-- ===== /shared header ===== -->
+    <span id="main-content" tabindex="-1"></span>
+    <main class="py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Weight &amp; Metabolic Health</li>
+                </ol>
+            </nav>
+            <header class="hub-hero">
+                <span class="hero-kicker"><i class="fas fa-layer-group" aria-hidden="true"></i> Topic hub</span>
+                <h1 class="hero-title mt-3">Weight &amp; Metabolic Health</h1>
+                <p class="hero-text">A step-by-step, source-backed guide to managing your weight and protecting your heart, blood pressure and sleep. {n} in-depth guides, each with cited sources and a clear "when to see a doctor" section.</p>
+                <p class="small text-muted mb-0">By <a href="../about.html#editorial-team">Healthume Editorial Team</a> · Last updated <time datetime="{newest}">{pretty(newest)}</time></p>
+            </header>
+
+            <section class="hub-section" aria-labelledby="key-facts">
+                <h2 id="key-facts">The short version</h2>
+                <div class="row g-4">
+                    <div class="col-lg-7 content-body">
+                        <p>Body weight is regulated by a powerful biological system, which is why lasting change rarely comes from willpower alone. The approaches with the best evidence are a modest calorie deficit built on protein, vegetables and fiber; daily movement plus strength training; enough sleep; and steady tracking. For people with obesity, medicines and surgery are effective medical treatments.</p>
+                        <ul>
+                            <li>Losing about <strong>0.5 to 1 kg (1 to 2 lb) a week</strong> is a realistic target for most adults.</li>
+                            <li>Losing just <strong>5% of your body weight</strong> can improve blood pressure, blood sugar and cholesterol.</li>
+                            <li>A <strong>waist more than half your height</strong> signals higher metabolic risk, even at a "normal" BMI.</li>
+                            <li>Loud snoring with daytime tiredness may be <strong>sleep apnea</strong>, which is linked with weight and blood pressure.</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-5 hub-tools">
+                        <div class="card p-4 mb-3">
+                            <h3 class="h5"><i class="fas fa-calculator text-primary" aria-hidden="true"></i> BMI calculator</h3>
+                            <p class="small text-muted">Check where your weight sits relative to your height.</p>
+                            <a class="btn btn-primary btn-sm align-self-start" href="../tools/bmi_calculator.html">Calculate my BMI</a>
+                        </div>
+                        <div class="card p-4">
+                            <h3 class="h5"><i class="fas fa-fire text-primary" aria-hidden="true"></i> Daily calorie calculator</h3>
+                            <p class="small text-muted">Estimate how many calories you use, and a sensible target for weight loss.</p>
+                            <a class="btn btn-primary btn-sm align-self-start" href="../tools/calorie_calculator.html">Estimate my calories</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+{chr(10).join(sections)}
+
+            <aside class="editorial-note mt-5">
+                <p class="mb-0"><strong>Health note:</strong> These guides are for general education and do not replace advice from a qualified healthcare professional. Talk to a doctor before starting a weight-loss plan if you have a medical condition, take regular medicines, are pregnant, or have a history of eating disorders. Read how we research and write in our <a href="../about.html#editorial-policy">editorial policy</a>.</p>
+            </aside>
+        </div>
+    </main>
+    <!-- ===== Healthume shared footer ===== -->
+    <!-- ===== /shared footer ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="../js/main.js" defer></script>
+</body>
+</html>
+'''
+    (d / 'index.html').write_text(html_out, encoding='utf-8')
+
+
 def rebuild(render_articles=False):
     specs = load_specs()
     for sp in specs.values():
@@ -778,13 +912,15 @@ def rebuild(render_articles=False):
     missing = sorted(set(live) - set(specs))
     if missing:
         print('note: articles without a spec are left out of listings:', ', '.join(missing))
-    items = sorted(specs.values(), key=lambda sp: (sp['published'], sp['title']), reverse=True)
+    items = sorted(specs.values(), key=lambda sp: (sp['published'], sp.get('hub') == 'weight', sp['title']), reverse=True)
     rebuild_chain('index', items)
     fix_listing_meta('index')
     for cat, stem in CATEGORIES.items():
         rebuild_chain(stem, [sp for sp in items if sp['category'] == cat])
         fix_listing_meta(stem)
     update_home(items)
+    sync_titles(specs)
+    build_hub(specs)
     update_search_db(items)
     update_feed(items)
     update_sitemap(specs)

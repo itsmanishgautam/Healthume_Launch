@@ -84,25 +84,6 @@
     }
   }
 
-  /* ── Newsletter Mock ──────────────────────────────────────────────── */
-  window.mockNewsletterSubscribe = function (form) {
-    const input = form.querySelector('input[type="email"]');
-    if (!input || !input.value) return;
-    const btn = form.querySelector('button[type="submit"]');
-    if (btn) {
-      const original = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-check me-1"></i> Subscribed!';
-      btn.disabled = true;
-      btn.style.background = '#16a34a';
-      setTimeout(function () {
-        btn.innerHTML = original;
-        btn.disabled = false;
-        btn.style.background = '';
-      }, 3000);
-    }
-    input.value = '';
-  };
-
   /* ── Navbar Active Link ───────────────────────────────────────────── */
   function initActiveNav() {
     // Compare full resolved URLs so blog/index.html and shop/index.html

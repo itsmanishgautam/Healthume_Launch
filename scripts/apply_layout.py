@@ -33,7 +33,7 @@ def header(p):
                                     </div>
                                     <div>
                                         <h6 class="dropdown-header">Popular</h6>
-                                        <a class="dropdown-item" href="{p}blog/25-effective-ways-to-lose-weight.html"><i class="fas fa-weight"></i> Weight Loss</a>
+                                        <a class="dropdown-item" href="{p}weight-loss/index.html"><i class="fas fa-weight"></i> Weight Loss Hub</a>
                                         <a class="dropdown-item" href="{p}blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i> Sleep</a>
                                         <a class="dropdown-item" href="{p}blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i> Heart Health</a>
                                         <a class="dropdown-item" href="{p}blog/the-ultimate-guide-to-gut-health.html"><i class="fas fa-leaf"></i> Gut Health</a>
@@ -41,6 +41,7 @@ def header(p):
                                 </div>
                             </div>
                         </li>
+                        <li class="nav-item"><a class="nav-link" href="{p}weight-loss/index.html">Weight &amp; Metabolism</a></li>
                         <li class="nav-item"><a class="nav-link" href="{p}blog/index.html">Articles</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
@@ -59,7 +60,7 @@ def header(p):
                             placeholder="Search health topics..." aria-label="Search">
                         <button class="btn btn-search" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
                     </form>
-                    <a class="btn btn-primary btn-sm btn-subscribe ms-lg-3" href="#newsletter">Subscribe</a>
+                    <a class="btn btn-primary btn-sm btn-subscribe ms-lg-3" href="#newsletter">Follow</a>
                 </div>
             </div>
         </nav>
@@ -67,6 +68,7 @@ def header(p):
             <div class="container">
                 <ul>
                     <li><span class="topic-label">Trending</span></li>
+                    <li><a href="{p}weight-loss/index.html">Weight Loss</a></li>
                     <li><a href="{p}blog/category-mental-health.html">Mental Health</a></li>
                     <li><a href="{p}blog/category-nutrition-diet.html">Nutrition</a></li>
                     <li><a href="{p}blog/category-physical-health.html">Fitness &amp; Body</a></li>
@@ -74,7 +76,6 @@ def header(p):
                     <li><a href="{p}blog/intermittent-fasting-a-beginners-guide-to-a-health.html">Intermittent Fasting</a></li>
                     <li><a href="{p}blog/how-to-maintain-healthy-blood-pressure.html">Blood Pressure</a></li>
                     <li><a href="{p}blog/sleep-apnea-the-silent-nighttime-threat.html">Sleep Apnea</a></li>
-                    <li><a href="{p}blog/the-power-of-probiotics-why-your-gut-needs-them.html">Probiotics</a></li>
                     <li><a href="{p}tools/bmi_calculator.html">BMI Calculator</a></li>
                 </ul>
             </div>
@@ -88,17 +89,13 @@ def footer(p):
         <div class="container">
             <section class="footer-newsletter" id="newsletter" aria-labelledby="newsletter-heading">
                 <div>
-                    <h2 id="newsletter-heading">Get our wellness newsletter</h2>
-                    <p>Practical health tips, new articles and tools, delivered to your inbox. No spam.</p>
+                    <h2 id="newsletter-heading">Follow new Healthume articles</h2>
+                    <p>Get every new source-backed guide in your feed reader, or start with our most useful tools and guides.</p>
                 </div>
-                <div>
-                    <form action="javascript:void(0);" onsubmit="mockNewsletterSubscribe(this)">
-                        <label for="footer-newsletter-email" class="visually-hidden">Email address</label>
-                        <input id="footer-newsletter-email" type="email" name="email" class="form-control"
-                            placeholder="Enter your email" required>
-                        <button type="submit" class="btn btn-warning">Sign up</button>
-                    </form>
-                    <small>Your privacy is important to us. See our <a href="{p}privacy-policy.html">Privacy Policy</a>.</small>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <a class="btn btn-warning rss-cta" href="{p}feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS feed</a>
+                    <a class="btn btn-outline-light" href="{p}weight-loss/index.html">Weight loss hub</a>
+                    <a class="btn btn-outline-light" href="{p}tools/bmi_calculator.html">BMI calculator</a>
                 </div>
             </section>
 
@@ -118,6 +115,7 @@ def footer(p):
                         <li><a href="{p}blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
                         <li><a href="{p}blog/category-physical-health.html">Physical Health</a></li>
                         <li><a href="{p}blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
+                        <li><a href="{p}weight-loss/index.html">Weight &amp; Metabolic Health</a></li>
                         <li><a href="{p}blog/index.html">All Articles</a></li>
                     </ul>
                 </div>
@@ -144,6 +142,7 @@ def footer(p):
                     <ul class="footer-links">
                         <li><a href="{p}about.html">About Healthume</a></li>
                         <li><a href="{p}about.html#editorial-policy">Editorial Policy</a></li>
+                        <li><a href="{p}about.html#funding">Advertising &amp; Affiliates</a></li>
                         <li><a href="mailto:support@healthume.com">Contact</a></li>
                         <li><a href="{p}privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="{p}terms-of-service.html">Terms of Service</a></li>
@@ -154,7 +153,7 @@ def footer(p):
             <p class="footer-ai-note small mb-0 mt-3">Some content on Healthume is created with the help of AI tools and is for informational purposes only, not medical advice.</p>
 
             <div class="footer-bottom">
-                <span>&copy; 2026 healthume. All rights reserved.</span>
+                <span>&copy; 2026 Healthume. All rights reserved.</span>
                 <nav aria-label="Legal">
                     <a href="{p}privacy-policy.html">Privacy Policy</a>
                     <a href="{p}terms-of-service.html">Terms of Service</a>
