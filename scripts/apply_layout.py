@@ -41,7 +41,7 @@ def header(p):
                                 </div>
                             </div>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="{p}weight-loss/index.html">Weight &amp; Metabolism</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{p}weight-loss/index.html">Weight Loss</a></li>
                         <li class="nav-item"><a class="nav-link" href="{p}blog/index.html">Articles</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
@@ -68,7 +68,7 @@ def header(p):
             <div class="container">
                 <ul>
                     <li><span class="topic-label">Trending</span></li>
-                    <li><a href="{p}weight-loss/index.html">Weight Loss</a></li>
+                    <li><a href="{p}blog/ozempic-for-weight-loss.html">GLP-1 Medicines</a></li>
                     <li><a href="{p}blog/category-mental-health.html">Mental Health</a></li>
                     <li><a href="{p}blog/category-nutrition-diet.html">Nutrition</a></li>
                     <li><a href="{p}blog/category-physical-health.html">Fitness &amp; Body</a></li>
@@ -280,6 +280,10 @@ for f in sorted(ROOT.rglob('*.html')):
         f.write_text(s, encoding='utf-8')
     report.append(f'{rel}: {", ".join(notes) or "ok"}')
 print('\n'.join(report))
+
+# Affiliate tags, rel=sponsored and shop disclosures
+import subprocess  # noqa: E402
+subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / 'affiliate.py')], check=True)
 
 # SEO pass (titles, meta, canonicals, social tags, schema, lazy images, sitemap) on every page
 import subprocess  # noqa: E402
