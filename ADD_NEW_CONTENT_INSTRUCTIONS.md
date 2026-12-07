@@ -106,7 +106,7 @@ Because Healthume is hosted without server-side routing or root-relative URL rew
 All custom styles reside in `css/style.css` with CSS variables rooted at `:root`:
 
 ### 3.1 Color Palette & Theme Tokens
-- `--primary`: `#2563eb` (Brand blue)
+- `--primary`: `#2445c8` (Brand blue) — v5 palette; see `:root` in `css/style.css` for the full list
 - `--primary-d`: `#1d4ed8` (Dark blue for hover/headers)
 - `--primary-dd`: `#1e3a8a` (Deep navy)
 - `--primary-l`: `#eff6ff` (Light blue tint for backgrounds/pills)
@@ -194,70 +194,23 @@ Adjust relative paths (`../` vs no prefix) depending on directory depth:
 </head>
 ```
 
-### 4.2 Topbar, Navbar & Alert Bar Boilerplate (Subfolder Example)
-*Note: If placing in root, remove the `../` prefix.*
+### 4.2 Shared Header & Footer (v5 "Publisher" design)
+Every page uses the **same** header and footer markup, wrapped in marker comments:
+
+- `<!-- ===== Healthume shared header ... ===== -->` ... `<!-- ===== /shared header ===== -->`
+  (logo, Health Topics mega-menu, Articles, Tools, Products, search box `#site-search` -> `search.html?q=`, Subscribe button, and the "Trending" topic strip)
+- `<!-- ===== Healthume shared footer ===== -->` ... `<!-- ===== /shared footer ===== -->`
+  (newsletter `#newsletter`, link columns, medical disclaimer, legal links)
+
+**Never hand-edit these blocks page by page.** To change the header or footer:
+1. Edit the `header()` / `footer()` templates in `scripts/apply_layout.py`.
+2. Run `python scripts/apply_layout.py .` from the site root. It rewrites the blocks in every `.html` file with the correct `../` prefix and adds `js/main.js` where missing.
+
+For a **new page**, copy the header and footer blocks (between the markers) from any existing page at the same folder depth, or just add the page and run the script (it inserts them after `<body>` / before `</body>`).
+
+Keep the optional health alert bar directly after the header:
 
 ```html
-<!-- Topbar -->
-<header class="topbar py-2 border-bottom">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div class="d-none d-md-flex align-items-center gap-4 small text-muted">
-            <span><i class="fas fa-check-circle text-success me-1"></i> Medically Reviewed</span>
-            <span><i class="fas fa-user-md text-primary me-1"></i> Expert Verified</span>
-            <span><i class="fas fa-calendar-check text-info me-1"></i> Last Updated: June 03, 2026</span>
-        </div>
-        <div class="ms-auto small">
-            <a href="../privacy-policy.html" class="text-decoration-none text-muted">Privacy Policy</a>
-        </div>
-    </div>
-</header>
-
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
-    <div class="container">
-        <a class="navbar-brand" href="../index.html">healthume</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link active" href="../blog/index.html">Articles</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="blogCategoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Categories
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="blogCategoryDropdown">
-                        <li><a class="dropdown-item" href="../blog/category-mental-health.html">Mental Health</a></li>
-                        <li><a class="dropdown-item" href="../blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
-                        <li><a class="dropdown-item" href="../blog/category-physical-health.html">Physical Health</a></li>
-                        <li><a class="dropdown-item" href="../blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="../shop/index.html">Products</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Tools
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
-                        <li><a class="dropdown-item" href="../tools/bmi_calculator.html">BMI Calculator</a></li>
-                        <li><a class="dropdown-item" href="../tools/calorie_calculator.html">Daily Calorie Calculator</a></li>
-                    </ul>
-                </li>
-            </ul>
-
-            <form class="d-flex search-form" action="../search.html" method="GET" role="search">
-                <label class="visually-hidden" for="site-search">Search</label>
-                <input id="site-search" class="form-control me-2" type="search" name="q" placeholder="Search articles and products..." aria-label="Search">
-                <button class="btn btn-outline-light" type="submit">Search</button>
-            </form>
-        </div>
-    </div>
-</nav>
-
-<!-- Persistent Health Alert -->
 <div id="health-alert" class="alert alert-warning alert-dismissible fade show rounded-0 mb-0 text-center health-alert" role="alert">
     <strong>Health Products:</strong> Find the latest information and updates on our health products.
     <a href="../shop/index.html" class="alert-link">Browse now</a>.
@@ -265,40 +218,19 @@ Adjust relative paths (`../` vs no prefix) depending on directory depth:
 </div>
 ```
 
-### 4.3 Universal Footer & Script Boilerplate
+### 4.3 Scripts at the end of `<body>`
 ```html
-<footer class="pt-5 pb-3 mt-5">
-    <div class="container">
-        <hr class="footer-sep">
-        <div class="text-center small">
-            <p>&copy; 2026 healthume. All rights reserved.</p>
-            <p>
-                <a href="../privacy-policy.html" class="text-white text-decoration-none mx-2">Privacy Policy</a>
-                <span class="text-white-50">|</span>
-                <a href="../terms-of-service.html" class="text-white text-decoration-none mx-2">Terms of Service</a>
-            </p>
-        </div>
-    </div>
-</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../js/main.js"></script> <!-- or js/main.js if in root -->
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-            navigator.serviceWorker.register('/sw.js')
-                .then(function (reg) {
-                    console.log('Service Worker registered successfully with scope: ', reg.scope);
-                })
-                .catch(function (err) {
-                    console.error('Service Worker registration failed: ', err);
-                });
-        });
-    }
-</script>
-</body>
-</html>
 ```
+
+### 4.4 Publisher components (v5)
+- `.story-card` (+ `.story-media`, `.story-cat`, `.story-title`, `.story-dek`): image-on-top article card. Add `.lead-story` for a large lead story.
+- `.story-row`: compact text-left / thumbnail-right list item.
+- `.ranked-list`: numbered "Most read" list (`<ol class="ranked-list"><li><a><h3 class="story-title">`).
+- `.topic-tiles` > `.topic-tile`: icon tiles for topics.
+- `.section-heading` with `<h2>` and optional `.btn-link-arrow` "See more" link.
+- `.band` (grey full-width section), `.tool-card` (icon + text card for tools).
 
 ---
 

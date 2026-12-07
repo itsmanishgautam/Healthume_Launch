@@ -1,0 +1,226 @@
+import re, sys, pathlib
+
+ROOT = pathlib.Path(sys.argv[1])
+
+def header(p):
+    return f'''<!-- ===== Healthume shared header (same on every page; paths use "{p or './'}") ===== -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="{p}index.html" aria-label="Healthume home">
+                    <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
+                    <span class="brand-name">health<b>ume</b></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="blogCategoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Health Topics</a>
+                            <div class="dropdown-menu mega-menu" aria-labelledby="blogCategoryDropdown">
+                                <div class="mega-cols">
+                                    <div>
+                                        <h6 class="dropdown-header">Categories</h6>
+                                        <a class="dropdown-item" href="{p}blog/category-mental-health.html"><i class="fas fa-brain"></i> Mental Health</a>
+                                        <a class="dropdown-item" href="{p}blog/category-nutrition-diet.html"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
+                                        <a class="dropdown-item" href="{p}blog/category-physical-health.html"><i class="fas fa-running"></i> Physical Health</a>
+                                        <a class="dropdown-item" href="{p}blog/category-skin-beauty.html"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
+                                    </div>
+                                    <div>
+                                        <h6 class="dropdown-header">Popular</h6>
+                                        <a class="dropdown-item" href="{p}blog/25-effective-ways-to-lose-weight.html"><i class="fas fa-weight"></i> Weight Loss</a>
+                                        <a class="dropdown-item" href="{p}blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i> Sleep</a>
+                                        <a class="dropdown-item" href="{p}blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i> Heart Health</a>
+                                        <a class="dropdown-item" href="{p}blog/the-ultimate-guide-to-gut-health.html"><i class="fas fa-leaf"></i> Gut Health</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="{p}blog/index.html">Articles</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+                            <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
+                                <li><a class="dropdown-item" href="{p}tools/bmi_calculator.html"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
+                                <li><a class="dropdown-item" href="{p}tools/calorie_calculator.html"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="{p}shop/index.html">Products</a></li>
+                    </ul>
+
+                    <form class="d-flex search-form" action="{p}search.html" method="GET" role="search">
+                        <label class="visually-hidden" for="site-search">Search Healthume</label>
+                        <input id="site-search" class="form-control" type="search" name="q"
+                            placeholder="Search health topics..." aria-label="Search">
+                        <button class="btn btn-search" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </form>
+                    <a class="btn btn-primary btn-sm btn-subscribe ms-lg-3" href="#newsletter">Subscribe</a>
+                </div>
+            </div>
+        </nav>
+        <div class="topic-strip d-none d-md-block">
+            <div class="container">
+                <ul>
+                    <li><span class="topic-label">Trending</span></li>
+                    <li><a href="{p}blog/category-mental-health.html">Mental Health</a></li>
+                    <li><a href="{p}blog/category-nutrition-diet.html">Nutrition</a></li>
+                    <li><a href="{p}blog/category-physical-health.html">Fitness &amp; Body</a></li>
+                    <li><a href="{p}blog/category-skin-beauty.html">Skin Care</a></li>
+                    <li><a href="{p}blog/intermittent-fasting-a-beginners-guide-to-a-health.html">Intermittent Fasting</a></li>
+                    <li><a href="{p}blog/how-to-maintain-healthy-blood-pressure.html">Blood Pressure</a></li>
+                    <li><a href="{p}blog/sleep-apnea-the-silent-nighttime-threat.html">Sleep Apnea</a></li>
+                    <li><a href="{p}blog/the-power-of-probiotics-why-your-gut-needs-them.html">Probiotics</a></li>
+                    <li><a href="{p}tools/bmi_calculator.html">BMI Calculator</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <!-- ===== /shared header ===== -->'''
+
+def footer(p):
+    return f'''<!-- ===== Healthume shared footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <section class="footer-newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+                <div>
+                    <h2 id="newsletter-heading">Get our wellness newsletter</h2>
+                    <p>Practical health tips, new articles and tools, delivered to your inbox. No spam.</p>
+                </div>
+                <div>
+                    <form action="javascript:void(0);" onsubmit="mockNewsletterSubscribe(this)">
+                        <label for="footer-newsletter-email" class="visually-hidden">Email address</label>
+                        <input id="footer-newsletter-email" type="email" name="email" class="form-control"
+                            placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-warning">Sign up</button>
+                    </form>
+                    <small>Your privacy is important to us. See our <a href="{p}privacy-policy.html">Privacy Policy</a>.</small>
+                </div>
+            </section>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a class="footer-brand" href="{p}index.html">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>healthume
+                    </a>
+                    <p class="footer-disclaimer">Healthume shares clear, practical health and wellness information.
+                        Our content is for general education only and is not a substitute for professional medical
+                        advice, diagnosis, or treatment.</p>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Health Topics</h3>
+                    <ul class="footer-links">
+                        <li><a href="{p}blog/category-mental-health.html">Mental Health</a></li>
+                        <li><a href="{p}blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
+                        <li><a href="{p}blog/category-physical-health.html">Physical Health</a></li>
+                        <li><a href="{p}blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
+                        <li><a href="{p}blog/index.html">All Articles</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="{p}tools/bmi_calculator.html">BMI Calculator</a></li>
+                        <li><a href="{p}tools/calorie_calculator.html">Calorie Calculator</a></li>
+                        <li><a href="{p}search.html">Search</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="{p}shop/index.html">All Products</a></li>
+                        <li><a href="{p}shop/category-supplements.html">Supplements</a></li>
+                        <li><a href="{p}shop/category-fitness-equipment.html">Fitness Equipment</a></li>
+                        <li><a href="{p}shop/category-personal-care.html">Personal Care</a></li>
+                        <li><a href="{p}shop/category-health-monitoring-devices.html">Health Monitoring</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">About</h3>
+                    <ul class="footer-links">
+                        <li><a href="{p}privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="{p}terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 healthume. All rights reserved.</span>
+                <nav aria-label="Legal">
+                    <a href="{p}privacy-policy.html">Privacy Policy</a>
+                    <a href="{p}terms-of-service.html">Terms of Service</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+    <!-- ===== /shared footer ===== -->'''
+
+# Already-converted pages: replace between markers
+H_RE = re.compile(r'<!-- ===== Healthume shared header.*?<!-- ===== /shared header ===== -->', re.S)
+F_RE = re.compile(r'<!-- ===== Healthume shared footer ===== -->.*?<!-- ===== /shared footer ===== -->', re.S)
+
+report = []
+for f in sorted(ROOT.rglob('*.html')):
+    rel = f.relative_to(ROOT)
+    p = '../' * (len(rel.parts) - 1)
+    s = f.read_text(encoding='utf-8')
+    orig = s
+    notes = []
+
+    # Header
+    if H_RE.search(s):
+        s = H_RE.sub(lambda m: header(p), s, count=1)
+    else:
+        body = re.search(r'<body[^>]*>', s)
+        b_end = body.end()
+        n = s.find('<nav class="navbar', b_end)
+        if n != -1:
+            h = s.find('<header', b_end)
+            start = h if (h != -1 and h < n) else n
+            end = s.find('</nav>', n) + len('</nav>')
+            s = s[:start] + header(p) + s[end:]
+        else:
+            placeholder = '<!-- Keep the shared topbar, navbar, health alert, and footer blocks from an existing blog article here. -->'
+            if placeholder in s:
+                s = s.replace(placeholder, header(p))
+            else:
+                s = s[:b_end] + '\n    ' + header(p) + s[b_end:]
+            notes.append('header inserted')
+    # skip-link target right after header (+ alert)
+    if 'id="main-content"' not in s:
+        s = s.replace('<!-- ===== /shared header ===== -->', '<!-- ===== /shared header ===== -->\n    <span id="main-content" tabindex="-1"></span>', 1)
+
+    # Footer
+    if F_RE.search(s):
+        s = F_RE.sub(lambda m: footer(p), s, count=1)
+    else:
+        m = re.search(r'<footer[\s\S]*?</footer>(\s*</footer>)*', s)
+        if m:
+            s = s[:m.start()] + footer(p) + s[m.end():]
+        else:
+            placeholder = '<!-- Paste the standard footer block from an existing blog article here. -->'
+            if placeholder in s:
+                s = s.replace(placeholder, footer(p))
+            else:
+                s = s.replace('</body>', '    ' + footer(p) + '\n</body>')
+            notes.append('footer inserted')
+
+    # main.js on every page
+    if 'js/main.js' not in s:
+        bs = re.search(r'<script src="https://cdn\.jsdelivr\.net/npm/bootstrap@5\.3\.0/dist/js/bootstrap\.bundle\.min\.js"></script>', s)
+        tag = f'<script src="{p}js/main.js"></script>'
+        if bs:
+            s = s[:bs.end()] + '\n    ' + tag + s[bs.end():]
+        else:
+            s = s.replace('</body>', '    ' + tag + '\n</body>')
+        notes.append('main.js added')
+
+    if s != orig:
+        f.write_text(s, encoding='utf-8')
+    report.append(f'{rel}: {", ".join(notes) or "ok"}')
+print('\n'.join(report))

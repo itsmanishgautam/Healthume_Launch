@@ -105,10 +105,20 @@
 
   /* ── Navbar Active Link ───────────────────────────────────────────── */
   function initActiveNav() {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-link').forEach(function (link) {
-      const href = (link.getAttribute('href') || '').split('/').pop();
-      if (href && href === path) link.classList.add('active');
+    // Compare full resolved URLs so blog/index.html and shop/index.html
+    // don't both light up on the home page.
+    function norm(u) {
+      return u.split('#')[0].split('?')[0].replace(/\/$/, '/index.html');
+    }
+    var here = norm(window.location.href);
+    document.querySelectorAll('.navbar .nav-link').forEach(function (link) {
+      link.classList.remove('active');
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      if (norm(link.href) === here) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
     });
   }
 

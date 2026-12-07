@@ -71,65 +71,85 @@
 </head>
 <body>
 
-    <header class="topbar py-2 border-bottom">
-        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="d-none d-md-flex align-items-center gap-4 small text-muted">
-                <span><i class="fas fa-check-circle text-success me-1"></i> Medically Reviewed</span>
-                <span><i class="fas fa-user-md text-primary me-1"></i> Expert Verified</span>
-                <span><i class="fas fa-calendar-check text-info me-1"></i> Last Updated: June 03, 2026</span>
+    <!-- ===== Healthume shared header (same on every page; paths use "../") ===== -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html" aria-label="Healthume home">
+                    <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
+                    <span class="brand-name">health<b>ume</b></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="blogCategoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Health Topics</a>
+                            <div class="dropdown-menu mega-menu" aria-labelledby="blogCategoryDropdown">
+                                <div class="mega-cols">
+                                    <div>
+                                        <h6 class="dropdown-header">Categories</h6>
+                                        <a class="dropdown-item" href="../blog/category-mental-health.html"><i class="fas fa-brain"></i> Mental Health</a>
+                                        <a class="dropdown-item" href="../blog/category-nutrition-diet.html"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
+                                        <a class="dropdown-item" href="../blog/category-physical-health.html"><i class="fas fa-running"></i> Physical Health</a>
+                                        <a class="dropdown-item" href="../blog/category-skin-beauty.html"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
+                                    </div>
+                                    <div>
+                                        <h6 class="dropdown-header">Popular</h6>
+                                        <a class="dropdown-item" href="../blog/25-effective-ways-to-lose-weight.html"><i class="fas fa-weight"></i> Weight Loss</a>
+                                        <a class="dropdown-item" href="../blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i> Sleep</a>
+                                        <a class="dropdown-item" href="../blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i> Heart Health</a>
+                                        <a class="dropdown-item" href="../blog/the-ultimate-guide-to-gut-health.html"><i class="fas fa-leaf"></i> Gut Health</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../blog/index.html">Articles</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+                            <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
+                                <li><a class="dropdown-item" href="../tools/bmi_calculator.html"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
+                                <li><a class="dropdown-item" href="../tools/calorie_calculator.html"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../shop/index.html">Products</a></li>
+                    </ul>
+
+                    <form class="d-flex search-form" action="../search.html" method="GET" role="search">
+                        <label class="visually-hidden" for="site-search">Search Healthume</label>
+                        <input id="site-search" class="form-control" type="search" name="q"
+                            placeholder="Search health topics..." aria-label="Search">
+                        <button class="btn btn-search" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </form>
+                    <a class="btn btn-primary btn-sm btn-subscribe ms-lg-3" href="#newsletter">Subscribe</a>
+                </div>
             </div>
-            <div class="ms-auto small">
-                <a href="../privacy-policy.html" class="text-decoration-none text-muted">Privacy Policy</a>
+        </nav>
+        <div class="topic-strip d-none d-md-block">
+            <div class="container">
+                <ul>
+                    <li><span class="topic-label">Trending</span></li>
+                    <li><a href="../blog/category-mental-health.html">Mental Health</a></li>
+                    <li><a href="../blog/category-nutrition-diet.html">Nutrition</a></li>
+                    <li><a href="../blog/category-physical-health.html">Fitness &amp; Body</a></li>
+                    <li><a href="../blog/category-skin-beauty.html">Skin Care</a></li>
+                    <li><a href="../blog/intermittent-fasting-a-beginners-guide-to-a-health.html">Intermittent Fasting</a></li>
+                    <li><a href="../blog/how-to-maintain-healthy-blood-pressure.html">Blood Pressure</a></li>
+                    <li><a href="../blog/sleep-apnea-the-silent-nighttime-threat.html">Sleep Apnea</a></li>
+                    <li><a href="../blog/the-power-of-probiotics-why-your-gut-needs-them.html">Probiotics</a></li>
+                    <li><a href="../tools/bmi_calculator.html">BMI Calculator</a></li>
+                </ul>
             </div>
         </div>
     </header>
-
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
-        <div class="container">
-            <a class="navbar-brand" href="../index.html">healthume</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../blog/index.html">Articles</a></li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="blogCategoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Categories
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="blogCategoryDropdown">
-                            <li><a class="dropdown-item" href="../blog/category-mental-health.html">Mental Health</a></li>
-                            <li><a class="dropdown-item" href="../blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
-                            <li><a class="dropdown-item" href="../blog/category-physical-health.html">Physical Health</a></li>
-                            <li><a class="dropdown-item" href="../blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item"><a class="nav-link active" href="../shop/index.html">Products</a></li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Tools
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
-                            <li><a class="dropdown-item" href="../tools/bmi_calculator.html">BMI Calculator</a></li>
-                            <li><a class="dropdown-item" href="../tools/calorie_calculator.html">Daily Calorie Calculator</a></li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <form class="d-flex search-form" action="../search.html" method="GET" role="search">
-                    <label class="visually-hidden" for="site-search">Search</label>
-                    <input id="site-search" class="form-control me-2" type="search" name="q" placeholder="Search articles and products..." aria-label="Search">
-                    <button class="btn btn-outline-light" type="submit">Search</button>
-                </form>
-            </div>
-        </div>
-    </nav>
+    <!-- ===== /shared header ===== -->
+    <span id="main-content" tabindex="-1"></span>
 
     <div id="health-alert" class="alert alert-warning alert-dismissible fade show rounded-0 mb-0 text-center health-alert" role="alert">
         <strong>Health Products:</strong> Find the latest information and updates on our health products.
@@ -333,21 +353,85 @@
         </div>
     </main>
 
-    <footer class="pt-5 pb-3">
+    <!-- ===== Healthume shared footer ===== -->
+    <footer class="site-footer">
         <div class="container">
-            <hr class="footer-sep">
-            <div class="text-center small">
-                <p>&copy; 2026 healthume. All rights reserved.</p>
-                <p>
-                    <a href="../privacy-policy.html" class="text-white text-decoration-none mx-2">Privacy Policy</a>
-                    <span class="text-white-50">|</span>
-                    <a href="../terms-of-service.html" class="text-white text-decoration-none mx-2">Terms of Service</a>
-                </p>
+            <section class="footer-newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+                <div>
+                    <h2 id="newsletter-heading">Get our wellness newsletter</h2>
+                    <p>Practical health tips, new articles and tools, delivered to your inbox. No spam.</p>
+                </div>
+                <div>
+                    <form action="javascript:void(0);" onsubmit="mockNewsletterSubscribe(this)">
+                        <label for="footer-newsletter-email" class="visually-hidden">Email address</label>
+                        <input id="footer-newsletter-email" type="email" name="email" class="form-control"
+                            placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-warning">Sign up</button>
+                    </form>
+                    <small>Your privacy is important to us. See our <a href="../privacy-policy.html">Privacy Policy</a>.</small>
+                </div>
+            </section>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a class="footer-brand" href="../index.html">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>healthume
+                    </a>
+                    <p class="footer-disclaimer">Healthume shares clear, practical health and wellness information.
+                        Our content is for general education only and is not a substitute for professional medical
+                        advice, diagnosis, or treatment.</p>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Health Topics</h3>
+                    <ul class="footer-links">
+                        <li><a href="../blog/category-mental-health.html">Mental Health</a></li>
+                        <li><a href="../blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
+                        <li><a href="../blog/category-physical-health.html">Physical Health</a></li>
+                        <li><a href="../blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
+                        <li><a href="../blog/index.html">All Articles</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="../tools/bmi_calculator.html">BMI Calculator</a></li>
+                        <li><a href="../tools/calorie_calculator.html">Calorie Calculator</a></li>
+                        <li><a href="../search.html">Search</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="../shop/index.html">All Products</a></li>
+                        <li><a href="../shop/category-supplements.html">Supplements</a></li>
+                        <li><a href="../shop/category-fitness-equipment.html">Fitness Equipment</a></li>
+                        <li><a href="../shop/category-personal-care.html">Personal Care</a></li>
+                        <li><a href="../shop/category-health-monitoring-devices.html">Health Monitoring</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">About</h3>
+                    <ul class="footer-links">
+                        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 healthume. All rights reserved.</span>
+                <nav aria-label="Legal">
+                    <a href="../privacy-policy.html">Privacy Policy</a>
+                    <a href="../terms-of-service.html">Terms of Service</a>
+                </nav>
             </div>
         </div>
     </footer>
+    <!-- ===== /shared footer ===== -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {

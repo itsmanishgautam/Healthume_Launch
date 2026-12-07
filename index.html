@@ -54,71 +54,85 @@
 
 <body>
 
-    <header class="topbar py-2 border-bottom">
-        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="d-none d-md-flex align-items-center gap-4 small text-muted">
-                <span><i class="fas fa-check-circle text-success me-1"></i> Medically Reviewed</span>
-                <span><i class="fas fa-user-md text-primary me-1"></i> Expert Verified</span>
-                <span><i class="fas fa-calendar-check text-info me-1"></i> Last Updated: June 03, 2026</span>
+    <!-- ===== Healthume shared header (same on every page; paths use "./") ===== -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="index.html" aria-label="Healthume home">
+                    <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
+                    <span class="brand-name">health<b>ume</b></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="blogCategoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Health Topics</a>
+                            <div class="dropdown-menu mega-menu" aria-labelledby="blogCategoryDropdown">
+                                <div class="mega-cols">
+                                    <div>
+                                        <h6 class="dropdown-header">Categories</h6>
+                                        <a class="dropdown-item" href="blog/category-mental-health.html"><i class="fas fa-brain"></i> Mental Health</a>
+                                        <a class="dropdown-item" href="blog/category-nutrition-diet.html"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
+                                        <a class="dropdown-item" href="blog/category-physical-health.html"><i class="fas fa-running"></i> Physical Health</a>
+                                        <a class="dropdown-item" href="blog/category-skin-beauty.html"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
+                                    </div>
+                                    <div>
+                                        <h6 class="dropdown-header">Popular</h6>
+                                        <a class="dropdown-item" href="blog/25-effective-ways-to-lose-weight.html"><i class="fas fa-weight"></i> Weight Loss</a>
+                                        <a class="dropdown-item" href="blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i> Sleep</a>
+                                        <a class="dropdown-item" href="blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i> Heart Health</a>
+                                        <a class="dropdown-item" href="blog/the-ultimate-guide-to-gut-health.html"><i class="fas fa-leaf"></i> Gut Health</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="blog/index.html">Articles</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+                            <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
+                                <li><a class="dropdown-item" href="tools/bmi_calculator.html"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
+                                <li><a class="dropdown-item" href="tools/calorie_calculator.html"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="shop/index.html">Products</a></li>
+                    </ul>
+
+                    <form class="d-flex search-form" action="search.html" method="GET" role="search">
+                        <label class="visually-hidden" for="site-search">Search Healthume</label>
+                        <input id="site-search" class="form-control" type="search" name="q"
+                            placeholder="Search health topics..." aria-label="Search">
+                        <button class="btn btn-search" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </form>
+                    <a class="btn btn-primary btn-sm btn-subscribe ms-lg-3" href="#newsletter">Subscribe</a>
+                </div>
             </div>
-            <div class="ms-auto small">
-                <a href="privacy-policy.html" class="text-decoration-none text-muted">Privacy Policy</a>
+        </nav>
+        <div class="topic-strip d-none d-md-block">
+            <div class="container">
+                <ul>
+                    <li><span class="topic-label">Trending</span></li>
+                    <li><a href="blog/category-mental-health.html">Mental Health</a></li>
+                    <li><a href="blog/category-nutrition-diet.html">Nutrition</a></li>
+                    <li><a href="blog/category-physical-health.html">Fitness &amp; Body</a></li>
+                    <li><a href="blog/category-skin-beauty.html">Skin Care</a></li>
+                    <li><a href="blog/intermittent-fasting-a-beginners-guide-to-a-health.html">Intermittent Fasting</a></li>
+                    <li><a href="blog/how-to-maintain-healthy-blood-pressure.html">Blood Pressure</a></li>
+                    <li><a href="blog/sleep-apnea-the-silent-nighttime-threat.html">Sleep Apnea</a></li>
+                    <li><a href="blog/the-power-of-probiotics-why-your-gut-needs-them.html">Probiotics</a></li>
+                    <li><a href="tools/bmi_calculator.html">BMI Calculator</a></li>
+                </ul>
             </div>
         </div>
     </header>
-
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">healthume</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="blog/index.html">Articles</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="blogCategoryDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Categories
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="blogCategoryDropdown">
-                            <li><a class="dropdown-item" href="blog/category-mental-health.html">Mental Health</a></li>
-                            <li><a class="dropdown-item" href="blog/category-nutrition-diet.html">Nutrition &amp;
-                                    Diet</a></li>
-                            <li><a class="dropdown-item" href="blog/category-physical-health.html">Physical Health</a>
-                            </li>
-                            <li><a class="dropdown-item" href="blog/category-skin-beauty.html">Skin &amp; Beauty</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="shop/index.html">Products</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Tools
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
-                            <li><a class="dropdown-item" href="tools/bmi_calculator.html">BMI Calculator</a></li>
-                            <li><a class="dropdown-item" href="tools/calorie_calculator.html">Daily Calorie
-                                    Calculator</a></li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <form class="d-flex search-form" action="search.html" method="GET" role="search">
-                    <label class="visually-hidden" for="site-search">Search</label>
-                    <input id="site-search" class="form-control me-2" type="search" name="q"
-                        placeholder="Search articles and products..." aria-label="Search">
-                    <button class="btn btn-light" type="submit">
-                        <i class="fas fa-search me-1"></i> Search
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
+    <!-- ===== /shared header ===== -->
+    <span id="main-content" tabindex="-1"></span>
 
     <div id="health-alert"
         class="alert alert-warning alert-dismissible fade show rounded-0 mb-0 text-center health-alert" role="alert">
@@ -127,292 +141,357 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 
-    <main>
-        <section class="hero-wrap">
+    <main id="home">
+        <!-- Lead stories -->
+        <section class="pt-4 pt-lg-5">
             <div class="container">
-                <div class="hero-panel">
-                    <div class="row align-items-center g-4">
-                        <div class="col-lg-7">
-                            <span class="hero-kicker"><i class="fas fa-heart-pulse"></i> Trusted wellness content</span>
-                            <h1 class="hero-title">Health advice that feels modern, clear, and actually usefull.</h1>
-                            <p class="hero-text">
-                                Explore expert-reviewed articles, practical wellness tips, and simple tools designed to
-                                help you make better health decisions every day.
-                            </p>
-                            <div class="hero-actions">
-                                <a href="blog/index.html" class="btn btn-primary btn-lg px-4">Browse Articles</a>
-                                <a href="tools/bmi_calculator.html" class="btn btn-outline-primary btn-lg px-4">Try
-                                    Tools</a>
+                <div class="row g-4 g-lg-5">
+                    <div class="col-lg-7">
+                        <a href="blog/intermittent-fasting-a-beginners-guide-to-a-health.html" class="story-card lead-story">
+                            <div class="story-media">
+                                <img src="media/blog_images/intermittent_fasting_food.jpg"
+                                    alt="Balanced meal for an intermittent fasting eating window" loading="eager" fetchpriority="high">
                             </div>
+                            <span class="story-cat">Nutrition &amp; Diet</span>
+                            <h1 class="story-title">Intermittent Fasting: A Beginner's Guide to a Healthier Lifestyle</h1>
+                            <p class="story-dek">How time-restricted eating works, the most popular schedules, and how to
+                                start safely if you think it could suit you.</p>
+                        </a>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="section-heading mb-3">
+                            <h2>Top stories</h2>
                         </div>
-
-                        <div class="col-lg-5">
-                            <div class="hero-media">
-                                <img src="media/blog_images/healthy-lifestyle-10-simple-tips.jpg"
-                                    alt="Healthy lifestyle and wellness inspiration" loading="eager"
-                                    fetchpriority="high"
-                                    style="width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;">
+                        <a href="blog/morning-light-sleep.html" class="story-row">
+                            <div>
+                                <span class="story-cat">Sleep</span>
+                                <h3 class="story-title">Morning Light and Better Sleep: A Practical Guide</h3>
                             </div>
-                        </div>
+                            <img src="media/blog_images/morning-light-sleep.svg" alt="Morning sunlight in a calm bedroom" loading="lazy">
+                        </a>
+                        <a href="blog/how-to-maintain-healthy-blood-pressure.html" class="story-row">
+                            <div>
+                                <span class="story-cat">Heart Health</span>
+                                <h3 class="story-title">How to Maintain Healthy Blood Pressure</h3>
+                            </div>
+                            <img src="media/blog_images/blood_pressure_measure.png" alt="Blood pressure being measured" loading="lazy">
+                        </a>
+                        <a href="blog/the-ultimate-guide-to-gut-health.html" class="story-row">
+                            <div>
+                                <span class="story-cat">Gut Health</span>
+                                <h3 class="story-title">The Ultimate Guide to Gut Health</h3>
+                            </div>
+                            <img src="media/blog_images/gut_healthy_health.png" alt="Illustration of a healthy gut" loading="lazy">
+                        </a>
+                        <a href="blog/skincare-a-complete-guide-to-building-the-perfect-.html" class="story-row">
+                            <div>
+                                <span class="story-cat">Skin &amp; Beauty</span>
+                                <h3 class="story-title">Skincare: A Complete Guide to Building the Perfect Routine</h3>
+                            </div>
+                            <img src="media/blog_images/skincareroutineitems.png" alt="Skincare routine products" loading="lazy">
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="py-4">
+        <!-- Topics -->
+        <section class="pt-5">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-8 offset-md-2">
-                        <div id="featuredCarousel" class="carousel slide featured-carousel" data-bs-ride="carousel"
-                            data-bs-interval="5000">
-                            <div class="carousel-inner">
-                                <div class="carousel-item active">
-                                    <a href="blog/10-simple-tips-for-a-healthier-lifestyle.html"
-                                        class="text-decoration-none text-dark d-block">
-                                        <div class="card featured-card text-center h-100">
-                                            <span class="featured-badge">Featured</span>
-                                            <img src="media/blog_images/healthy-lifestyle-10-simple-tips.jpg"
-                                                alt="10 Simple Tips for a Healthier Lifestyle" loading="lazy">
-                                            <div class="p-3">
-                                                <h2 class="card-title h4 mb-2">10 Simple Tips for a Healthier Lifestyle
-                                                </h2>
-                                                <p class="card-text text-muted small mb-0">Simple daily habits that can
-                                                    improve your health over time.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="carousel-item">
-                                    <a href="blog/sleep-apnea-the-silent-nighttime-threat.html"
-                                        class="text-decoration-none text-dark d-block">
-                                        <div class="card featured-card text-center h-100">
-                                            <span class="featured-badge">Featured</span>
-                                            <img src="media/blog_images/sleep_apnea_you_are_not_alone.png"
-                                                alt="Sleep apnea awareness article" loading="lazy">
-                                            <div class="p-3">
-                                                <h2 class="card-title h4 mb-2">Sleep Apnea: The Silent Nighttime Threat
-                                                </h2>
-                                                <p class="card-text text-muted small mb-0">Learn the warning signs and
-                                                    why sleep quality matters.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="carousel-item">
-                                    <a href="blog/skincare-a-complete-guide-to-building-the-perfect-.html"
-                                        class="text-decoration-none text-dark d-block">
-                                        <div class="card featured-card text-center h-100">
-                                            <span class="featured-badge">Featured</span>
-                                            <img src="media/blog_images/skincareroutineitems.png"
-                                                alt="Skincare routine guide" loading="lazy">
-                                            <div class="p-3">
-                                                <h2 class="card-title h4 mb-2">Skincare: A Complete Guide to Building
-                                                    the Perfect Routine</h2>
-                                                <p class="card-text text-muted small mb-0">Build a routine that is
-                                                    simple, consistent, and effective.</p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="section-heading">
+                    <h2>Browse health topics</h2>
+                    <a class="btn-link-arrow" href="blog/index.html">All articles <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="topic-tiles">
+                    <a class="topic-tile" href="blog/category-mental-health.html"><i class="fas fa-brain"></i>Mental Health</a>
+                    <a class="topic-tile" href="blog/category-nutrition-diet.html"><i class="fas fa-apple-alt"></i>Nutrition &amp; Diet</a>
+                    <a class="topic-tile" href="blog/category-physical-health.html"><i class="fas fa-running"></i>Physical Health</a>
+                    <a class="topic-tile" href="blog/category-skin-beauty.html"><i class="fas fa-spa"></i>Skin &amp; Beauty</a>
+                    <a class="topic-tile" href="blog/25-effective-ways-to-lose-weight.html"><i class="fas fa-weight"></i>Weight Loss</a>
+                    <a class="topic-tile" href="blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i>Sleep</a>
+                    <a class="topic-tile" href="blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i>Heart Health</a>
+                    <a class="topic-tile" href="blog/easy-eye-care-tips-for-a-lifetime-of-healthy-visio.html"><i class="fas fa-eye"></i>Eye Care</a>
                 </div>
             </div>
         </section>
 
-        <section class="py-4">
+        <!-- Latest -->
+        <section class="pt-5">
             <div class="container">
+                <div class="section-heading">
+                    <h2>Latest in wellness</h2>
+                    <a class="btn-link-arrow" href="blog/index.html">See more <i class="fas fa-arrow-right"></i></a>
+                </div>
                 <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/10-simple-tips-for-a-healthier-lifestyle.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/healthy-lifestyle-10-simple-tips.jpg" alt="Healthy lifestyle habits" loading="lazy"></div>
+                            <span class="story-cat">Healthy Living</span>
+                            <h3 class="story-title">10 Simple Tips for a Healthier Lifestyle</h3>
+                            <p class="story-dek">Small daily habits that add up to big changes over time.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/sleep-apnea-the-silent-nighttime-threat.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/sleep_apnea_you_are_not_alone.png" alt="Sleep apnea awareness" loading="lazy"></div>
+                            <span class="story-cat">Sleep</span>
+                            <h3 class="story-title">Sleep Apnea: The Silent Nighttime Threat</h3>
+                            <p class="story-dek">The warning signs, the risks, and why sleep quality matters.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/the-power-of-mindfulness-how-to-reduce-stress.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/mindfulness_how_to_reduce_stress.jpg" alt="Mindfulness practice" loading="lazy"></div>
+                            <span class="story-cat">Mental Health</span>
+                            <h3 class="story-title">The Power of Mindfulness: How to Reduce Stress</h3>
+                            <p class="story-dek">Simple mindfulness practices that support calmer, clearer days.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/daily-water-intake-recommended-amount-limits.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/drinking_water_pure.png" alt="Glass of drinking water" loading="lazy"></div>
+                            <span class="story-cat">Nutrition</span>
+                            <h3 class="story-title">How Much Water Should I Drink a Day?</h3>
+                            <p class="story-dek">Recommended amounts, the limits, and signs you need more.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/understanding-congestive-heart-failure-causes-symp.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/Congestive_Heart_Failure_In_Detailed.jpg" alt="Heart health illustration" loading="lazy"></div>
+                            <span class="story-cat">Heart Health</span>
+                            <h3 class="story-title">Understanding Congestive Heart Failure</h3>
+                            <p class="story-dek">Causes, symptoms, and how the condition is treated.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/omega-3-the-essential-fat-for-better-health.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/omega3_drop_picture.png" alt="Omega-3 oil drop" loading="lazy"></div>
+                            <span class="story-cat">Nutrition</span>
+                            <h3 class="story-title">The Power of Omega-3: Why You Need It</h3>
+                            <p class="story-dek">Why this essential fat matters and the best places to get it.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/rheumatoid-arthritis-living-with-pain-and-fighting.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/Rheumatoid-arthritis-hand.jpg" alt="Hand affected by rheumatoid arthritis" loading="lazy"></div>
+                            <span class="story-cat">Conditions</span>
+                            <h3 class="story-title">Rheumatoid Arthritis: Living with Pain and Fighting Back</h3>
+                            <p class="story-dek">What RA is and practical ways people manage it day to day.</p>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="blog/top-modern-health-trends-of-2025.html" class="story-card">
+                            <div class="story-media"><img src="media/blog_images/healthcare_trend_modern.jpg" alt="Modern healthcare technology" loading="lazy"></div>
+                            <span class="story-cat">Trends</span>
+                            <h3 class="story-title">Top Modern Health Trends of 2025</h3>
+                            <p class="story-dek">The ideas shaping how people think about wellness now.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools band -->
+        <section class="band">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Free health tools</h2>
+                    <p>Quick calculators to help you understand your numbers.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <a href="tools/bmi_calculator.html" class="tool-card">
+                            <span class="tool-icon"><i class="fas fa-calculator"></i></span>
+                            <div>
+                                <h3>BMI Calculator</h3>
+                                <p>Check your body mass index and see what the ranges mean.</p>
+                                <span class="btn-link-arrow">Calculate BMI <i class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="tools/calorie_calculator.html" class="tool-card alt">
+                            <span class="tool-icon"><i class="fas fa-fire"></i></span>
+                            <div>
+                                <h3>Daily Calorie Calculator</h3>
+                                <p>Estimate how many calories you need to maintain, lose, or gain weight.</p>
+                                <span class="btn-link-arrow">Estimate calories <i class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4">
+                        <a href="shop/index.html" class="tool-card">
+                            <span class="tool-icon" style="background:var(--warm);color:var(--ink)"><i class="fas fa-shopping-bag"></i></span>
+                            <div>
+                                <h3>Wellness Products</h3>
+                                <p>Curated picks: smart scales, supplements, and skincare essentials.</p>
+                                <span class="btn-link-arrow">Browse products <i class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrition -->
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Nutrition &amp; diet</h2>
+                    <a class="btn-link-arrow" href="blog/category-nutrition-diet.html">More nutrition <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="row g-4 g-lg-5">
+                    <div class="col-lg-6">
+                        <a href="blog/top-5-superfoods-you-need-in-your-diet.html" class="story-card lead-story lead-sm">
+                            <div class="story-media"><img src="media/blog_images/superfoods_avocado.jpg" alt="Avocado and superfoods" loading="lazy"></div>
+                            <span class="story-cat">Nutrition</span>
+                            <h3 class="story-title">Top 5 Superfoods You Need in Your Diet</h3>
+                            <p class="story-dek">Nutrient-dense foods that are easy to add to everyday meals.</p>
+                        </a>
+                    </div>
+                    <div class="col-lg-6">
+                        <a href="blog/the-power-of-probiotics-why-your-gut-needs-them.html" class="story-row">
+                            <div><span class="story-cat">Gut Health</span><h3 class="story-title">The Power of Probiotics: Why Your Gut Needs Them</h3></div>
+                            <img src="media/blog_images/probiotics_medicine_pills.jpg" alt="Probiotic capsules" loading="lazy">
+                        </a>
+                        <a href="blog/calorie-the-proven-and-ultimate-weight-loss-factor.html" class="story-row">
+                            <div><span class="story-cat">Weight Loss</span><h3 class="story-title">Calorie: The Proven and Ultimate Weight Loss Factor</h3></div>
+                            <img src="media/blog_images/weight_loss_factor_food.jpg" alt="Healthy food portions" loading="lazy">
+                        </a>
+                        <a href="blog/ultimate-fruits-for-weight-loss-top-10-fat-burnin.html" class="story-row">
+                            <div><span class="story-cat">Weight Loss</span><h3 class="story-title">Ultimate Fruits for Weight Loss: Top 10 Picks</h3></div>
+                            <img src="media/blog_images/all_fruits_top_10.png" alt="Assorted fruits" loading="lazy">
+                        </a>
+                        <a href="blog/how-to-manage-calorie-intake-and-hunger.html" class="story-row">
+                            <div><span class="story-cat">Nutrition</span><h3 class="story-title">How to Manage Calorie Intake and Hunger</h3></div>
+                            <img src="media/blog_images/manage_calorie_intake_and_hunger.jpg" alt="Balanced plate of food" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mental health + Most read -->
+        <section class="pt-5">
+            <div class="container">
+                <div class="row g-4 g-lg-5">
                     <div class="col-lg-8">
                         <div class="section-heading">
-                            <h2>Trending Now</h2>
-                            <p>Popular reads from across healthume.</p>
+                            <h2>Mind &amp; body</h2>
+                            <a class="btn-link-arrow" href="blog/category-mental-health.html">More mental health <i class="fas fa-arrow-right"></i></a>
                         </div>
-
-                        <div class="list-group mb-5">
-                            <a href="blog/keys-to-a-happy-childhood.html"
-                                class="list-group-item list-group-item-action d-flex flex-column flex-md-row align-items-md-center mb-3 p-3 trending-item">
-                                <img src="media/blog_images/keys_to_childhood_health.png"
-                                    class="me-md-3 mb-2 mb-md-0 rounded" alt="Keys to a Happy Childhood" loading="lazy">
-                                <div class="flex-grow-1">
-                                    <h3 class="h5 mb-1">Keys to a Happy Childhood</h3>
-                                    <p class="mb-1 text-muted small">Build a happy childhood with unconditional love,
-                                        quality family time, and healthy routines.</p>
-                                    <small class="text-muted">July 28, 2025</small>
-                                </div>
-                            </a>
-
-                            <a href="blog/25-effective-ways-to-lose-weight.html"
-                                class="list-group-item list-group-item-action d-flex flex-column flex-md-row align-items-md-center mb-3 p-3 trending-item">
-                                <img src="media/blog_images/25_ways_to_lose_weights.png"
-                                    class="me-md-3 mb-2 mb-md-0 rounded" alt="25+ Effective Ways to Lose Weight"
-                                    loading="lazy">
-                                <div class="flex-grow-1">
-                                    <h3 class="h5 mb-1">25+ Effective Ways to Lose Weight</h3>
-                                    <p class="mb-1 text-muted small">Losing weight can be challenging, but the right
-                                        strategies make it easier to stay consistent.</p>
-                                    <small class="text-muted">July 28, 2025</small>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="section-heading">
-                            <h2>More Top Reads</h2>
-                            <p>Curated articles worth your time.</p>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-6 mb-4">
-                                <article class="card h-100 top-read-card">
-                                    <a href="blog/the-power-of-mindfulness-how-to-reduce-stress.html">
-                                        <img src="media/blog_images/mindfulness_how_to_reduce_stress.jpg"
-                                            class="card-img-top" alt="The Power of Mindfulness: How to Reduce Stress"
-                                            loading="lazy">
-                                    </a>
-                                    <div class="card-body d-flex flex-column">
-                                        <h3 class="h5 card-title">The Power of Mindfulness: How to Reduce Stress</h3>
-                                        <p class="card-text text-muted small">Learn how mindfulness can support your
-                                            mental health and reduce daily stress.</p>
-                                        <div class="mt-auto">
-                                            <a href="blog/the-power-of-mindfulness-how-to-reduce-stress.html"
-                                                class="btn btn-outline-primary btn-sm">Read More</a>
-                                        </div>
-                                    </div>
-                                </article>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <a href="blog/mental-health-youre-not-alone.html" class="story-card">
+                                    <div class="story-media"><img src="media/blog_images/Mental_health_you_are_not_alone.png" alt="Mental health support" loading="lazy"></div>
+                                    <span class="story-cat">Mental Health</span>
+                                    <h3 class="story-title">Mental Health: You're Not Alone</h3>
+                                    <p class="story-dek">Why talking about mental health matters, and where to start.</p>
+                                </a>
                             </div>
-
-                            <div class="col-md-6 mb-4">
-                                <article class="card h-100 top-read-card">
-                                    <a href="blog/top-5-superfoods-you-need-in-your-diet.html">
-                                        <img src="media/blog_images/superfoods_avocado.jpg" class="card-img-top"
-                                            alt="Top 5 Superfoods You Need in Your Diet" loading="lazy">
-                                    </a>
-                                    <div class="card-body d-flex flex-column">
-                                        <h3 class="h5 card-title">Top 5 Superfoods You Need in Your Diet</h3>
-                                        <p class="card-text text-muted small">Boost your nutrition with these simple,
-                                            powerful food choices.</p>
-                                        <div class="mt-auto">
-                                            <a href="blog/top-5-superfoods-you-need-in-your-diet.html"
-                                                class="btn btn-outline-primary btn-sm">Read More</a>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-
-                            <div class="col-md-6 mb-4">
-                                <article class="card h-100 top-read-card">
-                                    <a href="blog/calorie-the-proven-and-ultimate-weight-loss-factor.html">
-                                        <img src="media/blog_images/weight_loss_factor_food.jpg" class="card-img-top"
-                                            alt="Calorie: The Proven and Ultimate Weight Loss Factor" loading="lazy">
-                                    </a>
-                                    <div class="card-body d-flex flex-column">
-                                        <h3 class="h5 card-title">Calorie: The Proven and Ultimate Weight Loss Factor
-                                        </h3>
-                                        <p class="card-text text-muted small">When it comes to losing weight, calorie
-                                            balance plays a major role.</p>
-                                        <div class="mt-auto">
-                                            <a href="blog/calorie-the-proven-and-ultimate-weight-loss-factor.html"
-                                                class="btn btn-outline-primary btn-sm">Read More</a>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-
-                            <div class="col-md-6 mb-4">
-                                <article class="card h-100 top-read-card">
-                                    <a href="blog/how-to-manage-calorie-intake-and-hunger.html">
-                                        <img src="media/blog_images/manage_calorie_intake_and_hunger.jpg"
-                                            class="card-img-top" alt="How to Manage Calorie Intake and Hunger"
-                                            loading="lazy">
-                                    </a>
-                                    <div class="card-body d-flex flex-column">
-                                        <h3 class="h5 card-title">How to Manage Calorie Intake and Hunger</h3>
-                                        <p class="card-text text-muted small">Feeling hungry all the time is a common
-                                            struggle, especially while dieting.</p>
-                                        <div class="mt-auto">
-                                            <a href="blog/how-to-manage-calorie-intake-and-hunger.html"
-                                                class="btn btn-outline-primary btn-sm">Read More</a>
-                                        </div>
-                                    </div>
-                                </article>
+                            <div class="col-md-6">
+                                <a href="blog/keys-to-a-happy-childhood.html" class="story-card">
+                                    <div class="story-media"><img src="media/blog_images/keys_to_childhood_health.png" alt="Happy childhood" loading="lazy"></div>
+                                    <span class="story-cat">Parenting</span>
+                                    <h3 class="story-title">Keys to a Happy Childhood</h3>
+                                    <p class="story-dek">Love, routine, and room to explore: what helps kids thrive.</p>
+                                </a>
                             </div>
                         </div>
                     </div>
-
                     <aside class="col-lg-4">
-                        <section class="card sidebar-card mb-4">
-                            <div class="card-body">
-                                <h2 class="h5 card-title mb-3">Explore By Category</h2>
-                                <ul class="list-group list-group-flush">
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        <a href="blog/category-mental-health.html" class="text-decoration-none">Mental
-                                            Health</a>
-                                        <span class="badge rounded-pill">3</span>
-                                    </li>
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        <a href="blog/category-nutrition-diet.html"
-                                            class="text-decoration-none">Nutrition &amp; Diet</a>
-                                        <span class="badge rounded-pill">9</span>
-                                    </li>
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        <a href="blog/category-physical-health.html"
-                                            class="text-decoration-none">Physical Health</a>
-                                        <span class="badge rounded-pill">16</span>
-                                    </li>
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        <a href="blog/category-skin-beauty.html" class="text-decoration-none">Skin &amp;
-                                            Beauty</a>
-                                        <span class="badge rounded-pill">1</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </section>
-
-                        <section class="card sidebar-card newsletter-card text-white">
-                            <div class="card-body">
-                                <div class="newsletter-icon"><i class="fas fa-paper-plane"></i></div>
-                                <h2 class="h5 card-title text-center mb-3">Get our wellness newsletter</h2>
-                                <p class="card-text text-center small">
-                                    Filter out the noise and nurture your inbox with health and wellness advice that's
-                                    inclusive and rooted in medical expertise.
-                                </p>
-                                <form action="javascript:void(0);" onsubmit="mockNewsletterSubscribe(this)">
-                                    <div class="mb-3">
-                                        <label for="newsletter-email" class="visually-hidden">Email address</label>
-                                        <input id="newsletter-email" type="email" name="email" class="form-control"
-                                            placeholder="Your email address" required>
-                                    </div>
-                                    <div class="d-grid">
-                                        <button type="submit" class="btn btn-warning">Get Health Tips Direct to Your
-                                            Inbox</button>
-                                    </div>
-                                    <p class="text-center small mt-2 mb-0">Your privacy is important to us. We'll never
-                                        share your information.</p>
-                                </form>
-                            </div>
-                        </section>
+                        <div class="section-heading">
+                            <h2>Most read</h2>
+                        </div>
+                        <ol class="ranked-list">
+                            <li><a href="blog/25-effective-ways-to-lose-weight.html"><h3 class="story-title">25+ Effective Ways to Lose Weight</h3></a></li>
+                            <li><a href="blog/how-to-lose-belly-fat-a-complete-guide.html"><h3 class="story-title">How to Lose Belly Fat: A Guide to Shedding Stubborn Fat</h3></a></li>
+                            <li><a href="blog/ozempic-for-weight-loss.html"><h3 class="story-title">Ozempic for Weight Loss: Is It Effective?</h3></a></li>
+                            <li><a href="blog/hepatitis-c-what-you-need-to-know.html"><h3 class="story-title">Hepatitis C: What You Need to Know</h3></a></li>
+                            <li><a href="blog/the-science-of-weight-gain-and-loss.html"><h3 class="story-title">The Science of Weight Gain and Loss</h3></a></li>
+                        </ol>
                     </aside>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="pt-5 pb-3 mt-5">
+    <!-- ===== Healthume shared footer ===== -->
+    <footer class="site-footer">
         <div class="container">
-            <hr class="footer-sep">
-            <div class="text-center small">
-                <p>&copy; 2026 healthume. All rights reserved.</p>
-                <p>
-                    <a href="privacy-policy.html" class="text-white text-decoration-none mx-2">Privacy Policy</a>
-                    <span class="text-white-50">|</span>
-                    <a href="terms-of-service.html" class="text-white text-decoration-none mx-2">Terms of Service</a>
-                </p>
+            <section class="footer-newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+                <div>
+                    <h2 id="newsletter-heading">Get our wellness newsletter</h2>
+                    <p>Practical health tips, new articles and tools, delivered to your inbox. No spam.</p>
+                </div>
+                <div>
+                    <form action="javascript:void(0);" onsubmit="mockNewsletterSubscribe(this)">
+                        <label for="footer-newsletter-email" class="visually-hidden">Email address</label>
+                        <input id="footer-newsletter-email" type="email" name="email" class="form-control"
+                            placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-warning">Sign up</button>
+                    </form>
+                    <small>Your privacy is important to us. See our <a href="privacy-policy.html">Privacy Policy</a>.</small>
+                </div>
+            </section>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a class="footer-brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>healthume
+                    </a>
+                    <p class="footer-disclaimer">Healthume shares clear, practical health and wellness information.
+                        Our content is for general education only and is not a substitute for professional medical
+                        advice, diagnosis, or treatment.</p>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Health Topics</h3>
+                    <ul class="footer-links">
+                        <li><a href="blog/category-mental-health.html">Mental Health</a></li>
+                        <li><a href="blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
+                        <li><a href="blog/category-physical-health.html">Physical Health</a></li>
+                        <li><a href="blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
+                        <li><a href="blog/index.html">All Articles</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="tools/bmi_calculator.html">BMI Calculator</a></li>
+                        <li><a href="tools/calorie_calculator.html">Calorie Calculator</a></li>
+                        <li><a href="search.html">Search</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="shop/index.html">All Products</a></li>
+                        <li><a href="shop/category-supplements.html">Supplements</a></li>
+                        <li><a href="shop/category-fitness-equipment.html">Fitness Equipment</a></li>
+                        <li><a href="shop/category-personal-care.html">Personal Care</a></li>
+                        <li><a href="shop/category-health-monitoring-devices.html">Health Monitoring</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h3 class="footer-title">About</h3>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 healthume. All rights reserved.</span>
+                <nav aria-label="Legal">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                </nav>
             </div>
         </div>
     </footer>
+    <!-- ===== /shared footer ===== -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
