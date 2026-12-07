@@ -60,7 +60,7 @@ python3 scripts/publish_post.py /tmp/spec.json
 
 The script creates the article page, the image (SVG + JPG), registers the post on the blog index
 pages, the category pages, the home page "Latest in wellness" grid and `js/search-db.js`, updates
-pagination, `sitemap.xml` and `robots.txt`, and runs `scripts/apply_layout.py`.
+pagination, `sitemap.xml` and `robots.txt`, and runs `scripts/apply_layout.py` (which also adds the Google Tag Manager tag GTM-WT3MZS9Q to every page).
 
 ## 5. Verify
 - `git status` shows only the expected files.
