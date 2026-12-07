@@ -149,6 +149,8 @@ def footer(p):
                 </div>
             </div>
 
+            <p class="footer-ai-note small mb-0 mt-3">Some content on Healthume is created with the help of AI tools and is for informational purposes only, not medical advice.</p>
+
             <div class="footer-bottom">
                 <span>&copy; 2026 healthume. All rights reserved.</span>
                 <nav aria-label="Legal">

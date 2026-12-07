@@ -1061,6 +1061,7 @@ footer .text-white { color: rgba(255, 255, 255, .85) !important; }
   line-height: 1.6;
   max-width: 46ch;
 }
+.footer-ai-note { color: rgba(255, 255, 255, .6); font-size: .8rem; line-height: 1.5; }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
