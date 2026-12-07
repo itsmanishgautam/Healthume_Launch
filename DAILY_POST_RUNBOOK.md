@@ -1,10 +1,16 @@
 # Daily trending post: runbook for the scheduled task
 
-A scheduled cloud task runs this runbook several times a day. Exactly one new article is
-published per US Central day, at a varying time. Edit this file to change how posts are written.
+A scheduled cloud task starts once a day just after midnight US Central. It picks a random time
+later that day, waits until then, and publishes exactly one new article. Edit this file to change
+how posts are written.
 
-## 0. Gate
-Run `python3 scripts/daily_gate.py`. If it prints `SKIP`, stop immediately: do nothing else.
+## 0. Gate and random time
+1. Run `python3 scripts/daily_gate.py --pick-time`. If it prints `SKIP`, stop: do nothing else.
+2. If it prints `WAIT_UNTIL: <time>`, schedule a one-shot reminder to this same session at that
+   time (send_later with `at` set to that exact value), end the turn, and continue from step 3
+   when the reminder arrives. If scheduling a reminder is not possible, continue right away.
+3. When resuming, pull the latest main (`git pull --ff-only` or a fresh shallow clone), then run
+   `python3 scripts/daily_gate.py --force`. If it prints `SKIP`, stop.
 
 ## 1. Pick a trending topic
 - Search the web for what is trending in health and wellness **this week** (news sites such as

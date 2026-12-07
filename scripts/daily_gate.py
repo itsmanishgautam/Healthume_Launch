@@ -7,6 +7,7 @@ The last slot always publishes if nothing went out yet, so there is exactly one
 post per day at a varying time.
 
 Prints POST or SKIP (and the reason). Exit code is 0 either way.
+With --pick-time: prints WAIT_UNTIL: <local time> (a random time later today) or POST: now.
 """
 import datetime as dt
 import pathlib
@@ -24,6 +25,16 @@ for f in (ROOT / 'blog').glob('*.html'):
     if marker in f.read_text(encoding='utf-8', errors='ignore'):
         print(f'SKIP: already published today ({f.name})')
         sys.exit(0)
+if '--pick-time' in sys.argv:
+    # random publish time later today, between 06:00 and 22:59 local (and at least 5 min from now)
+    start = max(now + dt.timedelta(minutes=5), now.replace(hour=6, minute=0, second=0, microsecond=0))
+    end = now.replace(hour=22, minute=59, second=0, microsecond=0)
+    if start >= end:
+        print('POST: now')
+    else:
+        t = start + dt.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))
+        print(f"WAIT_UNTIL: {t:%Y-%m-%dT%H:%M:00}[America/Chicago]")
+    sys.exit(0)
 if '--force' in sys.argv:
     print('POST: forced')
     sys.exit(0)
