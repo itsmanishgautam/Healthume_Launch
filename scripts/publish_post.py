@@ -44,7 +44,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOG = ROOT / 'blog'
 IMG = ROOT / 'media' / 'blog_images'
-BASE = 'https://healthume.com/'
+BASE = 'https://www.healthume.com/'
 PER_PAGE = 10
 HOME_LATEST = 8
 
@@ -196,7 +196,7 @@ def article_html(spec, img, arts, n_words, today):
     ld_html = '\n'.join(
         '    <script type="application/ld+json">\n    ' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '\n    </script>'
         for x in ld)
-    t_full = f'{title} - healthume'
+    t_full = f'{title} | Healthume'
     takeaways = '\n'.join(f'                            <li>{esc(t)}</li>' for t in spec['takeaways'])
     faq = '\n'.join(
         f'                    <h3>{esc(f["q"])}</h3>\n                    <p>{esc(f["a"])}</p>' for f in spec['faq'])
@@ -428,12 +428,12 @@ def fix_listing_meta(stem):
     """Give every page of a listing chain a unique title, a description and a self canonical."""
     names = {v: k for k, v in CATEGORIES.items()}
     label = 'All Articles' if stem == 'index' else f'{names[stem]} Articles'
-    desc = ('Browse health and wellness articles on healthume: nutrition, mental health, physical health, skincare and more.'
+    desc = ('Browse health and wellness articles on Healthume: nutrition, mental health, physical health, skincare and more.'
             if stem == 'index' else
-            f'Browse {names.get(stem, "")} articles on healthume: practical, evidence-informed health and wellness guides.')
+            f'Browse {names.get(stem, "")} articles on Healthume: practical, evidence-informed health and wellness guides.')
     for k, f in enumerate(chain_files(stem), 1):
         s = f.read_text(encoding='utf-8')
-        title = label + (f' - Page {k}' if k > 1 else '') + ' | healthume'
+        title = label + (f' - Page {k}' if k > 1 else '') + ' | Healthume'
         url = f'{BASE}blog/{f.name}'
         s = re.sub(r'<title>.*?</title>', lambda _m: f'<title>{esc(title)}</title>', s, count=1, flags=re.S)
         d = desc + (f' Page {k}.' if k > 1 else '')

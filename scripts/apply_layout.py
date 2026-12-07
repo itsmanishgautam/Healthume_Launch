@@ -142,9 +142,11 @@ def footer(p):
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">About</h3>
                     <ul class="footer-links">
+                        <li><a href="{p}about.html">About Healthume</a></li>
+                        <li><a href="{p}about.html#editorial-policy">Editorial Policy</a></li>
+                        <li><a href="mailto:support@healthume.com">Contact</a></li>
                         <li><a href="{p}privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="{p}terms-of-service.html">Terms of Service</a></li>
-                        <li><a href="#newsletter">Newsletter</a></li>
                     </ul>
                 </div>
             </div>
@@ -277,3 +279,7 @@ for f in sorted(ROOT.rglob('*.html')):
         f.write_text(s, encoding='utf-8')
     report.append(f'{rel}: {", ".join(notes) or "ok"}')
 print('\n'.join(report))
+
+# SEO pass (titles, meta, canonicals, social tags, schema, lazy images, sitemap) on every page
+import subprocess  # noqa: E402
+subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / 'seo.py'), str(ROOT)], check=True)

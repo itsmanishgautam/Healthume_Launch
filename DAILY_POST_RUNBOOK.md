@@ -60,7 +60,7 @@ python3 scripts/publish_post.py /tmp/spec.json
 
 The script creates the article page, the image (SVG + JPG), registers the post on the blog index
 pages, the category pages, the home page "Latest in wellness" grid and `js/search-db.js`, updates
-pagination, `sitemap.xml` and `robots.txt`, and runs `scripts/apply_layout.py` (which also adds the Google Tag Manager tag GTM-WT3MZS9Q to every page).
+pagination, `sitemap.xml` and `robots.txt`, and runs `scripts/apply_layout.py` (which also adds the Google Tag Manager tag GTM-WT3MZS9Q to every page and then runs `scripts/seo.py`, which writes titles, meta descriptions, www canonicals, Open Graph/Twitter tags, JSON-LD schema, lazy images and the sitemap for every page). The site's canonical host is `https://www.healthume.com/`; never hard-code the bare domain.
 
 ## 5. Verify
 - `git status` shows only the expected files.
@@ -77,5 +77,5 @@ If the push is rejected because main moved, fetch, rebase onto `origin/main`, an
 Never force-push.
 
 ## 7. Report
-Finish with a short summary: the title, the live URL `https://healthume.com/blog/<slug>.html`,
+Finish with a short summary: the title, the live URL `https://www.healthume.com/blog/<slug>.html`,
 the sources used, and why the topic was chosen.

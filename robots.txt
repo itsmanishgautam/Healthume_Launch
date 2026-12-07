@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://healthume.com/sitemap.xml
+Sitemap: https://www.healthume.com/sitemap.xml

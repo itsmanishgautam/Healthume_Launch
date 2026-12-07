@@ -1,7 +1,7 @@
 # Complete Guide & Instructions: Adding New Content to Healthume
 
 > **Purpose for AI Agents & Developers:**  
-> This document is an exhaustive, self-contained specification for adding any new content (articles, product pages, interactive tools, or on-page sections) to the **Healthume** static website (`https://healthume.com/`).  
+> This document is an exhaustive, self-contained specification for adding any new content (articles, product pages, interactive tools, or on-page sections) to the **Healthume** static website (`https://www.healthume.com/`).  
 > Any AI or developer reading this guide must follow the exact structure, CSS design system, navigation hierarchy, relative pathing conventions, and search indexing rules specified below.
 
 ---
@@ -23,7 +23,7 @@
 ## 1. Site Architecture & Tech Stack
 
 - **Site Name:** Healthume (`healthume`)
-- **Canonical Base URL:** `https://healthume.com/`
+- **Canonical Base URL:** `https://www.healthume.com/`
 - **Technology:** Pure Static HTML5, Vanilla JavaScript (ES6), CSS3, Bootstrap 5.3.0, FontAwesome 6 (free solid/regular/brand icons), Service Worker (`sw.js`).
 - **Google AdSense Client ID:** `ca-pub-3582391366443366`
 - **Default Publishing Year:** `2026`
@@ -167,20 +167,20 @@ Adjust relative paths (`../` vs no prefix) depending on directory depth:
     <meta name="description" content="[META DESCRIPTION 150-160 CHARS]">
     <meta name="keywords" content="[COMMA_SEPARATED_KEYWORDS]">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-    <link rel="canonical" href="https://healthume.com/[EXACT_PAGE_PATH]">
+    <link rel="canonical" href="https://www.healthume.com/[EXACT_PAGE_PATH]">
 
     <!-- OpenGraph -->
     <meta property="og:type" content="article"> <!-- or "website", "product" -->
     <meta property="og:title" content="[PAGE TITLE] - healthume">
     <meta property="og:description" content="[META DESCRIPTION]">
-    <meta property="og:url" content="https://healthume.com/[EXACT_PAGE_PATH]">
-    <meta property="og:image" content="https://healthume.com/[IMAGE_PATH]">
+    <meta property="og:url" content="https://www.healthume.com/[EXACT_PAGE_PATH]">
+    <meta property="og:image" content="https://www.healthume.com/[IMAGE_PATH]">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="[PAGE TITLE] - healthume">
     <meta name="twitter:description" content="[META DESCRIPTION]">
-    <meta name="twitter:image" content="https://healthume.com/[IMAGE_PATH]">
+    <meta name="twitter:image" content="https://www.healthume.com/[IMAGE_PATH]">
 
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -264,20 +264,20 @@ blog/<article-slug>.html
     <meta name="description" content="[150-160 characters describing the article benefits and summary]">
     <meta name="keywords" content="[keyword 1, keyword 2, keyword 3]">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-    <link rel="canonical" href="https://healthume.com/blog/[article-slug].html">
+    <link rel="canonical" href="https://www.healthume.com/blog/[article-slug].html">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="[Article Title] | Daily Wellness Guide - healthume">
     <meta property="og:description" content="[Article Summary]">
-    <meta property="og:url" content="https://healthume.com/blog/[article-slug].html">
-    <meta property="og:image" content="https://healthume.com/media/blog_images/[image-filename].jpg">
+    <meta property="og:url" content="https://www.healthume.com/blog/[article-slug].html">
+    <meta property="og:image" content="https://www.healthume.com/media/blog_images/[image-filename].jpg">
     <meta property="article:published_time" content="2026-06-03">
     <meta property="article:modified_time" content="2026-06-03">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="[Article Title] | Daily Wellness Guide - healthume">
     <meta name="twitter:description" content="[Article Summary]">
-    <meta name="twitter:image" content="https://healthume.com/media/blog_images/[image-filename].jpg">
+    <meta name="twitter:image" content="https://www.healthume.com/media/blog_images/[image-filename].jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,27 +293,27 @@ blog/<article-slug>.html
       "@type": "BlogPosting",
       "headline": "[Article Title]",
       "image": [
-        "https://healthume.com/media/blog_images/[image-filename].jpg"
+        "https://www.healthume.com/media/blog_images/[image-filename].jpg"
       ],
       "datePublished": "2026-06-03",
       "dateModified": "2026-06-03",
       "author": {
         "@type": "Organization",
         "name": "healthume",
-        "url": "https://healthume.com/index.html"
+        "url": "https://www.healthume.com/index.html"
       },
       "publisher": {
         "@type": "Organization",
         "name": "healthume",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://healthume.com/media/logo.png"
+          "url": "https://www.healthume.com/media/logo.png"
         }
       },
       "description": "[Article Summary]",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "url": "https://healthume.com/blog/[article-slug].html"
+        "url": "https://www.healthume.com/blog/[article-slug].html"
       }
     }
     </script>
@@ -328,25 +328,25 @@ blog/<article-slug>.html
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://healthume.com/index.html"
+          "item": "https://www.healthume.com/index.html"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Articles",
-          "item": "https://healthume.com/blog/index.html"
+          "item": "https://www.healthume.com/blog/index.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "[Category Name]",
-          "item": "https://healthume.com/blog/[category-filename].html"
+          "item": "https://www.healthume.com/blog/[category-filename].html"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "[Article Title]",
-          "item": "https://healthume.com/blog/[article-slug].html"
+          "item": "https://www.healthume.com/blog/[article-slug].html"
         }
       ]
     }
@@ -792,7 +792,7 @@ Before considering your work complete, execute this verification protocol:
   - The appropriate nav link has the `.active` class (e.g. `nav-link active` on "Articles" or "Products").
 - [ ] **4. SEO & Metadata:**
   - `<title>`, `<meta name="description">`, and `<link rel="canonical">` point to the live URL.
-  - OpenGraph and Twitter cards configured with full `https://healthume.com/` URLs.
+  - OpenGraph and Twitter cards configured with full `https://www.healthume.com/` URLs.
   - Schema.org JSON-LD structured data included and valid.
   - AdSense meta tag `<meta name="google-adsense-account" content="ca-pub-3582391366443366">` present.
 - [ ] **5. Design System Classes Reused:**
