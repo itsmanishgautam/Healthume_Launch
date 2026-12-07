@@ -322,7 +322,7 @@ def article_html(spec, specs):
         {"@context": "https://schema.org", "@type": "Article", "headline": title,
          "description": spec['description'], "image": [img_url], "datePublished": pub, "dateModified": upd,
          "articleSection": cat, "keywords": spec['keywords'], "wordCount": n_words, "inLanguage": "en",
-         "author": {"@type": "Organization", "name": "Healthume Editorial Team",
+         "author": {"@type": "Organization", "name": "Marcus Gautam",
                     "url": f"{BASE}about.html#editorial-team"},
          "publisher": {"@id": f"{BASE}#organization", "@type": "Organization", "name": "Healthume",
                        "logo": {"@type": "ImageObject", "url": f"{BASE}media/logo.png"}},
@@ -381,7 +381,7 @@ def article_html(spec, specs):
     <title>{esc(t_full)}</title>
     <meta name="description" content="{esc(spec['description'])}">
     <meta name="keywords" content="{esc(spec['keywords'])}">
-    <meta name="author" content="Healthume Editorial Team">
+    <meta name="author" content="Marcus Gautam">
     <meta property="article:published_time" content="{pub}">
     <meta property="article:modified_time" content="{upd}">
     <meta property="article:section" content="{esc(cat)}">
@@ -416,7 +416,7 @@ def article_html(spec, specs):
                     <div class="article-byline">
                         <span class="byline-avatar" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
                         <div>
-                            <div>By <a href="../about.html#editorial-team">Healthume Editorial Team</a></div>
+                            <div>By <a href="../about.html#editorial-team">Marcus Gautam</a></div>
                             <div class="small text-muted">Published <time datetime="{pub}">{pretty(pub)}</time>{upd_html} · {read_min} min read</div>
                         </div>
                         <a class="evidence-badge" href="#sources"><i class="fas fa-check-circle" aria-hidden="true"></i> {len(spec['sources'])} sources cited</a>
@@ -451,7 +451,7 @@ def article_html(spec, specs):
                     </ol>
                     <div class="editorial-note">
                         <p><strong>Health note:</strong> This article is for general education and does not diagnose, treat, or replace advice from a qualified healthcare professional. Individual needs vary; talk with your doctor or pharmacist before changing medicines, supplements, diet, or exercise, and seek urgent care for severe or sudden symptoms.</p>
-                        <p><strong>How we wrote this:</strong> The Healthume Editorial Team researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="../about.html#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
+                        <p><strong>How we wrote this:</strong> The Marcus Gautam researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="../about.html#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
                         <p class="mb-0"><strong>Spot an error?</strong> Email <a href="mailto:support@healthume.com?subject=Correction%3A%20{slug}">support@healthume.com</a> and we will review it. See our <a href="../about.html#corrections">corrections policy</a>.</p>
                     </div>
                 </div>
@@ -856,7 +856,7 @@ def build_hub(specs):
                 <span class="hero-kicker"><i class="fas fa-layer-group" aria-hidden="true"></i> Topic hub</span>
                 <h1 class="hero-title mt-3">Weight &amp; Metabolic Health</h1>
                 <p class="hero-text">A step-by-step, source-backed guide to managing your weight and protecting your heart, blood pressure and sleep. {n} in-depth guides, each with cited sources and a clear "when to see a doctor" section.</p>
-                <p class="small text-muted mb-0">By <a href="../about.html#editorial-team">Healthume Editorial Team</a> · Last updated <time datetime="{newest}">{pretty(newest)}</time></p>
+                <p class="small text-muted mb-0">By <a href="../about.html#editorial-team">Marcus Gautam</a> · Last updated <time datetime="{newest}">{pretty(newest)}</time></p>
             </header>
 
             <section class="hub-section" aria-labelledby="key-facts">

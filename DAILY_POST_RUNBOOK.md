@@ -90,7 +90,7 @@ Read the finished article once as a careful editor and confirm every point:
 - The "when to see a doctor" section names the red-flag symptoms that need urgent care.
 - Medicines are described as their approved uses; off-label use is labeled as such.
 - Nothing sounds like a person, doctor or reviewer wrote it who did not. The byline stays
-  "Healthume Editorial Team". Never invent people, credentials, quotes, reviews or statistics.
+  "Marcus Gautam". Never invent people, credentials, quotes, reviews or statistics.
 - If any point fails, fix the spec and run `--check` again. If you cannot fix it, skip the day.
 
 ## 5. Verify

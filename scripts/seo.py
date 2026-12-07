@@ -331,7 +331,7 @@ def process(f):
     if kind in ('article', 'guide') and not has_article:
         art = {"@type": "Article", "@id": url + '#article', "headline": (h1_of(s) or title)[:110],
                "description": desc, "image": [img], "inLanguage": "en",
-               "author": {"@type": "Organization", "name": "Healthume Editorial Team", "url": BASE + 'about.html'},
+               "author": {"@type": "Organization", "name": "Marcus Gautam", "url": BASE + 'about.html'},
                "publisher": {"@id": BASE + '#organization'},
                "mainEntityOfPage": {"@id": url + '#webpage'}, "isPartOf": {"@id": BASE + '#website'}}
         if date:
