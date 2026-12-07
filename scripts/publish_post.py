@@ -421,7 +421,7 @@ def article_html(spec, specs):
                         </div>
                         <a class="evidence-badge" href="#sources"><i class="fas fa-check-circle" aria-hidden="true"></i> {len(spec['sources'])} sources cited</a>
                     </div>
-                    <img src="../media/blog_images/{img}" class="img-fluid rounded-4 w-100 mt-3" width="1200" height="675" alt="{esc(spec['image_alt'])}" fetchpriority="high">
+                    <img src="../media/blog_images/{img}" class="article-hero-img rounded-4 mt-3" width="1200" height="675" alt="{esc(spec['image_alt'])}" fetchpriority="high">
                 </header>
 {hub_html}                <div class="tl-dr-box mb-4">
                     <strong>Quick summary</strong>

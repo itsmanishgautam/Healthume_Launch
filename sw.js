@@ -1,8 +1,8 @@
 // Service Worker to handle offline assets and intercept 404 errors for custom page rendering
-const CACHE_NAME = 'healthume-cache-v2';
+const CACHE_NAME = 'healthume-cache-v3';
 const ASSETS = [
   '/404.html',
-  '/css/style.css',
+  '/css/style.css?v=20261207b',
   '/index.html'
 ];
 

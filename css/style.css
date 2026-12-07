@@ -1190,3 +1190,8 @@ footer .text-white { color: rgba(255, 255, 255, .85) !important; }
 .pagination .page-item.disabled .page-link { color: #5d6275; }
 .btn-warning { color: #15172a; }
 .site-footer .footer-newsletter a.btn-warning, .site-footer .footer-newsletter a.btn-warning:hover { color: #15172a; }
+/* Article lead image: fixed 16:9 frame, never upscaled past its frame (old images vary in size and shape) */
+.article-card img.article-hero-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 340px; object-fit: contain; background: var(--surface-2); }
+@media (max-width: 767px) { .article-card img.article-hero-img { max-height: 240px; } }
+.content-body figure img { display: block; max-width: 100%; height: auto; max-height: 560px; width: auto; margin: 0 auto; }
+.content-body img:not(.article-hero-img) { max-width: 100%; height: auto; }

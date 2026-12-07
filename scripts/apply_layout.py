@@ -232,6 +232,13 @@ def add_fonts(s):
     return s
 
 
+CSS_VERSION = '20261207b'  # bump when css/style.css changes so browsers fetch the new file
+
+
+def css_version(s):
+    return re.sub(r'(href="(?:/|(?:\.\./)*)css/style\.css)(?:\?v=[^"]*)?"', rf'\1?v={CSS_VERSION}"', s)
+
+
 report = []
 for f in sorted(ROOT.rglob('*.html')):
     rel = f.relative_to(ROOT)
@@ -245,6 +252,7 @@ for f in sorted(ROOT.rglob('*.html')):
     s = add_gtm(s)
     s = add_icons(s)
     s = add_fonts(s)
+    s = css_version(s)
 
     # Header
     if H_RE.search(s):
