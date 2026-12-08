@@ -22,6 +22,7 @@ The spec is a JSON object:
   "category": "Mental Health | Nutrition & Diet | Physical Health | Skin & Beauty",
   "topic_label": "Short topic tag shown on cards, e.g. Sleep",
   "description": "Meta description, 120-160 characters",
+  "focus_keyword": "exact phrase people search",
   "keywords": "comma, separated, keywords",
   "dek": "One-sentence subtitle under the H1",
   "teaser": "1-2 sentence card teaser",
@@ -203,8 +204,8 @@ def validate(spec, update=False):
         die('body_html needs at least 4 <h2> sections')
     n = words(body)
     total = n + words(' '.join([spec['summary']] + spec['takeaways'] + [f['q'] + ' ' + f['a'] for f in spec['faq']]))
-    if not update and n < 900:
-        die(f'body_html has {n} words (want at least 900)')
+    if not update and n < 1100:
+        die(f'body_html has {n} words (want at least 1100)')
     if update and (n < 600 or total < 900):
         die(f'rewrite too thin: body {n} words (want 600+), article total {total} (want 900+)')
     full = ' '.join([spec['title'], spec['description'], spec['dek'], spec['summary'], body] +
@@ -227,6 +228,19 @@ def validate(spec, update=False):
         die('include at least 3 FAQ entries')
     if len(spec['takeaways']) < 3:
         die('include at least 3 key takeaways')
+    kw = spec.get('focus_keyword', '').strip().lower()
+    if not kw:
+        die('set focus_keyword (the exact phrase people search)')
+    first_p = re.search(r'<p>(.*?)</p>', body, re.S)
+    h2s = ' '.join(re.findall(r'<h2[^>]*>(.*?)</h2>', body, re.S)).lower()
+    words_kw = [w.rstrip('s') for w in re.findall(r'[a-z0-9]+', kw) if len(w) > 3] or kw.split()
+    has = lambda text: all(w in text.lower() for w in words_kw)
+    for name, text in [('title', spec['title']), ('description', spec['description']),
+                       ('first paragraph', first_p.group(1) if first_p else ''), ('an <h2>', h2s)]:
+        if not has(text):
+            die(f'focus keyword "{kw}" missing from {name}')
+    if len(re.findall(r'href="(?!https?:)', body)) < 2:
+        die('add at least 2 internal links in body_html')
     for r in spec.get('related', []):
         if r not in arts and r != spec['slug']:
             die(f'related slug not found: {r}')

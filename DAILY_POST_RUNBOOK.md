@@ -12,16 +12,57 @@ how posts are written.
 3. When resuming, pull the latest main (`git pull --ff-only` or a fresh shallow clone), then run
    `python3 scripts/daily_gate.py --force`. If it prints `SKIP`, stop.
 
-## 1. Pick a trending topic
-- Search the web for what is trending in health and wellness **this week** (news sites such as
-  Healthline / Medical News Today news pages, ScienceDaily health, NIH/CDC/WHO news, Google-Trends
-  coverage, seasonal topics). Pick one topic people are actively searching for.
-- Run `python3 scripts/publish_post.py --list` and do not repeat a topic that is already covered
-  (same subject or near-duplicate angle).
-- Topic must fit one category: Mental Health, Nutrition & Diet, Physical Health, Skin & Beauty.
-- Avoid: miracle cures, unproven treatments, drug dosing, prescription-drug promotion, anything
-  sexual, political, or about a named private person, and anything AdSense restricts
-  (dangerous products, shocking content). Seasonal and practical "how to" angles work well.
+## 1. Pick today's most-searched health topic (SEO is the top priority)
+The goal of every post is search traffic: pick what the most people are searching for right now,
+where a small site can still rank, and write the best answer on the web for that search.
+
+1. **Collect candidates (at least 8).** Check, for today and this week:
+   - Google Trends daily trending searches, US: `https://trends.google.com/trending/rss?geo=US`
+     (keep only health/wellness items), plus web searches such as "trending health searches today",
+     "health news today", "<this month> health awareness".
+   - Health news front pages: Medical News Today, Healthline news, NBC/CNN/AP health, ScienceDaily
+     health, CDC/WHO/NIH newsrooms, FDA announcements (recalls, approvals) and seasonal topics
+     (flu/RSV/COVID season, holidays, New Year resolutions, summer heat, allergy season).
+   - "People also ask" and autocomplete style questions that web search shows for each candidate.
+2. **Score each candidate** (write the scores down briefly):
+   - Search demand now: is it in Trends or in several major outlets in the last 48 hours? (0-3)
+   - Lasting demand: will people still search it in 3-12 months (evergreen question behind the
+     news)? (0-3)
+   - Rankability: can a small site rank? Prefer a specific long-tail question ("is walking after
+     meals good for blood sugar") over a broad head term ("diabetes"). (0-3)
+   - Fit and safety: fits a category, AdSense-safe, no dosing or treatment claims needed. (0-2)
+   Pick the highest total. Ties: prefer the one with the clearest evergreen question.
+3. **Choose the angle and focus keyword.** Turn the news into the question people type, e.g.
+   news "study links X to Y" becomes "Does X cause Y? What the new study shows". Pick one
+   focus keyword (2-5 words, the exact phrase people search) and 4-8 related phrases and
+   questions to cover naturally.
+4. Run `python3 scripts/publish_post.py --list`; do not repeat a covered topic or near-duplicate
+   angle. A new angle on an old topic is fine only if the search intent is clearly different.
+5. Topic must fit one category: Mental Health, Nutrition & Diet, Physical Health, Skin & Beauty.
+6. Avoid: miracle cures, unproven treatments, drug dosing, prescription-drug promotion, anything
+   sexual, political, about a named private person, celebrity gossip, or anything AdSense
+   restricts (dangerous products, shocking content).
+
+### On-page SEO rules for the article
+- **Title (50-65 chars):** starts with or contains the focus keyword, says what the reader gets,
+  includes the year or "new study" only when it is true and useful. No clickbait.
+- **Slug:** the focus keyword, short (3-6 words), lowercase-hyphenated.
+- **Meta description (140-160 chars):** focus keyword + the answer/benefit + a reason to click.
+- **First paragraph:** answer the main question directly in 2-3 sentences (featured-snippet
+  style) and use the focus keyword once.
+- **Headings:** H2s phrased the way people search (questions and "how to"), at least one with
+  the focus keyword; cover the related questions from "People also ask".
+- **Snippet-friendly blocks:** a short definition paragraph, one numbered steps list, and a
+  comparison table when it fits.
+- **FAQ:** 4-5 real follow-up questions people search, each answered in 2-3 sentences.
+- **Internal links:** 2-3 links in the body to related Healthume articles or tools, plus the
+  `related` list. External links: authoritative sources only.
+- **Freshness:** name the date or news event that makes it timely, but keep the body useful
+  after the news fades.
+- **Length:** 1,200-1,800 words of genuinely useful content; depth beats padding.
+- **Image alt text** describes the image and naturally includes the topic.
+- Set `"focus_keyword"` in the spec; `publish_post.py --check` verifies it appears in the
+  title, description, first paragraph and an H2.
 
 ## 2. Research
 - Read at least 3 reliable sources; at least 2 should be authoritative (CDC, NIH/MedlinePlus,
@@ -32,7 +73,7 @@ how posts are written.
 
 ## 3. Write an original article
 - Write entirely in your own words. Never copy or closely paraphrase sentences from sources.
-- 1,000-1,600 words, helpful and specific, for a general audience. Plain, warm, conservative tone.
+- 1,200-1,800 words, helpful and specific, for a general audience. Plain, warm, conservative tone.
 - Structure: intro (what and why now), at least 4 `<h2>` sections (use `<h3>` where helpful), a
   practical tips/steps section, a "limits / what the evidence does not show" section, a
   "when to see a doctor" section, and a short bottom line.
