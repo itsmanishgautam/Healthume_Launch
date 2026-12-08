@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 08:45:42 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 15:36:49 +0000</lastBuildDate>
+  <item>
+    <title>Melatonin and Heart Failure: What the 90% Risk Study Means</title>
+    <link>https://www.healthume.com/blog/melatonin-and-heart-failure.html</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/melatonin-and-heart-failure.html</guid>
+    <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>Melatonin and heart failure: a study tied long-term use to 90% higher risk. Here is what it found, what it cannot prove, and what to do if you take it nightly.</description>
+  </item>
   <item>
     <title>Exercise Snacks: Do 1-Minute Workouts Really Work?</title>
     <link>https://www.healthume.com/blog/exercise-snacks-do-short-workouts-really-work.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Nutrition &amp; Diet</category>
     <description>How much water adults really need each day, what counts toward it, signs of dehydration, when to drink more, and the rare risk of drinking too much.</description>
-  </item>
-  <item>
-    <title>Hepatitis C: Symptoms, Testing and a Cure That Works</title>
-    <link>https://www.healthume.com/blog/hepatitis-c-what-you-need-to-know.html</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/hepatitis-c-what-you-need-to-know.html</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Physical Health</category>
-    <description>Hepatitis C often causes no symptoms for years but can damage the liver. Learn how it spreads, who should get tested, and how a short course of pills cures it.</description>
   </item>
 </channel>
 </rss>

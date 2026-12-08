@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d"><title id="t">Melatonin and heart health</title><desc id="d">Flat illustration of a night sky with a crescent moon, a supplement bottle with capsules, and a heart with a heartbeat line, representing questions about melatonin and heart failure.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<rect x="0" y="0" width="1200" height="400" fill="#1e3a8a"/>
+<path d="M0 400 Q300 350 600 400 T1200 400 V675 H0Z" fill="#eff6ff"/>
+<circle cx="180" cy="120" r="70" fill="#f59e0b"/><circle cx="210" cy="100" r="66" fill="#1e3a8a"/>
+<g fill="#ffffff" opacity="0.85"><circle cx="400" cy="80" r="4"/><circle cx="520" cy="150" r="3"/><circle cx="330" cy="200" r="3"/><circle cx="700" cy="70" r="4"/><circle cx="1050" cy="110" r="3"/><circle cx="950" cy="60" r="2"/><circle cx="1120" cy="210" r="3"/><circle cx="640" cy="230" r="2"/></g>
+<g transform="translate(250 300)"><rect x="0" y="40" width="170" height="240" rx="22" fill="#ffffff" stroke="#2445c8" stroke-width="8"/><rect x="18" y="0" width="134" height="56" rx="12" fill="#2445c8"/><rect x="25" y="120" width="120" height="80" rx="10" fill="#eff6ff"/><path d="M85 140 a22 22 0 1 0 22 30 a18 18 0 1 1 -22 -30z" fill="#1e3a8a"/></g>
+<g><rect x="470" y="540" width="70" height="30" rx="15" fill="#f59e0b" transform="rotate(-20 505 555)"/><rect x="560" y="560" width="70" height="30" rx="15" fill="#22c55e" transform="rotate(15 595 575)"/><rect x="480" y="600" width="70" height="30" rx="15" fill="#2445c8" transform="rotate(5 515 615)"/></g>
+<g transform="translate(720 290)"><path d="M160 300 C60 230 0 170 0 100 C0 45 40 5 92 5 C125 5 148 25 160 50 C172 25 195 5 228 5 C280 5 320 45 320 100 C320 170 260 230 160 300Z" fill="#ffffff" stroke="#2445c8" stroke-width="10"/><polyline points="30,140 110,140 135,90 165,200 195,120 215,140 290,140" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="1110" cy="560" r="44" fill="#ffffff" stroke="#2445c8" stroke-width="8"/><text x="1110" y="580" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#2445c8" text-anchor="middle">?</text>
+</svg>
