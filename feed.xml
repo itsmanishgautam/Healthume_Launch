@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 15:36:49 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 21:22:50 +0000</lastBuildDate>
+  <item>
+    <title>Coffee and Stroke Risk: What the New 490,000-Person Study Shows</title>
+    <link>https://www.healthume.com/blog/coffee-and-stroke-risk.html</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/coffee-and-stroke-risk.html</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Nutrition &amp; Diet</category>
+    <description>Coffee and stroke risk: a 490,000-person study linked 1 to 3 cups a day to lower stroke risk. What it found, what it cannot prove, and how much is safe.</description>
+  </item>
   <item>
     <title>Melatonin and Heart Failure: What the 90% Risk Study Means</title>
     <link>https://www.healthume.com/blog/melatonin-and-heart-failure.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Skin &amp; Beauty</category>
     <description>How to build a simple skincare routine: cleanser, moisturizer and sunscreen, plus how to add proven actives like retinoids for your skin type.</description>
-  </item>
-  <item>
-    <title>How Much Water Should I Drink a Day? Needs and Limits</title>
-    <link>https://www.healthume.com/blog/daily-water-intake-recommended-amount-limits.html</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/daily-water-intake-recommended-amount-limits.html</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Nutrition &amp; Diet</category>
-    <description>How much water adults really need each day, what counts toward it, signs of dehydration, when to drink more, and the rare risk of drinking too much.</description>
   </item>
 </channel>
 </rss>
