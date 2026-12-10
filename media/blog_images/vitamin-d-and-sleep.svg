@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d"><title id="t">Vitamin D and sleep</title><desc id="d">Flat illustration of a person sleeping in bed under a crescent moon, with a small winter sun and a vitamin D capsule beside a sleep chart, representing research on vitamin D and sleep.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<circle cx="1000" cy="130" r="190" fill="#dbeafe"/>
+<circle cx="130" cy="610" r="160" fill="#dbeafe"/>
+<rect x="0" y="560" width="1200" height="115" fill="#1e3a8a" opacity="0.08"/>
+<g transform="translate(120,90)">
+<path d="M150 20 a110 110 0 1 0 90 170 a90 90 0 1 1 -90 -170 z" fill="#1e3a8a"/>
+<circle cx="300" cy="40" r="8" fill="#f59e0b"/><circle cx="340" cy="110" r="6" fill="#f59e0b"/><circle cx="270" cy="150" r="5" fill="#f59e0b"/>
+</g>
+<g transform="translate(110,330)">
+<rect x="0" y="120" width="560" height="40" rx="10" fill="#1e3a8a"/>
+<rect x="0" y="60" width="40" height="160" rx="10" fill="#1e3a8a"/>
+<rect x="520" y="100" width="40" height="120" rx="10" fill="#1e3a8a"/>
+<rect x="40" y="70" width="110" height="50" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+<circle cx="120" cy="62" r="40" fill="#f6d2b0"/>
+<path d="M150 70 h370 v50 h-370 z" fill="#2445c8"/>
+<path d="M150 70 q190 -50 370 0" fill="#2445c8"/>
+<text x="190" y="20" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#1e3a8a" opacity="0.6">z z</text>
+</g>
+<g transform="translate(760,110)">
+<circle cx="80" cy="80" r="46" fill="#f59e0b"/>
+<path d="M80 10 v-26 M80 150 v26 M10 80 h-26 M150 80 h26 M30 30 l-18 -18 M130 130 l18 18 M30 130 l-18 18 M130 30 l18 -18" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(230,40) rotate(-30)"><rect x="0" y="0" width="150" height="70" rx="35" fill="#ffffff" stroke="#1e3a8a" stroke-width="8"/><path d="M75 0 h40 a35 35 0 0 1 0 70 h-40 z" fill="#f59e0b"/><text x="20" y="48" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#1e3a8a">D</text></g>
+</g>
+<g transform="translate(720,380)">
+<rect x="0" y="0" width="400" height="190" rx="18" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+<rect x="50" y="90" width="70" height="70" rx="6" fill="#94a3b8"/>
+<rect x="165" y="70" width="70" height="90" rx="6" fill="#22c55e" opacity="0.75"/>
+<rect x="280" y="45" width="70" height="115" rx="6" fill="#22c55e"/>
+<path d="M85 80 Q200 60 315 35" stroke="#2445c8" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

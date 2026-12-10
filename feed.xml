@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 02:38:43 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 20:19:25 +0000</lastBuildDate>
+  <item>
+    <title>Vitamin D and Sleep: Can Low Levels Cost You Rest?</title>
+    <link>https://www.healthume.com/blog/vitamin-d-and-sleep</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/vitamin-d-and-sleep</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>Vitamin D and sleep: a new study linked low vitamin D to about 20 fewer minutes of sleep a night. What it found, what it cannot prove, and safe winter tips.</description>
+  </item>
   <item>
     <title>Coffee and Stroke Risk: What the New 490,000-Person Study Shows</title>
     <link>https://www.healthume.com/blog/coffee-and-stroke-risk</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Nutrition &amp; Diet</category>
     <description>What omega-3s (EPA, DHA, ALA) do, how much you need, the best food sources including vegetarian options, and what research says about fish oil supplements.</description>
-  </item>
-  <item>
-    <title>How to Build a Skincare Routine That Works for Your Skin</title>
-    <link>https://www.healthume.com/blog/skincare-a-complete-guide-to-building-the-perfect-</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/skincare-a-complete-guide-to-building-the-perfect-</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Skin &amp; Beauty</category>
-    <description>How to build a simple skincare routine: cleanser, moisturizer and sunscreen, plus how to add proven actives like retinoids for your skin type.</description>
   </item>
 </channel>
 </rss>
