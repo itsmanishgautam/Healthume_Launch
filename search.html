@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script id="clean-url">(function(){var p=location.pathname,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(c!==p)history.replaceState(null,"",c+location.search+location.hash)})();</script>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WT3MZS9Q"></script>
     <script>
@@ -27,7 +28,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Search Health Articles &amp; Guides | Healthume">
     <meta property="og:description" content="Search Healthume for health articles, wellness guides, free calculators and product buying guides.">
-    <meta property="og:url" content="https://www.healthume.com/search.html">
+    <meta property="og:url" content="https://www.healthume.com/search">
     <meta property="og:image" content="https://www.healthume.com/media/blog_images/healthy-lifestyle-10-simple-tips.jpg">
     <meta property="og:image:alt" content="Search results for &quot; &quot;">
     <meta name="twitter:card" content="summary_large_image">
@@ -66,7 +67,7 @@
    },
    "description": "Healthume (healthume.com) is an independent health and wellness website publishing practical, source-backed articles on nutrition, fitness, sleep, mental health and skincare, plus free health calculators and product buying guides.",
    "email": "support@healthume.com",
-   "publishingPrinciples": "https://www.healthume.com/about.html#editorial-policy"
+   "publishingPrinciples": "https://www.healthume.com/about#editorial-policy"
   },
   {
    "@type": "WebSite",
@@ -85,7 +86,7 @@
     "@type": "SearchAction",
     "target": {
      "@type": "EntryPoint",
-     "urlTemplate": "https://www.healthume.com/search.html?q={search_term_string}"
+     "urlTemplate": "https://www.healthume.com/search?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
    }
@@ -104,7 +105,7 @@
     <header class="site-header sticky-top">
         <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
             <div class="container">
-                <a class="navbar-brand" href="index.html" aria-label="Healthume home">
+                <a class="navbar-brand" href="/" aria-label="Healthume home">
                     <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
                     <span class="brand-name">health<b>ume</b></span>
                 </a>
@@ -122,35 +123,35 @@
                                 <div class="mega-cols">
                                     <div>
                                         <h6 class="dropdown-header">Categories</h6>
-                                        <a class="dropdown-item" href="blog/category-mental-health.html"><i class="fas fa-brain"></i> Mental Health</a>
-                                        <a class="dropdown-item" href="blog/category-nutrition-diet.html"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
-                                        <a class="dropdown-item" href="blog/category-physical-health.html"><i class="fas fa-running"></i> Physical Health</a>
-                                        <a class="dropdown-item" href="blog/category-skin-beauty.html"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
+                                        <a class="dropdown-item" href="/blog/category-mental-health"><i class="fas fa-brain"></i> Mental Health</a>
+                                        <a class="dropdown-item" href="/blog/category-nutrition-diet"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
+                                        <a class="dropdown-item" href="/blog/category-physical-health"><i class="fas fa-running"></i> Physical Health</a>
+                                        <a class="dropdown-item" href="/blog/category-skin-beauty"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
                                     </div>
                                     <div>
                                         <h6 class="dropdown-header">Popular</h6>
-                                        <a class="dropdown-item" href="weight-loss/index.html"><i class="fas fa-weight"></i> Weight Loss Hub</a>
-                                        <a class="dropdown-item" href="blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i> Sleep</a>
-                                        <a class="dropdown-item" href="blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i> Heart Health</a>
-                                        <a class="dropdown-item" href="blog/the-ultimate-guide-to-gut-health.html"><i class="fas fa-leaf"></i> Gut Health</a>
+                                        <a class="dropdown-item" href="/weight-loss/"><i class="fas fa-weight"></i> Weight Loss Hub</a>
+                                        <a class="dropdown-item" href="/blog/the-importance-of-sleep-why-you-cant-afford-to-ign"><i class="fas fa-moon"></i> Sleep</a>
+                                        <a class="dropdown-item" href="/blog/healthy-heart-happy-life-simple-tips-that-save-liv"><i class="fas fa-heart"></i> Heart Health</a>
+                                        <a class="dropdown-item" href="/blog/the-ultimate-guide-to-gut-health"><i class="fas fa-leaf"></i> Gut Health</a>
                                     </div>
                                 </div>
                             </div>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="weight-loss/index.html">Weight Loss</a></li>
-                        <li class="nav-item"><a class="nav-link" href="blog/index.html">Articles</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/weight-loss/">Weight Loss</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/blog/">Articles</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
                             <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
-                                <li><a class="dropdown-item" href="tools/bmi_calculator.html"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
-                                <li><a class="dropdown-item" href="tools/calorie_calculator.html"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
+                                <li><a class="dropdown-item" href="/tools/bmi-calculator"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
+                                <li><a class="dropdown-item" href="/tools/calorie-calculator"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="shop/index.html">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop/">Products</a></li>
                     </ul>
 
-                    <form class="d-flex search-form" action="search.html" method="GET" role="search">
+                    <form class="d-flex search-form" action="/search" method="GET" role="search">
                         <label class="visually-hidden" for="site-search">Search Healthume</label>
                         <input id="site-search" class="form-control" type="search" name="q"
                             placeholder="Search health topics..." aria-label="Search">
@@ -164,15 +165,15 @@
             <div class="container">
                 <ul>
                     <li><span class="topic-label">Trending</span></li>
-                    <li><a href="blog/ozempic-for-weight-loss.html">GLP-1 Medicines</a></li>
-                    <li><a href="blog/category-mental-health.html">Mental Health</a></li>
-                    <li><a href="blog/category-nutrition-diet.html">Nutrition</a></li>
-                    <li><a href="blog/category-physical-health.html">Fitness &amp; Body</a></li>
-                    <li><a href="blog/category-skin-beauty.html">Skin Care</a></li>
-                    <li><a href="blog/intermittent-fasting-a-beginners-guide-to-a-health.html">Intermittent Fasting</a></li>
-                    <li><a href="blog/how-to-maintain-healthy-blood-pressure.html">Blood Pressure</a></li>
-                    <li><a href="blog/sleep-apnea-the-silent-nighttime-threat.html">Sleep Apnea</a></li>
-                    <li><a href="tools/bmi_calculator.html">BMI Calculator</a></li>
+                    <li><a href="/blog/ozempic-for-weight-loss">GLP-1 Medicines</a></li>
+                    <li><a href="/blog/category-mental-health">Mental Health</a></li>
+                    <li><a href="/blog/category-nutrition-diet">Nutrition</a></li>
+                    <li><a href="/blog/category-physical-health">Fitness &amp; Body</a></li>
+                    <li><a href="/blog/category-skin-beauty">Skin Care</a></li>
+                    <li><a href="/blog/intermittent-fasting-a-beginners-guide-to-a-health">Intermittent Fasting</a></li>
+                    <li><a href="/blog/how-to-maintain-healthy-blood-pressure">Blood Pressure</a></li>
+                    <li><a href="/blog/sleep-apnea-the-silent-nighttime-threat">Sleep Apnea</a></li>
+                    <li><a href="/tools/bmi-calculator">BMI Calculator</a></li>
                 </ul>
             </div>
         </div>
@@ -193,7 +194,7 @@
                     </div>
 
                     <div class="col-lg-4">
-                        <form class="search-form" action="search.html" method="GET" role="search">
+                        <form class="search-form" action="/search" method="GET" role="search">
                             <label class="visually-hidden" for="search-page-input">Search again</label>
                             <div class="input-group">
                                 <input id="search-page-input" class="form-control" type="search" name="q" placeholder="Search again..." aria-label="Search again">
@@ -224,13 +225,13 @@
                                 </p>
 
                                 <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-                                    <a href="blog/index.html" class="btn btn-primary">Browse Articles</a>
-                                    <a href="shop/index.html" class="btn btn-outline-primary">Browse Products</a>
-                                    <a href="index.html" class="btn btn-outline-primary">Go Home</a>
+                                    <a href="/blog/" class="btn btn-primary">Browse Articles</a>
+                                    <a href="/shop/" class="btn btn-outline-primary">Browse Products</a>
+                                    <a href="/" class="btn btn-outline-primary">Go Home</a>
                                 </div>
 
                                 <div class="d-grid gap-2">
-                                    <a href="blog/category-nutrition-diet.html" class="quick-link">
+                                    <a href="/blog/category-nutrition-diet" class="quick-link">
                                         <i class="fas fa-apple-whole"></i>
                                         <div>
                                             <strong>Nutrition &amp; Diet</strong>
@@ -238,7 +239,7 @@
                                         </div>
                                     </a>
 
-                                    <a href="blog/category-mental-health.html" class="quick-link">
+                                    <a href="/blog/category-mental-health" class="quick-link">
                                         <i class="fas fa-brain"></i>
                                         <div>
                                             <strong>Mental Health</strong>
@@ -246,7 +247,7 @@
                                         </div>
                                     </a>
 
-                                    <a href="tools/bmi_calculator.html" class="quick-link">
+                                    <a href="/tools/bmi-calculator" class="quick-link">
                                         <i class="fas fa-calculator"></i>
                                         <div>
                                             <strong>BMI Calculator</strong>
@@ -265,19 +266,19 @@
                             <h2 class="h5 mb-3">Popular Categories</h2>
                             <ul class="list-group list-group-flush">
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <a href="blog/category-mental-health.html" class="text-decoration-none">Mental Health</a>
+                                    <a href="/blog/category-mental-health" class="text-decoration-none">Mental Health</a>
                                     <span class="badge rounded-pill">3</span>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <a href="blog/category-nutrition-diet.html" class="text-decoration-none">Nutrition &amp; Diet</a>
+                                    <a href="/blog/category-nutrition-diet" class="text-decoration-none">Nutrition &amp; Diet</a>
                                     <span class="badge rounded-pill">9</span>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <a href="blog/category-physical-health.html" class="text-decoration-none">Physical Health</a>
+                                    <a href="/blog/category-physical-health" class="text-decoration-none">Physical Health</a>
                                     <span class="badge rounded-pill">16</span>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <a href="blog/category-skin-beauty.html" class="text-decoration-none">Skin &amp; Beauty</a>
+                                    <a href="/blog/category-skin-beauty" class="text-decoration-none">Skin &amp; Beauty</a>
                                     <span class="badge rounded-pill">1</span>
                                 </li>
                             </ul>
@@ -311,14 +312,14 @@
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-items-center">
                     <a class="btn btn-warning rss-cta" href="feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS feed</a>
-                    <a class="btn btn-outline-light" href="weight-loss/index.html">Weight loss hub</a>
-                    <a class="btn btn-outline-light" href="tools/bmi_calculator.html">BMI calculator</a>
+                    <a class="btn btn-outline-light" href="/weight-loss/">Weight loss hub</a>
+                    <a class="btn btn-outline-light" href="/tools/bmi-calculator">BMI calculator</a>
                 </div>
             </section>
 
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <a class="footer-brand" href="index.html">
+                    <a class="footer-brand" href="/">
                         <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>healthume
                     </a>
                     <p class="footer-disclaimer">Healthume shares clear, practical health and wellness information.
@@ -328,41 +329,41 @@
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">Health Topics</h3>
                     <ul class="footer-links">
-                        <li><a href="blog/category-mental-health.html">Mental Health</a></li>
-                        <li><a href="blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
-                        <li><a href="blog/category-physical-health.html">Physical Health</a></li>
-                        <li><a href="blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
-                        <li><a href="weight-loss/index.html">Weight &amp; Metabolic Health</a></li>
-                        <li><a href="blog/index.html">All Articles</a></li>
+                        <li><a href="/blog/category-mental-health">Mental Health</a></li>
+                        <li><a href="/blog/category-nutrition-diet">Nutrition &amp; Diet</a></li>
+                        <li><a href="/blog/category-physical-health">Physical Health</a></li>
+                        <li><a href="/blog/category-skin-beauty">Skin &amp; Beauty</a></li>
+                        <li><a href="/weight-loss/">Weight &amp; Metabolic Health</a></li>
+                        <li><a href="/blog/">All Articles</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">Tools</h3>
                     <ul class="footer-links">
-                        <li><a href="tools/bmi_calculator.html">BMI Calculator</a></li>
-                        <li><a href="tools/calorie_calculator.html">Calorie Calculator</a></li>
-                        <li><a href="search.html">Search</a></li>
+                        <li><a href="/tools/bmi-calculator">BMI Calculator</a></li>
+                        <li><a href="/tools/calorie-calculator">Calorie Calculator</a></li>
+                        <li><a href="/search">Search</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">Products</h3>
                     <ul class="footer-links">
-                        <li><a href="shop/index.html">All Products</a></li>
-                        <li><a href="shop/category-supplements.html">Supplements</a></li>
-                        <li><a href="shop/category-fitness-equipment.html">Fitness Equipment</a></li>
-                        <li><a href="shop/category-personal-care.html">Personal Care</a></li>
-                        <li><a href="shop/category-health-monitoring-devices.html">Health Monitoring</a></li>
+                        <li><a href="/shop/">All Products</a></li>
+                        <li><a href="/shop/category-supplements">Supplements</a></li>
+                        <li><a href="/shop/category-fitness-equipment">Fitness Equipment</a></li>
+                        <li><a href="/shop/category-personal-care">Personal Care</a></li>
+                        <li><a href="/shop/category-health-monitoring-devices">Health Monitoring</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">About</h3>
                     <ul class="footer-links">
-                        <li><a href="about.html">About Healthume</a></li>
-                        <li><a href="about.html#editorial-policy">Editorial Policy</a></li>
-                        <li><a href="about.html#funding">Advertising &amp; Affiliates</a></li>
+                        <li><a href="/about">About Healthume</a></li>
+                        <li><a href="/about#editorial-policy">Editorial Policy</a></li>
+                        <li><a href="/about#funding">Advertising &amp; Affiliates</a></li>
                         <li><a href="mailto:support@healthume.com">Contact</a></li>
-                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/terms-of-service">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
@@ -372,8 +373,8 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 Healthume. All rights reserved.</span>
                 <nav aria-label="Legal">
-                    <a href="privacy-policy.html">Privacy Policy</a>
-                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
                 </nav>
             </div>
         </div>
@@ -445,7 +446,7 @@
                                 <h2 class="h5 card-title">${item.obj.title}</h2>
                                 <p class="card-text text-muted small">${item.obj.content_preview}</p>
                                 <div class="mt-auto">
-                                    <a href="blog/${item.obj.slug}.html" class="btn btn-outline-primary btn-sm">Read Article</a>
+                                    <a href="/blog/${item.obj.slug}" class="btn btn-outline-primary btn-sm">Read Article</a>
                                 </div>
                             </div>
                         </div>`;
@@ -462,7 +463,7 @@
                                 <h2 class="h5 card-title">${item.obj.name}</h2>
                                 <p class="card-text text-muted small">${item.obj.description_preview}</p>
                                 <div class="mt-auto">
-                                    <a href="shop/${item.obj.slug}.html" class="btn btn-outline-primary btn-sm">View Product</a>
+                                    <a href="/shop/${item.obj.slug}" class="btn btn-outline-primary btn-sm">View Product</a>
                                 </div>
                             </div>
                         </div>`;

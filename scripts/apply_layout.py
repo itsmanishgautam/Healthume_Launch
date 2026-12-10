@@ -8,7 +8,7 @@ def header(p):
     <header class="site-header sticky-top">
         <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
             <div class="container">
-                <a class="navbar-brand" href="{p}index.html" aria-label="Healthume home">
+                <a class="navbar-brand" href="/" aria-label="Healthume home">
                     <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
                     <span class="brand-name">health<b>ume</b></span>
                 </a>
@@ -26,35 +26,35 @@ def header(p):
                                 <div class="mega-cols">
                                     <div>
                                         <h6 class="dropdown-header">Categories</h6>
-                                        <a class="dropdown-item" href="{p}blog/category-mental-health.html"><i class="fas fa-brain"></i> Mental Health</a>
-                                        <a class="dropdown-item" href="{p}blog/category-nutrition-diet.html"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
-                                        <a class="dropdown-item" href="{p}blog/category-physical-health.html"><i class="fas fa-running"></i> Physical Health</a>
-                                        <a class="dropdown-item" href="{p}blog/category-skin-beauty.html"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
+                                        <a class="dropdown-item" href="/blog/category-mental-health"><i class="fas fa-brain"></i> Mental Health</a>
+                                        <a class="dropdown-item" href="/blog/category-nutrition-diet"><i class="fas fa-apple-alt"></i> Nutrition &amp; Diet</a>
+                                        <a class="dropdown-item" href="/blog/category-physical-health"><i class="fas fa-running"></i> Physical Health</a>
+                                        <a class="dropdown-item" href="/blog/category-skin-beauty"><i class="fas fa-spa"></i> Skin &amp; Beauty</a>
                                     </div>
                                     <div>
                                         <h6 class="dropdown-header">Popular</h6>
-                                        <a class="dropdown-item" href="{p}weight-loss/index.html"><i class="fas fa-weight"></i> Weight Loss Hub</a>
-                                        <a class="dropdown-item" href="{p}blog/the-importance-of-sleep-why-you-cant-afford-to-ign.html"><i class="fas fa-moon"></i> Sleep</a>
-                                        <a class="dropdown-item" href="{p}blog/healthy-heart-happy-life-simple-tips-that-save-liv.html"><i class="fas fa-heart"></i> Heart Health</a>
-                                        <a class="dropdown-item" href="{p}blog/the-ultimate-guide-to-gut-health.html"><i class="fas fa-leaf"></i> Gut Health</a>
+                                        <a class="dropdown-item" href="/weight-loss/"><i class="fas fa-weight"></i> Weight Loss Hub</a>
+                                        <a class="dropdown-item" href="/blog/the-importance-of-sleep-why-you-cant-afford-to-ign"><i class="fas fa-moon"></i> Sleep</a>
+                                        <a class="dropdown-item" href="/blog/healthy-heart-happy-life-simple-tips-that-save-liv"><i class="fas fa-heart"></i> Heart Health</a>
+                                        <a class="dropdown-item" href="/blog/the-ultimate-guide-to-gut-health"><i class="fas fa-leaf"></i> Gut Health</a>
                                     </div>
                                 </div>
                             </div>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="{p}weight-loss/index.html">Weight Loss</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{p}blog/index.html">Articles</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/weight-loss/">Weight Loss</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/blog/">Articles</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
                             <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
-                                <li><a class="dropdown-item" href="{p}tools/bmi_calculator.html"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
-                                <li><a class="dropdown-item" href="{p}tools/calorie_calculator.html"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
+                                <li><a class="dropdown-item" href="/tools/bmi-calculator"><i class="fas fa-calculator"></i> BMI Calculator</a></li>
+                                <li><a class="dropdown-item" href="/tools/calorie-calculator"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="{p}shop/index.html">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop/">Products</a></li>
                     </ul>
 
-                    <form class="d-flex search-form" action="{p}search.html" method="GET" role="search">
+                    <form class="d-flex search-form" action="/search" method="GET" role="search">
                         <label class="visually-hidden" for="site-search">Search Healthume</label>
                         <input id="site-search" class="form-control" type="search" name="q"
                             placeholder="Search health topics..." aria-label="Search">
@@ -68,15 +68,15 @@ def header(p):
             <div class="container">
                 <ul>
                     <li><span class="topic-label">Trending</span></li>
-                    <li><a href="{p}blog/ozempic-for-weight-loss.html">GLP-1 Medicines</a></li>
-                    <li><a href="{p}blog/category-mental-health.html">Mental Health</a></li>
-                    <li><a href="{p}blog/category-nutrition-diet.html">Nutrition</a></li>
-                    <li><a href="{p}blog/category-physical-health.html">Fitness &amp; Body</a></li>
-                    <li><a href="{p}blog/category-skin-beauty.html">Skin Care</a></li>
-                    <li><a href="{p}blog/intermittent-fasting-a-beginners-guide-to-a-health.html">Intermittent Fasting</a></li>
-                    <li><a href="{p}blog/how-to-maintain-healthy-blood-pressure.html">Blood Pressure</a></li>
-                    <li><a href="{p}blog/sleep-apnea-the-silent-nighttime-threat.html">Sleep Apnea</a></li>
-                    <li><a href="{p}tools/bmi_calculator.html">BMI Calculator</a></li>
+                    <li><a href="/blog/ozempic-for-weight-loss">GLP-1 Medicines</a></li>
+                    <li><a href="/blog/category-mental-health">Mental Health</a></li>
+                    <li><a href="/blog/category-nutrition-diet">Nutrition</a></li>
+                    <li><a href="/blog/category-physical-health">Fitness &amp; Body</a></li>
+                    <li><a href="/blog/category-skin-beauty">Skin Care</a></li>
+                    <li><a href="/blog/intermittent-fasting-a-beginners-guide-to-a-health">Intermittent Fasting</a></li>
+                    <li><a href="/blog/how-to-maintain-healthy-blood-pressure">Blood Pressure</a></li>
+                    <li><a href="/blog/sleep-apnea-the-silent-nighttime-threat">Sleep Apnea</a></li>
+                    <li><a href="/tools/bmi-calculator">BMI Calculator</a></li>
                 </ul>
             </div>
         </div>
@@ -94,14 +94,14 @@ def footer(p):
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-items-center">
                     <a class="btn btn-warning rss-cta" href="{p}feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS feed</a>
-                    <a class="btn btn-outline-light" href="{p}weight-loss/index.html">Weight loss hub</a>
-                    <a class="btn btn-outline-light" href="{p}tools/bmi_calculator.html">BMI calculator</a>
+                    <a class="btn btn-outline-light" href="/weight-loss/">Weight loss hub</a>
+                    <a class="btn btn-outline-light" href="/tools/bmi-calculator">BMI calculator</a>
                 </div>
             </section>
 
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <a class="footer-brand" href="{p}index.html">
+                    <a class="footer-brand" href="/">
                         <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>healthume
                     </a>
                     <p class="footer-disclaimer">Healthume shares clear, practical health and wellness information.
@@ -111,41 +111,41 @@ def footer(p):
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">Health Topics</h3>
                     <ul class="footer-links">
-                        <li><a href="{p}blog/category-mental-health.html">Mental Health</a></li>
-                        <li><a href="{p}blog/category-nutrition-diet.html">Nutrition &amp; Diet</a></li>
-                        <li><a href="{p}blog/category-physical-health.html">Physical Health</a></li>
-                        <li><a href="{p}blog/category-skin-beauty.html">Skin &amp; Beauty</a></li>
-                        <li><a href="{p}weight-loss/index.html">Weight &amp; Metabolic Health</a></li>
-                        <li><a href="{p}blog/index.html">All Articles</a></li>
+                        <li><a href="/blog/category-mental-health">Mental Health</a></li>
+                        <li><a href="/blog/category-nutrition-diet">Nutrition &amp; Diet</a></li>
+                        <li><a href="/blog/category-physical-health">Physical Health</a></li>
+                        <li><a href="/blog/category-skin-beauty">Skin &amp; Beauty</a></li>
+                        <li><a href="/weight-loss/">Weight &amp; Metabolic Health</a></li>
+                        <li><a href="/blog/">All Articles</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">Tools</h3>
                     <ul class="footer-links">
-                        <li><a href="{p}tools/bmi_calculator.html">BMI Calculator</a></li>
-                        <li><a href="{p}tools/calorie_calculator.html">Calorie Calculator</a></li>
-                        <li><a href="{p}search.html">Search</a></li>
+                        <li><a href="/tools/bmi-calculator">BMI Calculator</a></li>
+                        <li><a href="/tools/calorie-calculator">Calorie Calculator</a></li>
+                        <li><a href="/search">Search</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">Products</h3>
                     <ul class="footer-links">
-                        <li><a href="{p}shop/index.html">All Products</a></li>
-                        <li><a href="{p}shop/category-supplements.html">Supplements</a></li>
-                        <li><a href="{p}shop/category-fitness-equipment.html">Fitness Equipment</a></li>
-                        <li><a href="{p}shop/category-personal-care.html">Personal Care</a></li>
-                        <li><a href="{p}shop/category-health-monitoring-devices.html">Health Monitoring</a></li>
+                        <li><a href="/shop/">All Products</a></li>
+                        <li><a href="/shop/category-supplements">Supplements</a></li>
+                        <li><a href="/shop/category-fitness-equipment">Fitness Equipment</a></li>
+                        <li><a href="/shop/category-personal-care">Personal Care</a></li>
+                        <li><a href="/shop/category-health-monitoring-devices">Health Monitoring</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
                     <h3 class="footer-title">About</h3>
                     <ul class="footer-links">
-                        <li><a href="{p}about.html">About Healthume</a></li>
-                        <li><a href="{p}about.html#editorial-policy">Editorial Policy</a></li>
-                        <li><a href="{p}about.html#funding">Advertising &amp; Affiliates</a></li>
+                        <li><a href="/about">About Healthume</a></li>
+                        <li><a href="/about#editorial-policy">Editorial Policy</a></li>
+                        <li><a href="/about#funding">Advertising &amp; Affiliates</a></li>
                         <li><a href="mailto:support@healthume.com">Contact</a></li>
-                        <li><a href="{p}privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="{p}terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/terms-of-service">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
@@ -155,8 +155,8 @@ def footer(p):
             <div class="footer-bottom">
                 <span>&copy; 2026 Healthume. All rights reserved.</span>
                 <nav aria-label="Legal">
-                    <a href="{p}privacy-policy.html">Privacy Policy</a>
-                    <a href="{p}terms-of-service.html">Terms of Service</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
                 </nav>
             </div>
         </div>
@@ -314,3 +314,6 @@ subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / 'a
 # SEO pass (titles, meta, canonicals, social tags, schema, lazy images, sitemap) on every page
 import subprocess  # noqa: E402
 subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / 'seo.py'), str(ROOT)], check=True)
+
+# Clean URLs (no .html anywhere): links, canonicals, schema, feed, sitemap, search index, redirects for moved pages
+subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / 'clean_urls.py'), str(ROOT)], check=True)

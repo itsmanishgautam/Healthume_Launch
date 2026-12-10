@@ -94,7 +94,7 @@ def kind_of(rel):
     if name in NOINDEX:
         return 'utility'
     if parts[0] == 'blog':
-        return 'blog-list' if name.startswith(('index', 'category-')) else 'article'
+        return 'blog-list' if name.startswith(('index', 'category-', 'page-')) else 'article'
     if parts[0] == 'shop':
         return 'shop-list' if name.startswith(('index', 'category-')) else 'guide'
     if parts[0] == 'tools':
@@ -105,7 +105,12 @@ def kind_of(rel):
 
 
 def url_of(rel):
-    return BASE if rel == 'index.html' else BASE + rel
+    """Public URL of a page: no .html (GitHub Pages serves blog/foo.html at /blog/foo)."""
+    if rel == 'index.html':
+        return BASE
+    if rel.endswith('/index.html'):
+        return BASE + rel[:-len('index.html')]
+    return BASE + (rel[:-5] if rel.endswith('.html') else rel)
 
 
 def first_paragraph(s):
@@ -158,7 +163,7 @@ def page_image(s, rel):
 
 def category_of(s):
     a, b = body_region(s)
-    m = re.search(r'href="(?:\.\./(?:blog|shop)/)?(category-[a-z-]+?)(?:-page-\d+)?\.html"', s[a:b])
+    m = re.search(r'href="(?:/?(?:\.\./)?(?:blog|shop)/)?(category-[a-z-]+?)(?:-page-\d+)?(?:\.html)?"', s[a:b])
     return m.group(1) if m else None
 
 
@@ -187,24 +192,24 @@ def crumbs(rel, kind, s, title):
     items = [('Home', BASE)]
     page_name = re.sub(r'\s*\|\s*Healthume$', '', title)
     if kind in ('article', 'blog-list'):
-        items.append(('Articles', BASE + 'blog/index.html'))
+        items.append(('Articles', BASE + 'blog/'))
         cstem = re.sub(r'-page-\d+$', '', stem)
         if kind == 'article':
             c = category_of(s)
             if c in BLOG_CATS:
-                items.append((CATS[c], BASE + f'blog/{c}.html'))
+                items.append((CATS[c], BASE + f'blog/{c}'))
             items.append((h1_of(s) or page_name, url_of(rel)))
         elif cstem in CATS:
-            items.append((CATS[cstem], BASE + f'blog/{cstem}.html'))
+            items.append((CATS[cstem], BASE + f'blog/{cstem}'))
             items.append((page_name, url_of(rel)))
         else:
             items.append((page_name, url_of(rel)))
     elif kind in ('guide', 'shop-list'):
-        items.append(('Shop', BASE + 'shop/index.html'))
+        items.append(('Shop', BASE + 'shop/'))
         if kind == 'guide':
             c = category_of(s)
             if c in CATS and c not in BLOG_CATS:
-                items.append((CATS[c], BASE + f'shop/{c}.html'))
+                items.append((CATS[c], BASE + f'shop/{c}'))
             items.append((h1_of(s) or page_name, url_of(rel)))
         elif stem != 'index':
             items.append((CATS.get(stem, page_name), url_of(rel)))
@@ -308,12 +313,12 @@ def process(f):
            "alternateName": ["healthume.com", "Healthume.com"], "url": BASE,
            "logo": {"@type": "ImageObject", "url": BASE + 'media/logo.png'},
            "description": ORG_DESC, "email": "support@healthume.com",
-           "publishingPrinciples": BASE + 'about.html#editorial-policy'}
+           "publishingPrinciples": BASE + 'about#editorial-policy'}
     site = {"@type": "WebSite", "@id": BASE + '#website', "name": BRAND,
             "alternateName": ["healthume.com", "Healthume.com"], "url": BASE, "inLanguage": "en",
             "publisher": {"@id": BASE + '#organization'},
             "potentialAction": {"@type": "SearchAction",
-                                "target": {"@type": "EntryPoint", "urlTemplate": BASE + 'search.html?q={search_term_string}'},
+                                "target": {"@type": "EntryPoint", "urlTemplate": BASE + 'search?q={search_term_string}'},
                                 "query-input": "required name=search_term_string"}}
     ptype = {'about': 'AboutPage', 'blog-list': 'CollectionPage', 'shop-list': 'CollectionPage'}.get(kind, 'WebPage')
     page = {"@type": ptype, "@id": url + '#webpage', "url": url, "name": title, "description": desc,
@@ -331,7 +336,7 @@ def process(f):
     if kind in ('article', 'guide') and not has_article:
         art = {"@type": "Article", "@id": url + '#article', "headline": (h1_of(s) or title)[:110],
                "description": desc, "image": [img], "inLanguage": "en",
-               "author": {"@type": "Organization", "name": "Marcus Gautam", "url": BASE + 'about.html'},
+               "author": {"@type": "Organization", "name": "Marcus Gautam", "url": BASE + 'about'},
                "publisher": {"@id": BASE + '#organization'},
                "mainEntityOfPage": {"@id": url + '#webpage'}, "isPartOf": {"@id": BASE + '#website'}}
         if date:
@@ -385,7 +390,7 @@ def update_sitemap():
         if rel.startswith(('.', '_', 'scripts/')) or rel in NOINDEX:
             continue
         s = p.read_text(encoding='utf-8')
-        if '</head>' not in s or 'noindex' in s.split('</head>')[0]:
+        if '</head>' not in s or 'noindex' in s.split('</head>')[0] or 'name="healthume:redirect"' in s:
             continue
         loc = url_of(rel)
         urls.append((loc, known.get(loc, today)))

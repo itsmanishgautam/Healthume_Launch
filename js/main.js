@@ -86,10 +86,10 @@
 
   /* ── Navbar Active Link ───────────────────────────────────────────── */
   function initActiveNav() {
-    // Compare full resolved URLs so blog/index.html and shop/index.html
+    // Compare full resolved clean URLs (no .html) so /blog/ and /shop/
     // don't both light up on the home page.
     function norm(u) {
-      return u.split('#')[0].split('?')[0].replace(/\/$/, '/index.html');
+      return u.split('#')[0].split('?')[0].replace(/\/index\.html$/, '/').replace(/\.html$/, '');
     }
     var here = norm(window.location.href);
     document.querySelectorAll('.navbar .nav-link').forEach(function (link) {

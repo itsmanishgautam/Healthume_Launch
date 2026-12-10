@@ -51,7 +51,7 @@ Healthume_Launch/
 ├── sw.js
 ├── terms-of-service.html
 ├── blog/
-│   ├── index.html (and pagination: index-page-2.html, index-page-3.html)
+│   ├── index.html (and pagination: page-2.html, page-3.html)
 │   ├── category-mental-health.html
 │   ├── category-nutrition-diet.html
 │   ├── category-physical-health.html (and category-physical-health-page-2.html)
@@ -75,29 +75,40 @@ Healthume_Launch/
 │   ├── category-supplements.html
 │   └── [product-slug].html (individual products)
 └── tools/
-    ├── bmi_calculator.html
-    └── calorie_calculator.html
+    ├── bmi-calculator.html
+    └── calorie-calculator.html
 ```
 
-### Relative Path Matrix
-Because Healthume is hosted without server-side routing or root-relative URL rewrites, **all relative paths must adhere strictly to the file's directory depth**:
+### URL Rules (clean URLs, no `.html`)
+Healthume uses **clean URLs**. No public URL, link, canonical, sitemap entry or schema URL ever ends in `.html`.
+Files on disk keep the `.html` extension (GitHub Pages serves `blog/foo.html` at `/blog/foo` and
+`blog/index.html` at `/blog/`). Page links are **root-relative**; assets (CSS, JS, images) stay relative to the file.
 
-| Resource / Link | From Root (`/index.html`, `/search.html`) | From Subfolders (`/blog/`, `/shop/`, `/tools/`) |
+| Page | URL to link to | File on disk |
+| :--- | :--- | :--- |
+| **Home Page** | `/` | `index.html` |
+| **Search Page** | `/search?q=...` | `search.html` |
+| **About / policies** | `/about`, `/about#editorial-policy`, `/privacy-policy`, `/terms-of-service` | `about.html`, ... |
+| **Blog Home** | `/blog/` (pages 2+: `/blog/page-2`, `/blog/page-3`) | `blog/index.html`, `blog/page-2.html` |
+| **Blog Category** | `/blog/category-mental-health` (page 2: `/blog/category-physical-health-page-2`) | `blog/category-mental-health.html` |
+| **Article** | `/blog/<slug>` | `blog/<slug>.html` |
+| **Weight hub** | `/weight-loss/` | `weight-loss/index.html` |
+| **Shop Home / Category / Guide** | `/shop/`, `/shop/category-fitness-equipment`, `/shop/<slug>` | `shop/...html` |
+| **Tools** | `/tools/bmi-calculator`, `/tools/calorie-calculator` | `tools/bmi-calculator.html`, ... |
+
+| Asset | From Root | From Subfolders (`/blog/`, `/shop/`, `/tools/`) |
 | :--- | :--- | :--- |
 | **CSS Stylesheet** | `css/style.css` | `../css/style.css` |
 | **Main JavaScript** | `js/main.js` | `../js/main.js` |
 | **Search Database** | `js/search-db.js` | `../js/search-db.js` |
-| **Home Page** | `index.html` | `../index.html` |
-| **Search Page** | `search.html` | `../search.html` |
-| **Privacy Policy** | `privacy-policy.html` | `../privacy-policy.html` |
-| **Terms of Service** | `terms-of-service.html` | `../terms-of-service.html` |
-| **Blog Home** | `blog/index.html` | `../blog/index.html` (or `index.html` if inside `blog/`) |
-| **Blog Category** | `blog/category-mental-health.html` | `../blog/category-mental-health.html` (or `category-mental-health.html` inside `blog/`) |
-| **Shop Home** | `shop/index.html` | `../shop/index.html` (or `index.html` if inside `shop/`) |
-| **Shop Category** | `shop/category-fitness-equipment.html` | `../shop/category-fitness-equipment.html` (or `category-fitness-equipment.html` inside `shop/`) |
-| **BMI Calculator** | `tools/bmi_calculator.html` | `../tools/bmi_calculator.html` (or `bmi_calculator.html` inside `tools/`) |
 | **Blog Images** | `media/blog_images/<image>.jpg` | `../media/blog_images/<image>.jpg` |
 | **Product Images** | `media/product_images/<image>.jpg` | `../media/product_images/<image>.jpg` |
+
+`scripts/apply_layout.py` runs `scripts/clean_urls.py` last, which rewrites any `.html` link, canonical, Open Graph,
+JSON-LD, feed, sitemap and search-index URL to its clean form, adds a head script that strips `.html` from the
+address bar for visitors arriving on an old link, and writes redirect pages for URLs that moved
+(`/tools/bmi_calculator.html` -> `/tools/bmi-calculator`, `/blog/index-page-2.html` -> `/blog/page-2`).
+If you move or rename a page, add the old path to `ALIASES` in `scripts/clean_urls.py` so old links keep working.
 
 ---
 
@@ -198,7 +209,7 @@ Adjust relative paths (`../` vs no prefix) depending on directory depth:
 Every page uses the **same** header and footer markup, wrapped in marker comments:
 
 - `<!-- ===== Healthume shared header ... ===== -->` ... `<!-- ===== /shared header ===== -->`
-  (logo, Health Topics mega-menu, Articles, Tools, Products, search box `#site-search` -> `search.html?q=`, Subscribe button, and the "Trending" topic strip)
+  (logo, Health Topics mega-menu, Articles, Tools, Products, search box `#site-search` -> `/search?q=`, Subscribe button, and the "Trending" topic strip)
 - `<!-- ===== Healthume shared footer ===== -->` ... `<!-- ===== /shared footer ===== -->`
   (newsletter `#newsletter`, link columns, medical disclaimer, legal links)
 
@@ -213,7 +224,7 @@ Keep the optional health alert bar directly after the header:
 ```html
 <div id="health-alert" class="alert alert-warning alert-dismissible fade show rounded-0 mb-0 text-center health-alert" role="alert">
     <strong>Health Products:</strong> Find the latest information and updates on our health products.
-    <a href="../shop/index.html" class="alert-link">Browse now</a>.
+    <a href="/shop/index" class="alert-link">Browse now</a>.
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
 ```
@@ -271,12 +282,12 @@ blog/<article-slug>.html
     <meta name="description" content="[150-160 characters describing the article benefits and summary]">
     <meta name="keywords" content="[keyword 1, keyword 2, keyword 3]">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-    <link rel="canonical" href="https://www.healthume.com/blog/[article-slug].html">
+    <link rel="canonical" href="https://www.healthume.com/blog/[article-slug]">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="[Article Title] | Daily Wellness Guide - healthume">
     <meta property="og:description" content="[Article Summary]">
-    <meta property="og:url" content="https://www.healthume.com/blog/[article-slug].html">
+    <meta property="og:url" content="https://www.healthume.com/blog/[article-slug]">
     <meta property="og:image" content="https://www.healthume.com/media/blog_images/[image-filename].jpg">
     <meta property="article:published_time" content="2026-06-03">
     <meta property="article:modified_time" content="2026-06-03">
@@ -307,7 +318,7 @@ blog/<article-slug>.html
       "author": {
         "@type": "Organization",
         "name": "healthume",
-        "url": "https://www.healthume.com/index.html"
+        "url": "https://www.healthume.com/"
       },
       "publisher": {
         "@type": "Organization",
@@ -320,7 +331,7 @@ blog/<article-slug>.html
       "description": "[Article Summary]",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "url": "https://www.healthume.com/blog/[article-slug].html"
+        "url": "https://www.healthume.com/blog/[article-slug]"
       }
     }
     </script>
@@ -335,25 +346,25 @@ blog/<article-slug>.html
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.healthume.com/index.html"
+          "item": "https://www.healthume.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Articles",
-          "item": "https://www.healthume.com/blog/index.html"
+          "item": "https://www.healthume.com/blog/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "[Category Name]",
-          "item": "https://www.healthume.com/blog/[category-filename].html"
+          "item": "https://www.healthume.com/blog/[category-filename]"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "[Article Title]",
-          "item": "https://www.healthume.com/blog/[article-slug].html"
+          "item": "https://www.healthume.com/blog/[article-slug]"
         }
       ]
     }
@@ -370,9 +381,9 @@ blog/<article-slug>.html
             <!-- Breadcrumb Navigation -->
             <nav aria-label="breadcrumb" class="mb-4">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
-                    <li class="breadcrumb-item"><a href="index.html">Articles</a></li>
-                    <li class="breadcrumb-item"><a href="[category-filename].html">[Category Name]</a></li>
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/blog/">Articles</a></li>
+                    <li class="breadcrumb-item"><a href="/blog/[category-filename]">[Category Name]</a></li>
                     <li class="breadcrumb-item active" aria-current="page">[Article Title]</li>
                 </ol>
             </nav>
@@ -386,7 +397,7 @@ blog/<article-slug>.html
                             <span class="featured-badge mb-2"><i class="fas fa-star"></i> Featured</span>
                             <h1 class="card-title mb-3">[Article Title]</h1>
                             <p class="text-muted mb-3">
-                                Published on June 03, 2026 in <a href="[category-filename].html" class="text-decoration-none text-primary">[Category Name]</a>
+                                Published on June 03, 2026 in <a href="/blog/[category-filename]" class="text-decoration-none text-primary">[Category Name]</a>
                             </p>
 
                             <!-- Quick Summary Callout Box -->
@@ -428,13 +439,13 @@ blog/<article-slug>.html
                             <div class="mt-5 pt-4 border-top">
                                 <h3 class="h5 mb-3">Related Articles</h3>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a href="10-simple-tips-for-a-healthier-lifestyle.html" class="btn btn-outline-primary btn-sm">10 Healthy Lifestyle Tips</a>
-                                    <a href="top-5-superfoods-you-need-in-your-diet.html" class="btn btn-outline-primary btn-sm">Top 5 Superfoods</a>
-                                    <a href="intermittent-fasting-a-beginners-guide-to-a-health.html" class="btn btn-outline-primary btn-sm">Intermittent Fasting Guide</a>
+                                    <a href="/blog/10-simple-tips-for-a-healthier-lifestyle" class="btn btn-outline-primary btn-sm">10 Healthy Lifestyle Tips</a>
+                                    <a href="/blog/top-5-superfoods-you-need-in-your-diet" class="btn btn-outline-primary btn-sm">Top 5 Superfoods</a>
+                                    <a href="/blog/intermittent-fasting-a-beginners-guide-to-a-health" class="btn btn-outline-primary btn-sm">Intermittent Fasting Guide</a>
                                 </div>
                             </div>
 
-                            <a href="index.html" class="btn btn-secondary mt-4">Back to Articles</a>
+                            <a href="/blog/" class="btn btn-secondary mt-4">Back to Articles</a>
                         </div>
                     </article>
                 </div>
@@ -448,19 +459,19 @@ blog/<article-slug>.html
                         </div>
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <a href="category-mental-health.html" class="text-decoration-none">Mental Health</a>
+                                <a href="/blog/category-mental-health" class="text-decoration-none">Mental Health</a>
                                 <span class="badge rounded-pill">3</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <a href="category-nutrition-diet.html" class="text-decoration-none">Nutrition &amp; Diet</a>
+                                <a href="/blog/category-nutrition-diet" class="text-decoration-none">Nutrition &amp; Diet</a>
                                 <span class="badge rounded-pill">9</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <a href="category-physical-health.html" class="text-decoration-none">Physical Health</a>
+                                <a href="/blog/category-physical-health" class="text-decoration-none">Physical Health</a>
                                 <span class="badge rounded-pill">16</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <a href="category-skin-beauty.html" class="text-decoration-none">Skin &amp; Beauty</a>
+                                <a href="/blog/category-skin-beauty" class="text-decoration-none">Skin &amp; Beauty</a>
                                 <span class="badge rounded-pill">1</span>
                             </li>
                         </ul>
@@ -486,14 +497,14 @@ blog/<article-slug>.html
                     <!-- Quick Tools Widget -->
                     <div class="card sidebar-card p-3">
                         <h5 class="card-title h6 mb-3">Health Calculators</h5>
-                        <a href="../tools/bmi_calculator.html" class="quick-link">
+                        <a href="/tools/bmi-calculator" class="quick-link">
                             <i class="fas fa-calculator"></i>
                             <div>
                                 <strong>BMI Calculator</strong>
                                 <span>Check weight category</span>
                             </div>
                         </a>
-                        <a href="../tools/calorie_calculator.html" class="quick-link">
+                        <a href="/tools/calorie-calculator" class="quick-link">
                             <i class="fas fa-fire"></i>
                             <div>
                                 <strong>Calorie Calculator</strong>
@@ -520,8 +531,8 @@ In `blog/index.html`, locate `<div class="row g-4">` and insert a new card at th
             <h2 class="card-title">[Article Title]</h2>
             <p class="card-text">[1-2 sentence teaser summary]</p>
             <div class="mt-auto d-flex gap-2 flex-wrap">
-                <a href="[article-slug].html" class="btn btn-primary btn-sm">Read More</a>
-                <a href="[category-filename].html" class="btn btn-secondary btn-sm">[Category Name]</a>
+                <a href="/blog/[article-slug]" class="btn btn-primary btn-sm">Read More</a>
+                <a href="/blog/[category-filename]" class="btn btn-secondary btn-sm">[Category Name]</a>
             </div>
         </div>
     </div>
@@ -611,8 +622,8 @@ Wrap your tool in `.hero-panel` and standard `.card` elements:
         <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
-                <li class="breadcrumb-item"><a href="../blog/index.html">Tools</a></li>
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/blog/index">Tools</a></li>
                 <li class="breadcrumb-item active" aria-current="page">[Tool Name]</li>
             </ol>
         </nav>
@@ -660,7 +671,7 @@ Wrap your tool in `.hero-panel` and standard `.card` elements:
 ### Step C.3: Update Navigation Dropdown across all pages
 When a new tool is introduced, add it to the `<ul class="dropdown-menu" aria-labelledby="toolsDropdown">`:
 ```html
-<li><a class="dropdown-item" href="../tools/[new_tool].html">[New Tool Name]</a></li>
+<li><a class="dropdown-item" href="/tools/[new_tool]">[New Tool Name]</a></li>
 ```
 
 ---
@@ -687,7 +698,7 @@ When adding new content sections to existing pages (such as `index.html` or cate
                         <h3 class="card-title h5">[Title]</h3>
                         <p class="card-text">[Description]</p>
                         <div class="mt-auto">
-                            <a href="blog/[slug].html" class="btn btn-primary btn-sm">Explore</a>
+                            <a href="/blog/blog/[slug]" class="btn btn-primary btn-sm">Explore</a>
                         </div>
                     </div>
                 </div>
@@ -706,8 +717,8 @@ When adding new content sections to existing pages (such as `index.html` or cate
             <h2 class="hero-title">[Catchy Headline]</h2>
             <p class="hero-text">[Compelling description highlighting the solution or advice.]</p>
             <div class="hero-actions">
-                <a href="blog/[slug].html" class="btn btn-primary btn-lg">Read the Guide</a>
-                <a href="shop/index.html" class="btn btn-outline-primary btn-lg">Shop Essentials</a>
+                <a href="/blog/blog/[slug]" class="btn btn-primary btn-lg">Read the Guide</a>
+                <a href="/blog/shop/index" class="btn btn-outline-primary btn-lg">Shop Essentials</a>
             </div>
         </div>
         <div class="col-lg-4">
@@ -722,7 +733,7 @@ When adding new content sections to existing pages (such as `index.html` or cate
 ### Pattern 3: Compact Trending List (Horizontal Cards)
 ```html
 <div class="d-flex flex-column gap-3">
-    <a href="blog/[slug].html" class="trending-item d-flex align-items-center gap-3 text-decoration-none">
+    <a href="/blog/blog/[slug]" class="trending-item d-flex align-items-center gap-3 text-decoration-none">
         <img src="media/blog_images/[image].jpg" alt="[Title]">
         <div>
             <span class="badge bg-primary mb-1">[Category]</span>
@@ -738,7 +749,7 @@ When adding new content sections to existing pages (such as `index.html` or cate
 ## 9. Updating the Client-Side Search Engine (`search-db.js`)
 
 > **CRITICAL REQUIREMENT:**  
-> The site's search bar (`search.html?q=...`) searches directly against the in-memory JavaScript object defined in `js/search-db.js`.  
+> The site's search bar (`/search?q=...`) searches directly against the in-memory JavaScript object defined in `js/search-db.js`.  
 > Whenever you add an article or product, **you MUST register it inside `js/search-db.js`**, otherwise it will be invisible in search results!
 
 ### 9.1 Registering a Blog Article in `js/search-db.js`
@@ -756,7 +767,7 @@ Open `js/search-db.js` and add an object to the `searchDatabase.posts` array:
 ```
 
 *Rules for `posts` entries:*
-- `"slug"`: Do **NOT** include `.html`. The search script automatically appends `.html`.
+- `"slug"`: Do **NOT** include `.html`. The search page links to `/blog/<slug>` or `/shop/<slug>` (clean URL, no `.html`).
 - `"image"`: Always relative to `media/`, e.g., `"blog_images/my-image.jpg"`.
 - `"category_name"`: Must match one of the active categories:
   - `Mental Health`

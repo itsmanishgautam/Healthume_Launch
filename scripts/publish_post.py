@@ -58,6 +58,15 @@ PER_PAGE = 10
 HOME_LATEST = 8
 REDIRECT_MARK = '<meta name="healthume:redirect"'
 
+
+def clean_rel(rel):
+    """'index.html' -> '', 'blog/index.html' -> 'blog/', 'blog/foo.html' -> 'blog/foo' (site URLs never end in .html)."""
+    if rel == 'index.html':
+        return ''
+    if rel.endswith('/index.html'):
+        return rel[:-len('index.html')]
+    return rel[:-5] if rel.endswith('.html') else rel
+
 CATEGORIES = {
     'Mental Health': 'category-mental-health',
     'Nutrition & Diet': 'category-nutrition-diet',
@@ -67,7 +76,7 @@ CATEGORIES = {
 CAT_ICONS = {'Mental Health': 'brain', 'Nutrition & Diet': 'apple-alt', 'Physical Health': 'running',
              'Skin & Beauty': 'spa'}
 HUBS = {
-    'weight': ('Weight & Metabolic Health hub', '../weight-loss/index.html',
+    'weight': ('Weight & Metabolic Health hub', '/weight-loss/',
                'Evidence-based guides on weight, calories, appetite, blood pressure and heart health, plus free calculators.'),
 }
 ALLOWED_TAGS = {'p', 'h2', 'h3', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'table', 'thead', 'tbody',
@@ -130,7 +139,7 @@ def existing_articles():
     """slug -> title for every live article page in blog/."""
     out = {}
     for f in sorted(BLOG.glob('*.html')):
-        if f.stem.startswith(('index', 'category-')):
+        if f.stem.startswith(('index', 'category-', 'page-')):
             continue
         s = f.read_text(encoding='utf-8')
         if REDIRECT_MARK in s:
@@ -325,10 +334,10 @@ def add_heading_ids(body):
 
 def article_html(spec, specs):
     slug, title, cat = spec['slug'], spec['title'], spec['category']
-    url = f'{BASE}blog/{slug}.html'
+    url = f'{BASE}blog/{slug}'
     img = spec['image']
     img_url = f'{BASE}media/blog_images/{img}'
-    cat_file = CATEGORIES[cat] + '.html'
+    cat_file = '/blog/' + CATEGORIES[cat]
     n_words = words(spec['body_html'])
     read_min = max(3, round(n_words / 220))
     pub, upd = spec['published'], spec.get('updated') or spec['published']
@@ -337,7 +346,7 @@ def article_html(spec, specs):
          "description": spec['description'], "image": [img_url], "datePublished": pub, "dateModified": upd,
          "articleSection": cat, "keywords": spec['keywords'], "wordCount": n_words, "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Marcus Gautam",
-                    "url": f"{BASE}about.html#editorial-team"},
+                    "url": f"{BASE}about#editorial-team"},
          "publisher": {"@id": f"{BASE}#organization", "@type": "Organization", "name": "Healthume",
                        "logo": {"@type": "ImageObject", "url": f"{BASE}media/logo.png"}},
          "mainEntityOfPage": {"@type": "WebPage", "@id": url},
@@ -362,7 +371,7 @@ def article_html(spec, specs):
         for s in spec['sources'])
     related = [r for r in dict.fromkeys(spec.get('related', [])) if r in specs and r != slug][:3]
     rel_cards = '\n'.join(
-        f'''                        <a class="related-card" href="{r}.html">
+        f'''                        <a class="related-card" href="/blog/{r}">
                             <img src="../media/blog_images/{specs[r]['image']}" alt="" loading="lazy" decoding="async" width="1200" height="675">
                             <span class="story-cat">{esc(specs[r]['topic_label'])}</span>
                             <span class="related-title">{esc(specs[r]['title'])}</span>
@@ -416,8 +425,8 @@ def article_html(spec, specs):
         <div class="container">
             <nav aria-label="breadcrumb" class="mb-4">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
-                    <li class="breadcrumb-item"><a href="index.html">Articles</a></li>
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/blog/">Articles</a></li>
                     <li class="breadcrumb-item"><a href="{cat_file}">{esc(cat)}</a></li>
                     <li class="breadcrumb-item active" aria-current="page">{esc(spec['topic_label'])}</li>
                 </ol>
@@ -430,7 +439,7 @@ def article_html(spec, specs):
                     <div class="article-byline">
                         <span class="byline-avatar" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
                         <div>
-                            <div>By <a href="../about.html#editorial-team">Marcus Gautam</a></div>
+                            <div>By <a href="/about#editorial-team">Marcus Gautam</a></div>
                             <div class="small text-muted">Published <time datetime="{pub}">{pretty(pub)}</time>{upd_html} · {read_min} min read</div>
                         </div>
                         <a class="evidence-badge" href="#sources"><i class="fas fa-check-circle" aria-hidden="true"></i> {len(spec['sources'])} sources cited</a>
@@ -465,8 +474,8 @@ def article_html(spec, specs):
                     </ol>
                     <div class="editorial-note">
                         <p><strong>Health note:</strong> This article is for general education and does not diagnose, treat, or replace advice from a qualified healthcare professional. Individual needs vary; talk with your doctor or pharmacist before changing medicines, supplements, diet, or exercise, and seek urgent care for severe or sudden symptoms.</p>
-                        <p><strong>How we wrote this:</strong> The Marcus Gautam researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="../about.html#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
-                        <p class="mb-0"><strong>Spot an error?</strong> Email <a href="mailto:support@healthume.com?subject=Correction%3A%20{slug}">support@healthume.com</a> and we will review it. See our <a href="../about.html#corrections">corrections policy</a>.</p>
+                        <p><strong>How we wrote this:</strong> The Marcus Gautam researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="/about#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
+                        <p class="mb-0"><strong>Spot an error?</strong> Email <a href="mailto:support@healthume.com?subject=Correction%3A%20{slug}">support@healthume.com</a> and we will review it. See our <a href="/about#corrections">corrections policy</a>.</p>
                     </div>
                 </div>
             </article>
@@ -482,7 +491,7 @@ def article_html(spec, specs):
 
 
 def redirect_html(old, target, title):
-    url = f'{BASE}blog/{target}.html'
+    url = f'{BASE}blog/{target}'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -491,11 +500,11 @@ def redirect_html(old, target, title):
     <meta name="robots" content="noindex,follow">
     <title>Moved: {esc(title)}</title>
     <link rel="canonical" href="{url}">
-    <meta http-equiv="refresh" content="0; url={target}.html">
-    <script>location.replace('{target}.html' + location.hash);</script>
+    <meta http-equiv="refresh" content="0; url=/blog/{target}">
+    <script>location.replace('/blog/{target}' + location.hash);</script>
 </head>
 <body>
-    <p>This article has been replaced by <a href="{target}.html">{esc(title)}</a>.</p>
+    <p>This article has been replaced by <a href="/blog/{target}">{esc(title)}</a>.</p>
 </body>
 </html>
 '''
@@ -504,13 +513,13 @@ def redirect_html(old, target, title):
 # ---------- listing pages ----------
 
 def card_html(sp, prefix, badge=None):
-    cat_file = CATEGORIES[sp['category']] + '.html'
+    cat_file = '/blog/' + CATEGORIES[sp['category']]
     b = f'\n                            <span class="featured-badge">{badge}</span>' if badge else ''
     return f'''<div class="col-md-6 col-lg-4">
                     <div class="card h-100">
                         <img src="{prefix}media/blog_images/{sp['image']}" class="card-img-top" alt="{esc(sp['image_alt'])}" loading="lazy" decoding="async" width="1200" height="675">
                         <div class="card-body">{b}
-                            <h2 class="card-title"><a href="{sp['slug']}.html" class="stretched-link text-reset text-decoration-none">{esc(sp['title'])}</a></h2>
+                            <h2 class="card-title"><a href="/blog/{sp['slug']}" class="stretched-link text-reset text-decoration-none">{esc(sp['title'])}</a></h2>
                             <p class="card-text">{esc(sp['teaser'])}</p>
                             <p class="card-meta small text-muted mb-0">{esc(sp['category'])} · {'Updated' if sp.get('updated', sp['published']) != sp['published'] else 'Published'} <time datetime="{sp.get('updated') or sp['published']}">{pretty(sp.get('updated') or sp['published'])}</time></p>
                         </div>
@@ -535,17 +544,29 @@ def grid_bounds(s, fname):
     die(f'unbalanced grid in {fname}')
 
 
+def page_file(stem, k):
+    """File name of page k of a listing chain: index.html, page-2.html, category-x.html, category-x-page-2.html."""
+    if k == 1:
+        return f'{stem}.html'
+    return f'page-{k}.html' if stem == 'index' else f'{stem}-page-{k}.html'
+
+
+def page_url(stem, k):
+    """Clean URL path of page k of a listing chain (no .html)."""
+    return '/blog/' if (stem == 'index' and k == 1) else '/blog/' + page_file(stem, k)[:-5]
+
+
 def chain_files(stem):
-    files = [BLOG / f'{stem}.html']
+    files = [BLOG / page_file(stem, 1)]
     k = 2
-    while (BLOG / f'{stem}-page-{k}.html').exists():
-        files.append(BLOG / f'{stem}-page-{k}.html')
+    while (BLOG / page_file(stem, k)).exists():
+        files.append(BLOG / page_file(stem, k))
         k += 1
     return files
 
 
 def pagination(stem, n, cur):
-    name = lambda k: f'{stem}.html' if k == 1 else f'{stem}-page-{k}.html'
+    name = lambda k: page_url(stem, k)
     li = []
     li.append(f'<li class="page-item"><a class="page-link" href="{name(cur - 1)}">Previous</a></li>' if cur > 1
               else '<li class="page-item disabled"><span class="page-link">Previous</span></li>')
@@ -568,8 +589,9 @@ def listing_redirect(stem, target_name):
     {REDIRECT_MARK} content="{target_name}">
     <meta name="robots" content="noindex,follow">
     <title>Healthume articles</title>
-    <link rel="canonical" href="{BASE}blog/{target_name}">
+    <link rel="canonical" href="{BASE}{target_name.lstrip('/')}">
     <meta http-equiv="refresh" content="0; url={target_name}">
+    <script>location.replace('{target_name}' + location.hash);</script>
 </head>
 <body><p><a href="{target_name}">Browse Healthume articles</a></p></body>
 </html>
@@ -595,7 +617,7 @@ ALERT_RE = re.compile(r'[ \t]*<!-- Alert -->\s*<div id="health-alert".*?</div>\n
 def listing_hero(stem, k):
     icon, kicker, h1, text = CAT_INTRO[stem]
     btns = ''.join(
-        f'\n                            <a href="{f}.html" class="btn btn-sm {"btn-primary" if f == stem else "btn-outline-primary"}"'
+        f'\n                            <a href="{page_url(f, 1)}" class="btn btn-sm {"btn-primary" if f == stem else "btn-outline-primary"}"'
         f'{" aria-current=\"page\"" if f == stem else ""}>{lbl}</a>'
         for f, lbl in [('index', 'All'), ('category-mental-health', 'Mental Health'), ('category-nutrition-diet', 'Nutrition'),
                        ('category-physical-health', 'Physical'), ('category-skin-beauty', 'Skin &amp; Beauty')])
@@ -607,10 +629,10 @@ def listing_hero(stem, k):
                         <span class="hero-kicker"><i class="fas fa-{icon}" aria-hidden="true"></i> {kicker}</span>
                         <h1 class="hero-title">{h1}{page}</h1>
                         <p class="hero-text">{text}</p>
-                        <p class="small mb-0"><a href="../weight-loss/index.html"><i class="fas fa-layer-group" aria-hidden="true"></i> Explore our Weight &amp; Metabolic Health hub</a></p>
+                        <p class="small mb-0"><a href="/weight-loss/"><i class="fas fa-layer-group" aria-hidden="true"></i> Explore our Weight &amp; Metabolic Health hub</a></p>
                     </div>
                     <div class="col-lg-4">
-                        <form action="../search.html" method="GET" role="search">
+                        <form action="/search" method="GET" role="search">
                             <label class="visually-hidden" for="articles-search">Search articles</label>
                             <div class="input-group">
                                 <input id="articles-search" type="search" name="q" class="form-control" placeholder="Search articles...">
@@ -631,7 +653,7 @@ def rebuild_chain(stem, items):
     master = ALERT_RE.sub('', master)
     pages = max(1, math.ceil(len(items) / PER_PAGE))
     for k in range(1, pages + 1):
-        f = BLOG / (f'{stem}.html' if k == 1 else f'{stem}-page-{k}.html')
+        f = BLOG / page_file(stem, k)
         s = HERO_RE.sub(lambda _m: listing_hero(stem, k), master, count=1)
         s = NAV_RE.sub('', s)
         a, b = grid_bounds(s, 'index.html')
@@ -645,8 +667,8 @@ def rebuild_chain(stem, items):
             s = s[:b] + '</div>\n            ' + pagination(stem, pages, k) + s[b + len('</div>'):]
         f.write_text(s, encoding='utf-8')
     k = pages + 1
-    while (BLOG / f'{stem}-page-{k}.html').exists():
-        (BLOG / f'{stem}-page-{k}.html').write_text(listing_redirect(stem, f'{stem}.html'), encoding='utf-8')
+    while (BLOG / page_file(stem, k)).exists():
+        (BLOG / page_file(stem, k)).write_text(listing_redirect(stem, page_url(stem, 1)), encoding='utf-8')
         k += 1
 
 
@@ -662,7 +684,7 @@ def fix_listing_meta(stem):
         if REDIRECT_MARK in s:
             continue
         title = label + (f' - Page {k}' if k > 1 else '') + ' | Healthume'
-        url = f'{BASE}blog/{f.name}'
+        url = BASE + page_url(stem, k).lstrip('/')
         s = re.sub(r'<title>.*?</title>', lambda _m: f'<title>{esc(title)}</title>', s, count=1, flags=re.S)
         d = desc + (f' Page {k}.' if k > 1 else '')
         if re.search(r'<meta name="description"[^>]*>', s):
@@ -706,7 +728,7 @@ def update_home(items):
             end = i + t.start()
             break
     cards = [f'''<div class="col-sm-6 col-lg-3">
-                        <a href="blog/{sp['slug']}.html" class="story-card">
+                        <a href="/blog/{sp['slug']}" class="story-card">
                             <div class="story-media"><img src="media/blog_images/{sp['image']}" alt="{esc(sp['image_alt'])}" loading="lazy" decoding="async" width="1200" height="675"></div>
                             <span class="story-cat">{esc(sp['topic_label'])}</span>
                             <h3 class="story-title">{esc(sp['title'])}</h3>
@@ -723,7 +745,7 @@ def sync_titles(specs):
     f = ROOT / 'index.html'
     s = f.read_text(encoding='utf-8')
     for slug, sp in specs.items():
-        pat = re.compile(r'(<a href="blog/' + re.escape(slug) + r'\.html"[^>]*>(?:(?!</a>).)*?<h[1-3] class="story-title">)(.*?)(</h[1-3]>)', re.S)
+        pat = re.compile(r'(<a href="/?blog/' + re.escape(slug) + r'(?:\.html)?"[^>]*>(?:(?!</a>).)*?<h[1-3] class="story-title">)(.*?)(</h[1-3]>)', re.S)
         s = pat.sub(lambda m: m.group(1) + esc(sp['title']) + m.group(3), s)
     f.write_text(s, encoding='utf-8')
 
@@ -745,7 +767,7 @@ def update_feed(items):
     rows = []
     for sp in items[:30]:
         d = dt.datetime.combine(dt.date.fromisoformat(sp['published']), dt.time(12), dt.timezone.utc)
-        u = f"{BASE}blog/{sp['slug']}.html"
+        u = f"{BASE}blog/{sp['slug']}"
         rows.append(f'''  <item>
     <title>{esc(sp['title'])}</title>
     <link>{u}</link>
@@ -777,7 +799,7 @@ def update_sitemap(specs):
         for loc, lm in re.findall(r'<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>', f.read_text(encoding='utf-8')):
             known[re.sub(r'https?://(?:www\.)?healthume\.com/', BASE, loc)] = lm
     for sp in specs.values():
-        known[f"{BASE}blog/{sp['slug']}.html"] = sp.get('updated') or sp['published']
+        known[f"{BASE}blog/{sp['slug']}"] = sp.get('updated') or sp['published']
     urls = []
     for p in sorted(ROOT.rglob('*.html')):
         rel = p.relative_to(ROOT).as_posix()
@@ -786,7 +808,9 @@ def update_sitemap(specs):
         head = p.read_text(encoding='utf-8').split('</head>')[0]
         if 'noindex' in head:
             continue
-        loc = BASE if rel == 'index.html' else BASE + rel
+        if REDIRECT_MARK in head:
+            continue
+        loc = BASE + clean_rel(rel)
         urls.append((loc, known.get(loc, today_central().isoformat())))
     body = '\n'.join(f'  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{lm}</lastmod>\n  </url>' for u, lm in urls)
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -820,7 +844,7 @@ def build_hub(specs):
 
     def card(sp):
         return f'''<div class="col-md-6 col-lg-4">
-                        <a class="related-card h-100" href="../blog/{sp['slug']}.html">
+                        <a class="related-card h-100" href="/blog/{sp['slug']}">
                             <img src="../media/blog_images/{sp['image']}" alt="" loading="lazy" decoding="async" width="1200" height="675">
                             <span class="story-cat">{esc(sp['topic_label'])}</span>
                             <span class="related-title">{esc(sp['title'])}</span>
@@ -862,7 +886,7 @@ def build_hub(specs):
         <div class="container">
             <nav aria-label="breadcrumb" class="mb-4">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Weight &amp; Metabolic Health</li>
                 </ol>
             </nav>
@@ -870,7 +894,7 @@ def build_hub(specs):
                 <span class="hero-kicker"><i class="fas fa-layer-group" aria-hidden="true"></i> Topic hub</span>
                 <h1 class="hero-title mt-3">Weight &amp; Metabolic Health</h1>
                 <p class="hero-text">A step-by-step, source-backed guide to managing your weight and protecting your heart, blood pressure and sleep. {n} in-depth guides, each with cited sources and a clear "when to see a doctor" section.</p>
-                <p class="small text-muted mb-0">By <a href="../about.html#editorial-team">Marcus Gautam</a> · Last updated <time datetime="{newest}">{pretty(newest)}</time></p>
+                <p class="small text-muted mb-0">By <a href="/about#editorial-team">Marcus Gautam</a> · Last updated <time datetime="{newest}">{pretty(newest)}</time></p>
             </header>
 
             <section class="hub-section" aria-labelledby="key-facts">
@@ -889,12 +913,12 @@ def build_hub(specs):
                         <div class="card p-4 mb-3">
                             <h3 class="h5"><i class="fas fa-calculator text-primary" aria-hidden="true"></i> BMI calculator</h3>
                             <p class="small text-muted">Check where your weight sits relative to your height.</p>
-                            <a class="btn btn-primary btn-sm align-self-start" href="../tools/bmi_calculator.html">Calculate my BMI</a>
+                            <a class="btn btn-primary btn-sm align-self-start" href="/tools/bmi-calculator">Calculate my BMI</a>
                         </div>
                         <div class="card p-4">
                             <h3 class="h5"><i class="fas fa-fire text-primary" aria-hidden="true"></i> Daily calorie calculator</h3>
                             <p class="small text-muted">Estimate how many calories you use, and a sensible target for weight loss.</p>
-                            <a class="btn btn-primary btn-sm align-self-start" href="../tools/calorie_calculator.html">Estimate my calories</a>
+                            <a class="btn btn-primary btn-sm align-self-start" href="/tools/calorie-calculator">Estimate my calories</a>
                         </div>
                     </div>
                 </div>
@@ -903,7 +927,7 @@ def build_hub(specs):
 {chr(10).join(sections)}
 
             <aside class="editorial-note mt-5">
-                <p class="mb-0"><strong>Health note:</strong> These guides are for general education and do not replace advice from a qualified healthcare professional. Talk to a doctor before starting a weight-loss plan if you have a medical condition, take regular medicines, are pregnant, or have a history of eating disorders. Read how we research and write in our <a href="../about.html#editorial-policy">editorial policy</a>.</p>
+                <p class="mb-0"><strong>Health note:</strong> These guides are for general education and do not replace advice from a qualified healthcare professional. Talk to a doctor before starting a weight-loss plan if you have a medical condition, take regular medicines, are pregnant, or have a history of eating disorders. Read how we research and write in our <a href="/about#editorial-policy">editorial policy</a>.</p>
             </aside>
         </div>
     </main>

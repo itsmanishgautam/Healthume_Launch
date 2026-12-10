@@ -23,7 +23,7 @@ CONF = ROOT / '_content' / 'affiliate.json'
 DISCLOSURE = ('<p class="affiliate-disclosure mt-3 mb-0" data-healthume="affiliate-disclosure"><strong>Disclosure:</strong> '
               'Healthume may earn a commission when you buy through links on this page, at no extra cost to you. '
               'As an Amazon Associate we earn from qualifying purchases. Partners do not decide what we recommend; '
-              'see <a href="{p}about.html#funding">how Healthume is funded</a>. Prices and availability change, so '
+              'see <a href="/about#funding">how Healthume is funded</a>. Prices and availability change, so '
               'check the retailer before you buy.</p>')
 AMZ = re.compile(r'<a\b([^>]*?)href="(https://(?:www\.)?(?:amazon\.[a-z.]+|amzn\.to)/[^"]*)"([^>]*)>')
 

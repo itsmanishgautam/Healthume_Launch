@@ -79,8 +79,12 @@ where a small site can still rank, and write the best answer on the web for that
   "when to see a doctor" section, and a short bottom line.
 - Medical care: no dosing advice, no diagnosis, no promises of cures; separate association from
   causation; suggest talking with a healthcare professional where relevant.
-- Add 1-2 internal links inside the body where natural (e.g. `../tools/bmi_calculator.html`,
-  `../tools/calorie_calculator.html`, or an existing article `slug.html`).
+- Add 1-2 internal links inside the body where natural (e.g. `/tools/bmi-calculator`,
+  `/tools/calorie-calculator`, or an existing article `/blog/<slug>`).
+- **Clean URLs only.** The site never uses `.html` in a URL. Link to pages as `/blog/<slug>`, `/blog/`,
+  `/weight-loss/`, `/tools/bmi-calculator`, `/about#editorial-policy`. Files on disk are still
+  `blog/<slug>.html` (GitHub Pages serves them at `/blog/<slug>`), and `scripts/clean_urls.py` (run by the
+  publisher) rewrites any `.html` link it finds, but write clean links in the spec.
 - Primary keyword in the title, first paragraph, one `<h2>` and the description. No keyword stuffing.
 - Title 40-65 characters; meta description 120-160 characters.
 - Image: write an original, simple flat illustration as SVG (viewBox `0 0 1200 675`, brand blues
@@ -109,7 +113,8 @@ Health hub (`weight-loss/index.html`, for specs with `"hub": "weight"`), `js/sea
 (RSS) and `sitemap.xml`. Finally it runs `scripts/apply_layout.py`, which applies the shared header and
 footer, Google Tag Manager, favicons and fonts, runs `scripts/affiliate.py` (Amazon tag, rel="sponsored",
 shop disclosures) and then `scripts/seo.py` (titles, meta descriptions, www canonicals, Open Graph/Twitter
-tags, JSON-LD schema, lazy images and the sitemap). The site's canonical host is
+tags, JSON-LD schema, lazy images and the sitemap) and last `scripts/clean_urls.py` (clean URLs with no
+`.html` in every link, canonical, schema, feed, sitemap and search index). The site's canonical host is
 `https://www.healthume.com/`; never hard-code the bare domain.
 
 If the topic fits weight, appetite, metabolism, blood pressure, heart health or sleep apnea, add
@@ -150,5 +155,5 @@ If the push is rejected because main moved, fetch, rebase onto `origin/main`, an
 Never force-push.
 
 ## 7. Report
-Finish with a short summary: the title, the live URL `https://www.healthume.com/blog/<slug>.html`,
+Finish with a short summary: the title, the live URL `https://www.healthume.com/blog/<slug>` (no `.html`),
 the sources used, and why the topic was chosen.
