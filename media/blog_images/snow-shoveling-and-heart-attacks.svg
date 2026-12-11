@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Snow shoveling and heart health</title>
+<desc id="d">Flat illustration of a person pushing snow with a shovel beside a house, falling snowflakes, a heart with a pulse line and a thermometer showing cold.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<rect y="500" width="1200" height="175" fill="#ffffff"/>
+<path d="M0 500 Q300 470 600 500 T1200 495 V675 H0Z" fill="#dbeafe"/>
+<g fill="#1e3a8a"><rect x="90" y="300" width="250" height="200"/><polygon points="70,305 215,190 360,305"/></g>
+<polygon points="70,305 215,190 360,305 340,305 215,212 90,305" fill="#ffffff"/>
+<rect x="190" y="400" width="50" height="100" fill="#f59e0b"/>
+<rect x="120" y="340" width="50" height="45" fill="#eff6ff"/><rect x="265" y="340" width="50" height="45" fill="#eff6ff"/>
+<g>
+<circle cx="560" cy="300" r="32" fill="#f59e0b"/>
+<rect x="528" y="262" width="64" height="20" rx="8" fill="#2445c8"/>
+<path d="M520 340 L600 340 L620 450 L500 450 Z" fill="#2445c8"/>
+<rect x="510" y="450" width="30" height="55" fill="#1e3a8a"/><rect x="580" y="450" width="30" height="55" fill="#1e3a8a"/>
+<line x1="600" y1="365" x2="720" y2="470" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round"/>
+<path d="M700 465 L780 455 L790 505 L705 510 Z" fill="#64748b"/>
+<path d="M790 500 Q840 470 900 500 Z" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+</g>
+<g transform="translate(930 140)">
+<path d="M0 40 C0 0 60 0 60 40 C60 0 120 0 120 40 C120 90 60 120 60 140 C60 120 0 90 0 40Z" fill="#ef4444" opacity="0.9"/>
+<polyline points="-30,70 20,70 35,45 50,100 65,55 80,70 150,70" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1080 300)"><rect x="-12" y="0" width="24" height="140" rx="12" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/><circle cx="0" cy="150" r="22" fill="#2445c8"/><rect x="-5" y="95" width="10" height="55" fill="#2445c8"/></g>
+<g fill="#ffffff" stroke="#bfdbfe" stroke-width="2">
+<circle cx="420" cy="90" r="9"/><circle cx="700" cy="70" r="7"/><circle cx="820" cy="190" r="8"/><circle cx="460" cy="220" r="6"/><circle cx="120" cy="120" r="8"/><circle cx="640" cy="170" r="6"/><circle cx="880" cy="350" r="7"/><circle cx="380" cy="380" r="6"/>
+</g>
+<rect x="40" y="590" width="380" height="50" rx="25" fill="#22c55e"/>
+<text x="230" y="623" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">Push, pace, rest</text>
+</svg>
