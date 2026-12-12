@@ -128,6 +128,12 @@ Other publisher commands (from the repo root):
   (use after changing the article template).
 - Never delete an article or change its URL.
 
+The article template also adds a "N cited sources, gathered in one place" box under the summary, and the rebuild
+refreshes the source stats on the home page, About page and `/how-we-research` (all from `scripts/citations.py`,
+counted from the specs' `sources`). Prefer official guidance and peer-reviewed studies over news coverage so these
+stats stay strong. Never add wording that says or implies a cited organization wrote, reviewed, endorsed or partners
+with Healthume.
+
 ## 4b. Self-review before publishing (nobody else reviews daily posts)
 Read the finished article once as a careful editor and confirm every point:
 - Every number, study and guideline in the text appears in one of the listed sources.

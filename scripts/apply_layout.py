@@ -104,7 +104,8 @@ def footer(p):
                     <a class="footer-brand" href="/">
                         <span class="brand-mark" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>healthume
                     </a>
-                    <p class="footer-disclaimer">Healthume shares clear, practical health and wellness information.
+                    <p class="footer-disclaimer">Healthume brings research from trusted health organizations and
+                        peer-reviewed studies together in one place, with every source cited.
                         Our content is for general education only and is not a substitute for professional medical
                         advice, diagnosis, or treatment.</p>
                 </div>
@@ -142,6 +143,7 @@ def footer(p):
                     <ul class="footer-links">
                         <li><a href="/about">About Healthume</a></li>
                         <li><a href="/about#editorial-policy">Editorial Policy</a></li>
+                        <li><a href="/how-we-research">How We Research</a></li>
                         <li><a href="/about#funding">Advertising &amp; Affiliates</a></li>
                         <li><a href="mailto:support@healthume.com">Contact</a></li>
                         <li><a href="/privacy-policy">Privacy Policy</a></li>
@@ -232,7 +234,7 @@ def add_fonts(s):
     return s
 
 
-CSS_VERSION = '20261207b'  # bump when css/style.css changes so browsers fetch the new file
+CSS_VERSION = '20261212a'  # bump when css/style.css changes so browsers fetch the new file
 
 
 def css_version(s):

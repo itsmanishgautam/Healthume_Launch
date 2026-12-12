@@ -25,9 +25,10 @@ ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__)
 BASE = 'https://www.healthume.com/'
 BRAND = 'Healthume'
 DEFAULT_IMG = 'media/blog_images/healthy-lifestyle-10-simple-tips.jpg'
-ORG_DESC = ('Healthume (healthume.com) is an independent health and wellness website publishing practical, '
-            'source-backed articles on nutrition, fitness, sleep, mental health and skincare, plus free health '
-            'calculators and product buying guides.')
+ORG_DESC = ('Healthume (healthume.com) is an independent health and wellness website that brings research and '
+            'guidance from trusted health organizations and peer-reviewed studies together in one place. Every '
+            'article on nutrition, weight, sleep, heart and mental health and skincare links its sources. Healthume '
+            'also offers free health calculators and product buying guides.')
 
 CATS = {
     'category-mental-health': 'Mental Health',
@@ -43,10 +44,12 @@ CATS = {
 BLOG_CATS = ('category-mental-health', 'category-nutrition-diet', 'category-physical-health', 'category-skin-beauty')
 
 DESCS = {
-    'index.html': 'Healthume: clear, source-backed guides on nutrition, weight loss, sleep, heart and mental health '
-                  'and skincare, plus free BMI and calorie calculators.',
-    'about.html': 'Learn what Healthume is, how we research and write our health articles, how we use AI, '
-                  'how we handle corrections and how the site is funded.',
+    'index.html': 'Health research from the CDC, NIH, WHO and peer-reviewed studies, gathered in one place: clear, '
+                  'cited guides on weight, sleep, heart health and nutrition.',
+    'about.html': 'Healthume brings trusted health research together in one place, with every source linked. '
+                  'Learn how we research, use AI, fix errors and are funded.',
+    'how-we-research.html': 'How Healthume researches every article: we gather guidance from the CDC, NIH, WHO, NHS, '
+                            'FDA and peer-reviewed studies in one place and link every source.',
     'search.html': 'Search Healthume for health articles, wellness guides, free calculators and product buying guides.',
     '404.html': 'This Healthume page could not be found. Browse our latest health articles, tools and guides instead.',
     'privacy-policy.html': 'Read the Healthume privacy policy: what data we collect, how cookies and analytics are used, '
@@ -54,7 +57,7 @@ DESCS = {
     'terms-of-service.html': 'Read the Healthume terms of service covering use of our health articles, tools, '
                              'affiliate links and the medical disclaimer.',
 }
-FORCE_DESC = {'index.html', 'about.html', 'search.html', '404.html'}
+FORCE_DESC = {'index.html', 'about.html', 'how-we-research.html', 'search.html', '404.html'}
 
 NOINDEX = {'search.html', '404.html'}
 MANAGED_RE = re.compile(r'[ \t]*<!-- ===== Healthume SEO.*?<!-- ===== /SEO ===== -->[ \t]*\n?', re.S)
@@ -313,7 +316,7 @@ def process(f):
            "alternateName": ["healthume.com", "Healthume.com"], "url": BASE,
            "logo": {"@type": "ImageObject", "url": BASE + 'media/logo.png'},
            "description": ORG_DESC, "email": "support@healthume.com",
-           "publishingPrinciples": BASE + 'about#editorial-policy'}
+           "publishingPrinciples": BASE + 'how-we-research'}
     site = {"@type": "WebSite", "@id": BASE + '#website', "name": BRAND,
             "alternateName": ["healthume.com", "Healthume.com"], "url": BASE, "inLanguage": "en",
             "publisher": {"@id": BASE + '#organization'},

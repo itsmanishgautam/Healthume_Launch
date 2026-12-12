@@ -48,6 +48,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import citations  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOG = ROOT / 'blog'
 IMG = ROOT / 'media' / 'blog_images'
@@ -450,7 +453,7 @@ def article_html(spec, specs):
                     <strong>Quick summary</strong>
                     <p class="mb-0">{esc(spec['summary'])}</p>
                 </div>
-                <nav class="article-toc mb-4" aria-label="In this article">
+{citations.article_box(spec)}                <nav class="article-toc mb-4" aria-label="In this article">
                     <details open>
                         <summary>In this article</summary>
                         <ol>
@@ -474,7 +477,7 @@ def article_html(spec, specs):
                     </ol>
                     <div class="editorial-note">
                         <p><strong>Health note:</strong> This article is for general education and does not diagnose, treat, or replace advice from a qualified healthcare professional. Individual needs vary; talk with your doctor or pharmacist before changing medicines, supplements, diet, or exercise, and seek urgent care for severe or sudden symptoms.</p>
-                        <p><strong>How we wrote this:</strong> The Marcus Gautam researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="/about#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
+                        <p><strong>How we wrote this:</strong> Marcus Gautam researched this topic using the sources listed above and drafted it with AI assistance, then checked it against our <a href="/about#editorial-policy">editorial policy</a>. It has not been individually reviewed by a licensed clinician. Information is current as of {pretty(upd)}.</p>
                         <p class="mb-0"><strong>Spot an error?</strong> Email <a href="mailto:support@healthume.com?subject=Correction%3A%20{slug}">support@healthume.com</a> and we will review it. See our <a href="/about#corrections">corrections policy</a>.</p>
                     </div>
                 </div>
@@ -961,6 +964,7 @@ def rebuild(render_articles=False):
     build_hub(specs)
     update_search_db(items)
     update_feed(items)
+    citations.update_pages(ROOT, specs)
     update_sitemap(specs)
     subprocess.run([sys.executable, str(ROOT / 'scripts' / 'apply_layout.py'), str(ROOT)], check=True,
                    capture_output=True)
