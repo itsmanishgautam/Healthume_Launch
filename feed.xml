@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 14:31:18 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 08:52:09 +0000</lastBuildDate>
+  <item>
+    <title>Can Growth Plates Reopen? The Science and Future Research</title>
+    <link>https://www.healthume.com/blog/can-growth-plates-reopen</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/can-growth-plates-reopen</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>Can growth plates reopen? Not today, and supplements cannot do it. What helps adults now, and the research that could make adult growth possible one day.</description>
+  </item>
   <item>
     <title>Snow Shoveling and Heart Attacks: Risks and Safety Tips</title>
     <link>https://www.healthume.com/blog/snow-shoveling-and-heart-attacks</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Physical Health</category>
     <description>Rheumatoid arthritis is an autoimmune disease that attacks the joints. Learn early symptoms, why fast treatment matters, today&#x27;s medicines and self-care that helps.</description>
-  </item>
-  <item>
-    <title>Probiotics: Benefits, Food Sources and Who Needs Them</title>
-    <link>https://www.healthume.com/blog/the-power-of-probiotics-why-your-gut-needs-them</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/the-power-of-probiotics-why-your-gut-needs-them</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Nutrition &amp; Diet</category>
-    <description>What probiotics are, where the evidence is strongest (antibiotic diarrhea, some IBS), fermented food sources like yogurt and achar, and how to choose a supplement.</description>
   </item>
 </channel>
 </rss>

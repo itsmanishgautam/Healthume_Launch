@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d"><title id="t">Can growth plates reopen</title><desc id="d">Flat illustration of a long leg bone with a highlighted growth plate, a height chart and a lab flask representing growth plate research</desc><rect width="1200" height="675" fill="#eff6ff"/><circle cx="1010" cy="140" r="90" fill="#dbeafe"/><circle cx="170" cy="560" r="120" fill="#dbeafe"/>
+<g transform="translate(150 90)"><rect x="0" y="0" width="70" height="500" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
+<g stroke="#1e3a8a" stroke-width="4">
+<line x1="0" y1="50" x2="30" y2="50"/><line x1="0" y1="100" x2="45" y2="100"/><line x1="0" y1="150" x2="30" y2="150"/><line x1="0" y1="200" x2="45" y2="200"/><line x1="0" y1="250" x2="30" y2="250"/><line x1="0" y1="300" x2="45" y2="300"/><line x1="0" y1="350" x2="30" y2="350"/><line x1="0" y1="400" x2="45" y2="400"/><line x1="0" y1="450" x2="30" y2="450"/></g>
+<polygon points="95,110 125,80 155,110" fill="#f59e0b"/><rect x="117" y="110" width="16" height="120" fill="#f59e0b"/></g>
+<g transform="translate(470 70)">
+<ellipse cx="130" cy="60" rx="110" ry="55" fill="#ffffff" stroke="#1e3a8a" stroke-width="6"/>
+<rect x="90" y="70" width="80" height="400" fill="#ffffff" stroke="#1e3a8a" stroke-width="6"/>
+<rect x="70" y="100" width="120" height="26" rx="6" fill="#2445c8"/>
+<ellipse cx="130" cy="480" rx="110" ry="55" fill="#ffffff" stroke="#1e3a8a" stroke-width="6"/>
+<rect x="96" y="440" width="68" height="40" fill="#ffffff"/>
+<rect x="70" y="414" width="120" height="26" rx="6" fill="#22c55e"/>
+</g>
+<g transform="translate(860 300)">
+<path d="M60 0 h80 v20 h-10 v110 l80 150 a20 20 0 0 1 -18 30 h-184 a20 20 0 0 1 -18 -30 l80 -150 v-110 h-10 z" fill="#ffffff" stroke="#1e3a8a" stroke-width="6"/>
+<path d="M30 230 h140 l35 66 a8 8 0 0 1 -7 12 h-196 a8 8 0 0 1 -7 -12 z" fill="#2445c8"/>
+<circle cx="80" cy="270" r="10" fill="#eff6ff"/><circle cx="125" cy="255" r="7" fill="#eff6ff"/><circle cx="105" cy="200" r="9" fill="#22c55e"/><circle cx="90" cy="160" r="6" fill="#22c55e"/></g>
+</svg>
