@@ -169,28 +169,27 @@ def footer(p):
 H_RE = re.compile(r'<!-- ===== Healthume shared header.*?<!-- ===== /shared header ===== -->', re.S)
 F_RE = re.compile(r'<!-- ===== Healthume shared footer ===== -->.*?<!-- ===== /shared footer ===== -->', re.S)
 
-# Google Tag Manager (GTM-WT3MZS9Q): in <head> and noscript fallback after <body>, on every page
+# Google Tag Manager (GTM-T7CNVJX9): in <head> and noscript fallback after <body>, on every page
 GTM_HEAD = """    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WT3MZS9Q"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-T7CNVJX9');</script>
     <!-- End Google Tag Manager -->
 """
 GTM_BODY = """    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WT3MZS9Q" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7CNVJX9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 """
 
 
 def add_gtm(s):
-    if 'GTM-WT3MZS9Q' not in s.split('</head>')[0]:
+    if 'GTM-T7CNVJX9' not in s.split('</head>')[0]:
         m = re.search(r'<meta charset[^>]*>[ \t]*\n', s) or re.search(r'<head[^>]*>[ \t]*\n?', s)
         if m:
             s = s[:m.end()] + ('' if s[m.end() - 1] == '\n' else '\n') + GTM_HEAD + s[m.end():]
-    if 'ns.html?id=GTM-WT3MZS9Q' not in s:
+    if 'ns.html?id=GTM-T7CNVJX9' not in s:
         m = re.search(r'<body[^>]*>', s)
         if m:
             s = s[:m.end()] + '\n' + GTM_BODY + s[m.end():]
