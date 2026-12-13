@@ -402,7 +402,7 @@ def article_html(spec, specs):
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-3582391366443366">
+    <meta name="google-adsense-account" content="ca-pub-1013576568947902">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{esc(t_full)}</title>
     <meta name="description" content="{esc(spec['description'])}">
@@ -418,7 +418,7 @@ def article_html(spec, specs):
     <link rel="alternate" type="application/rss+xml" title="Healthume articles" href="{BASE}feed.xml">
 {ld_html}
     <script type="application/json" id="healthume-article-meta">{json.dumps(meta, ensure_ascii=False).replace('</', '<\\/')}</script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3582391366443366" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1013576568947902" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- ===== Healthume shared header ===== -->
@@ -872,14 +872,14 @@ def build_hub(specs):
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-3582391366443366">
+    <meta name="google-adsense-account" content="ca-pub-1013576568947902">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weight &amp; Metabolic Health: Evidence-Based Guide | Healthume</title>
     <meta name="description" content="Healthume's evidence-based hub for weight loss and metabolic health: how weight works, habits that last, blood pressure, heart and sleep, GLP-1 medicines and free calculators.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3582391366443366" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1013576568947902" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- ===== Healthume shared header ===== -->

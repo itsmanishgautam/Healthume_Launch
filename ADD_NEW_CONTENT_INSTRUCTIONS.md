@@ -25,7 +25,7 @@
 - **Site Name:** Healthume (`healthume`)
 - **Canonical Base URL:** `https://www.healthume.com/`
 - **Technology:** Pure Static HTML5, Vanilla JavaScript (ES6), CSS3, Bootstrap 5.3.0, FontAwesome 6 (free solid/regular/brand icons), Service Worker (`sw.js`).
-- **Google AdSense Client ID:** `ca-pub-3582391366443366`
+- **Google AdSense Client ID:** `ca-pub-1013576568947902`
 - **Default Publishing Year:** `2026`
 - **Search System:** Client-side JavaScript powered by `js/search-db.js` running on `search.html`.
 - **Dynamic Features in `js/main.js`:**
@@ -171,7 +171,7 @@ Adjust relative paths (`../` vs no prefix) depending on directory depth:
 ```html
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-3582391366443366">
+    <meta name="google-adsense-account" content="ca-pub-1013576568947902">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>[PAGE TITLE] - healthume</title>
@@ -201,7 +201,7 @@ Adjust relative paths (`../` vs no prefix) depending on directory depth:
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css"> <!-- Use css/style.css if in root -->
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3582391366443366" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1013576568947902" crossorigin="anonymous"></script>
 </head>
 ```
 
@@ -275,7 +275,7 @@ blog/<article-slug>.html
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-adsense-account" content="ca-pub-3582391366443366">
+    <meta name="google-adsense-account" content="ca-pub-1013576568947902">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>[Article Title] | Daily Wellness Guide - healthume</title>
@@ -370,7 +370,7 @@ blog/<article-slug>.html
     }
     </script>
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3582391366443366" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1013576568947902" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -812,7 +812,7 @@ Before considering your work complete, execute this verification protocol:
   - `<title>`, `<meta name="description">`, and `<link rel="canonical">` point to the live URL.
   - OpenGraph and Twitter cards configured with full `https://www.healthume.com/` URLs.
   - Schema.org JSON-LD structured data included and valid.
-  - AdSense meta tag `<meta name="google-adsense-account" content="ca-pub-3582391366443366">` present.
+  - AdSense meta tag `<meta name="google-adsense-account" content="ca-pub-1013576568947902">` present.
 - [ ] **5. Design System Classes Reused:**
   - Used `.article-card`, `.card.h-100`, `.featured-badge`, `.tl-dr-box`, `.content-body`, `.sidebar-card`, and `.btn-primary`.
   - Did **NOT** introduce conflicting external stylesheets or hardcoded arbitrary inline colors that break dark/light tokens.
