@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 12 Dec 2026 09:07:10 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 00:37:59 +0000</lastBuildDate>
+  <item>
+    <title>Flu vs Cold Symptoms: How to Tell the Difference This Winter</title>
+    <link>https://www.healthume.com/blog/flu-vs-cold-symptoms</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/flu-vs-cold-symptoms</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>Flu vs cold symptoms explained: how onset, fever and aches differ, how long you are contagious, flu vs COVID-19, and the warning signs that need urgent care.</description>
+  </item>
   <item>
     <title>Can Growth Plates Reopen? The Science and Future Research</title>
     <link>https://www.healthume.com/blog/can-growth-plates-reopen</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Physical Health</category>
     <description>Ulcerative colitis causes inflammation and ulcers in the colon. Learn the symptoms, how it is diagnosed, treatment options, diet during flares and when to get help.</description>
-  </item>
-  <item>
-    <title>Rheumatoid Arthritis: Symptoms, Treatment and Living Well</title>
-    <link>https://www.healthume.com/blog/rheumatoid-arthritis-living-with-pain-and-fighting</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/rheumatoid-arthritis-living-with-pain-and-fighting</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Physical Health</category>
-    <description>Rheumatoid arthritis is an autoimmune disease that attacks the joints. Learn early symptoms, why fast treatment matters, today&#x27;s medicines and self-care that helps.</description>
   </item>
 </channel>
 </rss>

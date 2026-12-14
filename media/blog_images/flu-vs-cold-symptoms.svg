@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Flu vs cold symptoms</title>
+<desc id="d">Flat illustration comparing a cold and the flu: on the left a person with a tissue and a small water droplet for a mild cold, on the right a person resting under a blanket with a thermometer showing fever for the flu, separated by a versus badge.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<circle cx="1080" cy="110" r="70" fill="#dbeafe"/>
+<circle cx="140" cy="590" r="90" fill="#dbeafe"/>
+<rect x="70" y="120" width="470" height="440" rx="36" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+<rect x="660" y="120" width="470" height="440" rx="36" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+<rect x="70" y="120" width="470" height="70" rx="36" fill="#2445c8"/>
+<rect x="70" y="160" width="470" height="30" fill="#2445c8"/>
+<rect x="660" y="120" width="470" height="70" rx="36" fill="#1e3a8a"/>
+<rect x="660" y="160" width="470" height="30" fill="#1e3a8a"/>
+<text x="305" y="168" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">COLD</text>
+<text x="895" y="168" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">FLU</text>
+<circle cx="250" cy="300" r="62" fill="#fcd9b6"/>
+<path d="M188 290 Q250 215 312 290 Q300 245 250 238 Q200 245 188 290Z" fill="#1e3a8a"/>
+<circle cx="230" cy="296" r="6" fill="#1e3a8a"/>
+<circle cx="270" cy="296" r="6" fill="#1e3a8a"/>
+<rect x="190" y="362" width="120" height="150" rx="40" fill="#2445c8"/>
+<rect x="285" y="300" width="64" height="58" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="4" transform="rotate(-12 317 329)"/>
+<path d="M408 260 q14 22 0 34 q-14 -12 0 -34z" fill="#60a5fa"/>
+<path d="M440 310 q12 18 0 28 q-12 -10 0 -28z" fill="#93c5fd"/>
+<rect x="380" y="430" width="120" height="26" rx="13" fill="#22c55e"/>
+<rect x="380" y="470" width="80" height="26" rx="13" fill="#bbf7d0"/>
+<rect x="700" y="420" width="390" height="70" rx="20" fill="#93c5fd"/>
+<rect x="700" y="400" width="80" height="60" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+<circle cx="800" cy="378" r="52" fill="#fcd9b6"/>
+<path d="M750 370 Q800 305 850 370 Q838 332 800 326 Q762 332 750 370Z" fill="#1e3a8a"/>
+<path d="M780 384 q8 6 16 0" stroke="#1e3a8a" stroke-width="5" fill="none"/>
+<path d="M808 384 q8 6 16 0" stroke="#1e3a8a" stroke-width="5" fill="none"/>
+<rect x="850" y="410" width="240" height="80" rx="24" fill="#2445c8"/>
+<rect x="990" y="230" width="34" height="150" rx="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+<rect x="999" y="270" width="16" height="100" rx="8" fill="#f59e0b"/>
+<circle cx="1007" cy="392" r="26" fill="#f59e0b" stroke="#1e3a8a" stroke-width="5"/>
+<path d="M900 250 l14 -26 l14 26 z" fill="#f59e0b"/>
+<path d="M940 290 l10 -18 l10 18 z" fill="#fbbf24"/>
+<circle cx="600" cy="340" r="54" fill="#f59e0b"/>
+<text x="600" y="356" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#ffffff" text-anchor="middle">VS</text>
+<text x="600" y="630" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">Gradual and mild, or sudden and severe?</text>
+</svg>
