@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 14:32:44 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 20:36:18 +0000</lastBuildDate>
+  <item>
+    <title>Winter Blues or Seasonal Affective Disorder? Signs and Help</title>
+    <link>https://www.healthume.com/blog/winter-blues-vs-seasonal-affective-disorder</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/winter-blues-vs-seasonal-affective-disorder</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Mental Health</category>
+    <description>Winter blues or seasonal affective disorder? Learn the signs of seasonal depression, how light therapy works, and when low winter mood needs a doctor.</description>
+  </item>
   <item>
     <title>Holiday Weight Gain: How Much Is Real and How to Avoid It</title>
     <link>https://www.healthume.com/blog/holiday-weight-gain</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Physical Health</category>
     <description>Heart disease is the leading cause of death worldwide, but most risk is preventable. Learn the key numbers, 10 proven habits and warning signs to act on.</description>
-  </item>
-  <item>
-    <title>Congestive Heart Failure: Causes, Symptoms and Treatment</title>
-    <link>https://www.healthume.com/blog/understanding-congestive-heart-failure-causes-symp</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/understanding-congestive-heart-failure-causes-symp</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Physical Health</category>
-    <description>What congestive heart failure is, its causes, types and stages, symptoms to watch, how it is diagnosed and treated, and daily self-care that helps.</description>
   </item>
 </channel>
 </rss>
