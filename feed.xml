@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 22:21:40 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 12:58:22 +0000</lastBuildDate>
+  <item>
+    <title>Are Ultra-Processed Foods Bad for You? What the Evidence Shows</title>
+    <link>https://www.healthume.com/blog/are-ultra-processed-foods-bad-for-you</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/are-ultra-processed-foods-bad-for-you</guid>
+    <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Nutrition &amp; Diet</category>
+    <description>Are ultra-processed foods bad for you? What a new aging study and research on 10 million people show, which foods matter most, and easy swaps to eat fewer.</description>
+  </item>
   <item>
     <title>Is Moderate Drinking Bad for You? What New Brain Research Shows</title>
     <link>https://www.healthume.com/blog/is-moderate-drinking-bad-for-you</link>
@@ -238,14 +246,6 @@
     <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
     <category>Nutrition &amp; Diet</category>
     <description>A beginner&#x27;s guide to intermittent fasting: 16:8, 5:2 and other methods, what research shows for weight and health, who should avoid it, and how to start safely.</description>
-  </item>
-  <item>
-    <title>How to Lose Belly Fat: What Actually Works</title>
-    <link>https://www.healthume.com/blog/how-to-lose-belly-fat-a-complete-guide</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/how-to-lose-belly-fat-a-complete-guide</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Physical Health</category>
-    <description>Belly fat, especially visceral fat, raises health risks. Learn how to measure it, why spot-reduction fails, and the diet, exercise and sleep habits that shrink it.</description>
   </item>
 </channel>
 </rss>

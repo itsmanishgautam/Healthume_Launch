@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Whole foods versus ultra-processed foods</title>
+<desc id="d">Flat illustration comparing a plate of whole foods (apple, carrot, beans, plain yogurt) with a group of packaged ultra-processed foods (soda can, chip bag, hot dog), with a magnifying glass over an ingredient label.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<circle cx="1080" cy="90" r="160" fill="#dbeafe"/>
+<circle cx="110" cy="610" r="190" fill="#dbeafe"/>
+<rect x="580" y="110" width="40" height="460" rx="20" fill="#bfdbfe"/>
+<!-- left: whole foods plate -->
+<ellipse cx="310" cy="400" rx="230" ry="70" fill="#1e3a8a" opacity="0.12"/>
+<circle cx="310" cy="350" r="200" fill="#ffffff" stroke="#2445c8" stroke-width="10"/>
+<circle cx="310" cy="350" r="160" fill="none" stroke="#bfdbfe" stroke-width="6"/>
+<circle cx="240" cy="290" r="58" fill="#22c55e"/>
+<path d="M240 232 q10 -30 34 -34" stroke="#1e3a8a" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="276" cy="222" rx="22" ry="11" fill="#16a34a" transform="rotate(-30 276 222)"/>
+<path d="M330 430 L430 300 q14 -12 22 6 L350 446 q-14 6 -20 -16z" fill="#f59e0b"/>
+<path d="M440 296 l26 -30 M452 304 l34 -18" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="230" cy="420" r="16" fill="#92400e"/><circle cx="262" cy="436" r="16" fill="#92400e"/><circle cx="200" cy="440" r="16" fill="#92400e"/><circle cx="236" cy="456" r="16" fill="#92400e"/>
+<rect x="340" y="250" width="80" height="70" rx="14" fill="#eff6ff" stroke="#2445c8" stroke-width="6"/>
+<path d="M340 270 h80" stroke="#2445c8" stroke-width="6"/>
+<!-- right: packaged foods -->
+<rect x="700" y="230" width="100" height="190" rx="22" fill="#2445c8"/>
+<rect x="700" y="290" width="100" height="50" fill="#f59e0b"/>
+<rect x="715" y="215" width="70" height="20" rx="8" fill="#1e3a8a"/>
+<path d="M830 420 L850 220 Q905 200 960 220 L980 420 Z" fill="#f59e0b"/>
+<path d="M850 220 l12 -14 l12 14 l12 -14 l12 14 l12 -14 l12 14 l12 -14 l12 14" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+<circle cx="905" cy="320" r="34" fill="#ffffff"/>
+<rect x="1000" y="360" width="150" height="56" rx="28" fill="#fca5a5"/>
+<rect x="990" y="380" width="170" height="40" rx="20" fill="#fbbf24"/>
+<path d="M1010 380 q20 -14 40 0 q20 14 40 0 q20 -14 40 0" stroke="#dc2626" stroke-width="6" fill="none"/>
+<!-- label + magnifier -->
+<rect x="760" y="460" width="300" height="140" rx="16" fill="#ffffff" stroke="#1e3a8a" stroke-width="6"/>
+<rect x="785" y="485" width="160" height="14" rx="7" fill="#1e3a8a"/>
+<rect x="785" y="515" width="240" height="10" rx="5" fill="#93c5fd"/>
+<rect x="785" y="537" width="210" height="10" rx="5" fill="#93c5fd"/>
+<rect x="785" y="559" width="230" height="10" rx="5" fill="#93c5fd"/>
+<circle cx="1040" cy="520" r="58" fill="#eff6ff" fill-opacity="0.6" stroke="#2445c8" stroke-width="14"/>
+<path d="M1082 562 l50 50" stroke="#2445c8" stroke-width="20" stroke-linecap="round"/>
+</svg>
