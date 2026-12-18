@@ -51,7 +51,7 @@ def header(p):
                                 <li><a class="dropdown-item" href="/tools/calorie-calculator"><i class="fas fa-fire"></i> Daily Calorie Calculator</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="/shop/">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
                     </ul>
 
                     <form class="d-flex search-form" action="/search" method="GET" role="search">
@@ -129,13 +129,11 @@ def footer(p):
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
-                    <h3 class="footer-title">Products</h3>
+                    <h3 class="footer-title">Guides</h3>
                     <ul class="footer-links">
-                        <li><a href="/shop/">All Products</a></li>
-                        <li><a href="/shop/category-supplements">Supplements</a></li>
-                        <li><a href="/shop/category-fitness-equipment">Fitness Equipment</a></li>
-                        <li><a href="/shop/category-personal-care">Personal Care</a></li>
-                        <li><a href="/shop/category-health-monitoring-devices">Health Monitoring</a></li>
+                        <li><a href="/weight-loss/">Weight Loss Hub</a></li>
+                        <li><a href="/blog/case-study-sleep-apnea">Sleep Apnea Case Study</a></li>
+                        <li><a href="/shop/skincare-routine-essentials">Skincare Routine Guide</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
@@ -145,7 +143,7 @@ def footer(p):
                         <li><a href="/about#editorial-policy">Editorial Policy</a></li>
                         <li><a href="/how-we-research">How We Research</a></li>
                         <li><a href="/about#funding">Advertising &amp; Affiliates</a></li>
-                        <li><a href="mailto:support@healthume.com">Contact</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
                         <li><a href="/privacy-policy">Privacy Policy</a></li>
                         <li><a href="/terms-of-service">Terms of Service</a></li>
                     </ul>
@@ -240,6 +238,18 @@ def css_version(s):
     return re.sub(r'(href="(?:/|(?:\.\./)*)css/style\.css)(?:\?v=[^"]*)?"', rf'\1?v={CSS_VERSION}"', s)
 
 
+# Pages that must not carry the AdSense auto-ads script: near-empty utility pages and the
+# affiliate product pages, which are also noindexed by scripts/seo.py (see SHOP_INDEXED there).
+# AdSense policy: no ad code on pages with little or no original content.
+SHOP_INDEXED = {'shop/skincare-routine-essentials.html'}
+ADSENSE_RE = re.compile(r'[ \t]*<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"\s*crossorigin="anonymous">\s*</script>[ \t]*\n?')
+
+
+def ad_free(rel):
+    r = rel.as_posix()
+    return r in ('404.html', 'search.html') or (r.startswith('shop/') and r not in SHOP_INDEXED)
+
+
 report = []
 for f in sorted(ROOT.rglob('*.html')):
     rel = f.relative_to(ROOT)
@@ -250,6 +260,8 @@ for f in sorted(ROOT.rglob('*.html')):
     orig = s
     notes = []
 
+    if ad_free(rel):
+        s = ADSENSE_RE.sub('', s)
     s = add_gtm(s)
     s = add_icons(s)
     s = add_fonts(s)

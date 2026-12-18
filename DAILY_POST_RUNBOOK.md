@@ -1,8 +1,14 @@
 # Daily trending post: runbook for the scheduled task
 
 A scheduled cloud task starts once a day just after midnight US Central. It picks a random time
-later that day, waits until then, and publishes exactly one new article. Edit this file to change
-how posts are written.
+later that day, waits until then, and publishes exactly one new article, but only on Tuesdays and
+Fridays (`PUBLISH_WEEKDAYS` in `scripts/daily_gate.py`; on other days the gate prints `SKIP`). Edit this
+file to change how posts are written.
+
+Why twice a week (2026-12-18): AdSense rejected the site. A daily stream of AI-drafted health posts with
+no named expert reads as scaled content. Spend the saved effort on depth: each post must answer its
+question better than the top results, add something they lack (a worked example, a comparison table, a
+clear "what to do this week" plan) and never pad.
 
 ## 0. Gate and random time
 1. Run `python3 scripts/daily_gate.py --pick-time`. If it prints `SKIP`, stop: do nothing else.
