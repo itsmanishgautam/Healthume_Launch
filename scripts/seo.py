@@ -50,6 +50,8 @@ DESCS = {
                   'Learn how we research, use AI, fix errors and are funded.',
     'how-we-research.html': 'How Healthume researches every article: we gather guidance from the CDC, NIH, WHO, NHS, '
                             'FDA and peer-reviewed studies in one place and link every source.',
+    'contact.html': 'Contact Healthume: report an error, send feedback or topic ideas, or ask about advertising '
+                    'and partnerships. Email support@healthume.com.',
     'search.html': 'Search Healthume for health articles, wellness guides, free calculators and product buying guides.',
     '404.html': 'This Healthume page could not be found. Browse our latest health articles, tools and guides instead.',
     'privacy-policy.html': 'Read the Healthume privacy policy: what data we collect, how cookies and analytics are used, '
@@ -57,12 +59,15 @@ DESCS = {
     'terms-of-service.html': 'Read the Healthume terms of service covering use of our health articles, tools, '
                              'affiliate links and the medical disclaimer.',
 }
-FORCE_DESC = {'index.html', 'about.html', 'how-we-research.html', 'search.html', '404.html'}
+FORCE_DESC = {'index.html', 'about.html', 'contact.html', 'how-we-research.html', 'search.html', '404.html'}
 
 NOINDEX = {'search.html', '404.html'}
+# Affiliate product and shop listing pages are kept online for readers but out of search and the
+# sitemap: thin affiliate pages hurt AdSense approval. Only substantial guides stay indexed.
+SHOP_INDEXED = {'shop/skincare-routine-essentials.html'}
 MANAGED_RE = re.compile(r'[ \t]*<!-- ===== Healthume SEO.*?<!-- ===== /SEO ===== -->[ \t]*\n?', re.S)
 LD_RE = re.compile(r'[ \t]*<script type="application/ld\+json"[^>]*>(.*?)</script>[ \t]*\n?', re.S)
-REGEN_TYPES = {'WebSite', 'Organization', 'BreadcrumbList', 'WebPage', 'CollectionPage', 'AboutPage'}
+REGEN_TYPES = {'WebSite', 'Organization', 'BreadcrumbList', 'WebPage', 'CollectionPage', 'AboutPage', 'ContactPage'}
 
 esc = lambda s: html.escape(s, quote=True)
 
@@ -104,6 +109,8 @@ def kind_of(rel):
         return 'tool'
     if name == 'about.html':
         return 'about'
+    if name == 'contact.html':
+        return 'contact'
     return 'page'
 
 
@@ -184,6 +191,8 @@ def make_title(s, rel, kind):
         return 'Search Health Articles & Guides | Healthume'
     if rel == 'about.html':
         return 'About Healthume: Our Mission & Editorial Policy'
+    if rel == 'contact.html':
+        return 'Contact Healthume'
     base = re.sub(r'\s*[-|–]\s*healthume\s*$', '', raw, flags=re.I).strip()
     base = re.sub(r'\s*\(404\)', '', base).strip()
     return f'{base} | {BRAND}'
@@ -271,7 +280,7 @@ def process(f):
         or re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', orig)
     modified = mm.group(1) if mm else date
     og_type = 'article' if kind in ('article', 'guide') else 'website'
-    robots = 'noindex,follow' if kind == 'utility' else 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+    robots = 'noindex,follow' if kind == 'utility' or (rel.startswith('shop/') and rel not in SHOP_INDEXED) else 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
     tags = [f'<meta name="description" content="{esc(desc)}">',
             f'<meta name="robots" content="{robots}">']
     if kind != 'utility':
@@ -323,7 +332,7 @@ def process(f):
             "potentialAction": {"@type": "SearchAction",
                                 "target": {"@type": "EntryPoint", "urlTemplate": BASE + 'search?q={search_term_string}'},
                                 "query-input": "required name=search_term_string"}}
-    ptype = {'about': 'AboutPage', 'blog-list': 'CollectionPage', 'shop-list': 'CollectionPage'}.get(kind, 'WebPage')
+    ptype = {'about': 'AboutPage', 'contact': 'ContactPage', 'blog-list': 'CollectionPage', 'shop-list': 'CollectionPage'}.get(kind, 'WebPage')
     page = {"@type": ptype, "@id": url + '#webpage', "url": url, "name": title, "description": desc,
             "isPartOf": {"@id": BASE + '#website'}, "inLanguage": "en",
             "primaryImageOfPage": {"@type": "ImageObject", "url": img}}
@@ -339,7 +348,7 @@ def process(f):
     if kind in ('article', 'guide') and not has_article:
         art = {"@type": "Article", "@id": url + '#article', "headline": (h1_of(s) or title)[:110],
                "description": desc, "image": [img], "inLanguage": "en",
-               "author": {"@type": "Organization", "name": "Marcus Gautam", "url": BASE + 'about'},
+               "author": {"@type": "Person", "name": "Marcus Gautam", "url": BASE + 'about'},
                "publisher": {"@id": BASE + '#organization'},
                "mainEntityOfPage": {"@id": url + '#webpage'}, "isPartOf": {"@id": BASE + '#website'}}
         if date:
