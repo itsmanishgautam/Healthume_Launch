@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Step count decline and early knee osteoarthritis</title>
+<desc id="d">Flat illustration of a walking person with a highlighted knee joint beside a smartwatch and a bar chart of daily steps that slowly declines over several months.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<circle cx="1080" cy="110" r="70" fill="#f59e0b" opacity="0.25"/>
+<rect x="0" y="560" width="1200" height="115" fill="#dbeafe"/>
+<g transform="translate(250,120)">
+<circle cx="80" cy="40" r="38" fill="#1e3a8a"/>
+<path d="M80 80 L70 250" stroke="#2445c8" stroke-width="44" stroke-linecap="round"/>
+<path d="M75 120 L10 200" stroke="#2445c8" stroke-width="26" stroke-linecap="round"/>
+<path d="M78 120 L150 185" stroke="#2445c8" stroke-width="26" stroke-linecap="round"/>
+<path d="M70 250 L140 330 L120 430" stroke="#1e3a8a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M70 250 L30 340 L-20 420" stroke="#1e3a8a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="140" cy="330" r="30" fill="none" stroke="#f59e0b" stroke-width="8"/>
+<circle cx="140" cy="330" r="48" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0.5"/>
+<rect x="135" y="170" width="34" height="28" rx="8" fill="#22c55e"/>
+</g>
+<g transform="translate(620,170)">
+<rect x="0" y="0" width="460" height="330" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="4"/>
+<rect x="50" y="90" width="40" height="190" rx="6" fill="#2445c8"/>
+<rect x="115" y="100" width="40" height="180" rx="6" fill="#2445c8"/>
+<rect x="180" y="115" width="40" height="165" rx="6" fill="#2445c8"/>
+<rect x="245" y="150" width="40" height="130" rx="6" fill="#1e3a8a"/>
+<rect x="310" y="175" width="40" height="105" rx="6" fill="#1e3a8a"/>
+<rect x="375" y="195" width="40" height="85" rx="6" fill="#f59e0b"/>
+<path d="M70 80 L135 92 L200 108 L265 140 L330 166 L395 186" stroke="#f59e0b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="285" x2="430" y2="285" stroke="#93c5fd" stroke-width="4"/>
+<rect x="40" y="30" width="180" height="22" rx="11" fill="#dbeafe"/>
+<rect x="250" y="30" width="110" height="22" rx="11" fill="#fde68a"/>
+</g>
+</svg>

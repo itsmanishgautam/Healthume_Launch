@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 12:58:22 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 15:08:35 +0000</lastBuildDate>
+  <item>
+    <title>Early Signs of Knee Osteoarthritis: What Your Steps May Reveal</title>
+    <link>https://www.healthume.com/blog/early-signs-of-knee-osteoarthritis</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/early-signs-of-knee-osteoarthritis</guid>
+    <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>Early signs of knee osteoarthritis include pain with activity and brief stiffness. A new study finds step counts often drop months before diagnosis.</description>
+  </item>
   <item>
     <title>Are Ultra-Processed Foods Bad for You? What the Evidence Shows</title>
     <link>https://www.healthume.com/blog/are-ultra-processed-foods-bad-for-you</link>
@@ -238,14 +246,6 @@
     <pubDate>Mon, 28 Jul 2025 12:00:00 +0000</pubDate>
     <category>Mental Health</category>
     <description>Ten simple, evidence-based habits for a healthier life: food, movement, sleep, water, stress, alcohol, tobacco, connection, check-ups and building habits that stick.</description>
-  </item>
-  <item>
-    <title>Intermittent Fasting for Beginners: Methods, Benefits and Risks</title>
-    <link>https://www.healthume.com/blog/intermittent-fasting-a-beginners-guide-to-a-health</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/intermittent-fasting-a-beginners-guide-to-a-health</guid>
-    <pubDate>Sun, 27 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Nutrition &amp; Diet</category>
-    <description>A beginner&#x27;s guide to intermittent fasting: 16:8, 5:2 and other methods, what research shows for weight and health, who should avoid it, and how to start safely.</description>
   </item>
 </channel>
 </rss>
