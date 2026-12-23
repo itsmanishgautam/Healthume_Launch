@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 19:03:18 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 01:58:46 +0000</lastBuildDate>
+  <item>
+    <title>How Long Is Norovirus Contagious? The 48-Hour Rule Explained</title>
+    <link>https://www.healthume.com/blog/how-long-is-norovirus-contagious</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/how-long-is-norovirus-contagious</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>How long is norovirus contagious? Stay home 48 hours after your last symptom, but the virus can linger for weeks. See the timeline and cleaning steps.</description>
+  </item>
   <item>
     <title>Early Signs of Knee Osteoarthritis: What Your Steps May Reveal</title>
     <link>https://www.healthume.com/blog/early-signs-of-knee-osteoarthritis</link>
@@ -238,14 +246,6 @@
     <pubDate>Mon, 28 Jul 2025 12:00:00 +0000</pubDate>
     <category>Nutrition &amp; Diet</category>
     <description>Five affordable, nutrient-dense foods with strong evidence: beans and lentils, leafy greens, berries, nuts and seeds, and oily fish, plus easy ways to eat them.</description>
-  </item>
-  <item>
-    <title>10 Simple Tips for a Healthier Lifestyle, Backed by Evidence</title>
-    <link>https://www.healthume.com/blog/10-simple-tips-for-a-healthier-lifestyle</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/10-simple-tips-for-a-healthier-lifestyle</guid>
-    <pubDate>Mon, 28 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Mental Health</category>
-    <description>Ten simple, evidence-based habits for a healthier life: food, movement, sleep, water, stress, alcohol, tobacco, connection, check-ups and building habits that stick.</description>
   </item>
 </channel>
 </rss>
