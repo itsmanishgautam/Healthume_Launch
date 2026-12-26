@@ -6,7 +6,15 @@
   <atom:link href="https://www.healthume.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Source-backed health and wellness articles from Healthume.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 01:58:46 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 00:05:37 +0000</lastBuildDate>
+  <item>
+    <title>Holiday Heart Syndrome: Symptoms and How Long It Lasts</title>
+    <link>https://www.healthume.com/blog/holiday-heart-syndrome</link>
+    <guid isPermaLink="true">https://www.healthume.com/blog/holiday-heart-syndrome</guid>
+    <pubDate>Fri, 25 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Physical Health</category>
+    <description>Holiday heart syndrome is an irregular heartbeat after heavy drinking. Learn the symptoms, how long it lasts, how to check your pulse and when to call 911.</description>
+  </item>
   <item>
     <title>How Long Is Norovirus Contagious? The 48-Hour Rule Explained</title>
     <link>https://www.healthume.com/blog/how-long-is-norovirus-contagious</link>
@@ -238,14 +246,6 @@
     <pubDate>Mon, 28 Jul 2025 12:00:00 +0000</pubDate>
     <category>Physical Health</category>
     <description>What gut health means, how the microbiome works, the fiber, plant variety and fermented foods that support it, common digestive symptoms and when to see a doctor.</description>
-  </item>
-  <item>
-    <title>5 Nutrient-Packed Foods Worth Eating Every Week</title>
-    <link>https://www.healthume.com/blog/top-5-superfoods-you-need-in-your-diet</link>
-    <guid isPermaLink="true">https://www.healthume.com/blog/top-5-superfoods-you-need-in-your-diet</guid>
-    <pubDate>Mon, 28 Jul 2025 12:00:00 +0000</pubDate>
-    <category>Nutrition &amp; Diet</category>
-    <description>Five affordable, nutrient-dense foods with strong evidence: beans and lentils, leafy greens, berries, nuts and seeds, and oily fish, plus easy ways to eat them.</description>
   </item>
 </channel>
 </rss>

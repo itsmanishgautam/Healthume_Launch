@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Holiday heart syndrome</title>
+<desc id="d">Flat illustration of a large heart with a pulse line that changes from steady to irregular, between a champagne glass under string lights and a clock.</desc>
+<rect width="1200" height="675" fill="#eff6ff"/>
+<circle cx="600" cy="330" r="265" fill="#dbeafe"/>
+<rect y="575" width="1200" height="100" fill="#1e3a8a"/>
+<path d="M0 45 Q200 140 400 55 T800 55 T1200 45" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+<g><circle cx="100" cy="92" r="15" fill="#f59e0b"/><circle cx="220" cy="104" r="15" fill="#22c55e"/><circle cx="340" cy="86" r="15" fill="#2445c8"/><circle cx="860" cy="82" r="15" fill="#2445c8"/><circle cx="980" cy="98" r="15" fill="#f59e0b"/><circle cx="1100" cy="82" r="15" fill="#22c55e"/></g>
+<path d="M600 530 C540 470 385 385 385 265 C385 185 445 140 505 140 C550 140 583 163 600 198 C617 163 650 140 695 140 C755 140 815 185 815 265 C815 385 660 470 600 530Z" fill="#2445c8"/>
+<path d="M430 235 Q440 185 495 180" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".45"/>
+<polyline points="300,310 405,310 420,275 437,345 450,310 495,310 510,275 527,345 540,310 585,310 600,240 622,385 640,290 652,325 664,310 700,310 712,265 726,350 740,215 760,375 774,310 900,310" fill="none" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,310 405,310 420,275 437,345 450,310 495,310 510,275 527,345 540,310 585,310 600,240 622,385 640,290 652,325 664,310 700,310 712,265 726,350 740,215 760,375 774,310 900,310" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(180 220)"><path d="M-45 0 H45 L36 175 Q30 215 0 215 Q-30 215 -36 175Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="7"/><path d="M-39 55 H39 L32 172 Q27 207 0 207 Q-27 207 -32 172Z" fill="#f59e0b"/><g fill="#ffffff"><circle cx="-12" cy="160" r="6"/><circle cx="10" cy="130" r="5"/><circle cx="-8" cy="95" r="5"/><circle cx="14" cy="78" r="4"/></g><rect x="-5" y="215" width="10" height="125" fill="#1e3a8a"/><rect x="-50" y="338" width="100" height="17" rx="8" fill="#2445c8"/></g>
+<g transform="translate(1020 380)"><circle r="105" fill="#ffffff" stroke="#1e3a8a" stroke-width="12"/><g stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"><path d="M0 -86V-72M0 86V72M-86 0H-72M86 0H72"/><path d="M0 0L-38 38" stroke-width="10"/><path d="M0 0V-60" stroke="#22c55e"/></g><circle r="9" fill="#f59e0b"/><path d="M-70 95L-90 190M70 95L90 190" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round"/></g>
+</svg>
